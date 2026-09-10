@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUDITORÍA TÉCNICA & PLAN DE MODERNIZACIÓN // PERSONAL PLATFORM ISAAC</title>
+    <style>
+        :root {
+            --bg-base: #05080c;
+            --bg-card: #0a1017;
+            --bg-card-alt: #0e1722;
+            --neon-green: #00ff66;
+            --neon-green-glow: rgba(0, 255, 102, 0.35);
+            --neon-cyan: #00f0ff;
+            --neon-cyan-glow: rgba(0, 240, 255, 0.35);
+            --neon-amber: #ffb700;
+            --neon-amber-glow: rgba(255, 183, 0, 0.35);
+            --neon-red: #ff3366;
+            --neon-red-glow: rgba(255, 51, 102, 0.35);
+            --neon-purple: #bd00ff;
+            --neon-purple-glow: rgba(189, 0, 255, 0.35);
+            --text-main: #e2e8f0;
+            --text-dim: #798da3;
+            --border-color: #1a2c3d;
+            --font-code: 'Fira Code', 'Courier New', monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-code);
+            line-height: 1.6;
+            padding: 30px;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .crt-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            border: 1px solid var(--border-color);
+            background: rgba(10, 16, 23, 0.96);
+            padding: 35px;
+            border-radius: 4px;
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.9), 0 0 15px var(--neon-cyan-glow);
+        }
+
+        .header-box {
+            border-bottom: 2px solid var(--neon-cyan);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-title h1 {
+            color: var(--neon-cyan);
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--neon-cyan-glow);
+            margin-bottom: 8px;
+        }
+
+        .header-title .subtitle {
+            color: var(--neon-green);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .badge-grid {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #06111a;
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 2px;
+        }
+
+        .badge.cyan { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+        .badge.green { border-color: var(--neon-green); color: var(--neon-green); }
+        .badge.amber { border-color: var(--neon-amber); color: var(--neon-amber); }
+        .badge.red { border-color: var(--neon-red); color: var(--neon-red); }
+        .badge.purple { border-color: var(--neon-purple); color: var(--neon-purple); }
+
+        .section-header {
+            margin-top: 35px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .section-num {
+            background: var(--neon-cyan);
+            color: #000;
+            padding: 2px 8px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border-radius: 2px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 3px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .card-header.cyan { color: var(--neon-cyan); }
+        .card-header.green { color: var(--neon-green); }
+        .card-header.amber { color: var(--neon-amber); }
+        .card-header.red { color: var(--neon-red); }
+        .card-header.purple { color: var(--neon-purple); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #0d1824;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(13, 24, 36, 0.4);
+        }
+
+        code {
+            background: #04080e;
+            color: var(--neon-green);
+            padding: 2px 6px;
+            border-radius: 2px;
+            font-size: 0.85em;
+            border: 1px solid rgba(0, 255, 102, 0.2);
+        }
+
+        pre {
+            background: #03060a;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 3px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        pre code {
+            border: none;
+            padding: 0;
+            background: transparent;
+            color: #d1e4ff;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .ascii-art {
+            color: var(--neon-cyan);
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            line-height: 1.2;
+            margin: 15px 0;
+            background: #020407;
+            padding: 15px;
+            border: 1px solid #102435;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="crt-overlay"></div>
+
+<div class="container">
+    <!-- HEADER -->
+    <div class="header-box">
+        <div class="header-title">
+            <h1>// AUDITORÍA TÉCNICA & MODERNIZACIÓN VISUAL //</h1>
+            <div class="subtitle">PLATAFORMA PROFESIONAL ISAAC PASTÉN // TOABOLLUA FADES & ENGINE HARDENING</div>
+        </div>
+        <div class="badge-grid">
+            <span class="badge cyan">RAMA: GlitchPoint-audit</span>
+            <span class="badge green">BUILD: VITE 5.4 + REACT 18.3</span>
+            <span class="badge purple">ANIMATIONS: FRAMER MOTION</span>
+            <span class="badge amber">3D ENGINE: THREE.JS / R3F</span>
+            <span class="badge cyan">GLITCHPOINT LABS</span>
+        </div>
+    </div>
+
+    <!-- RESUMEN EJECUTIVO -->
+    <div class="card" style="border-left: 4px solid var(--neon-cyan); margin-bottom: 25px;">
+        <div class="card-header cyan">
+            <span>RESUMEN EJECUTIVO // ANÁLISIS DE LA PLATAFORMA</span>
+            <span class="badge cyan">STATUS: AUDITED</span>
+        </div>
+        <p>Se realizó una inspección completa sobre el repositorio <code>personal-platform-ISAAC</code> (ubicado en <code>/home/bollua/Documentos/repos/cloned/personal-platform-ISAAC</code>). El proyecto presenta una base sólida con React 18, Vite 5, Tailwind CSS y Three.js para renderizado 3D interactivo.</p>
+        <p style="margin-top: 10px;">Sin embargo, se identificaron <strong>errores de recursos 404 en el arranque inicial</strong>, <strong>componentes duplicados que degradan la CPU</strong>, <strong>ausencia total de cabeceras de seguridad HTTP en Vercel</strong>, y la <strong>falta de integración del sistema de transiciones entre rutas</strong> (dejando la navegación rígida en comparación con los <em>fades</em> fluidos de <code>ToaBollua.github.io</code>).</p>
+    </div>
+
+    <!-- SECCIÓN 1: MATRIZ DE HALLAZGOS Y VULNERABILIDADES -->
+    <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>MATRIZ DE AUDITORÍA: SEGURIDAD, RENDIMIENTO Y ARQUITECTURA</h2>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Módulo / Área</th>
+                <th>Severidad</th>
+                <th>Diagnóstico Forense</th>
+                <th>Impacto Técnico</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Seguridad HTTP (Vercel)</strong><br><code>vercel.json</code></td>
+                <td><span class="badge red">ALTO</span></td>
+                <td>Configuración mínima con solo reescrituras SPA. Ausencia total de cabeceras HTTP de hardening (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy).</td>
+                <td>Vulnerable a Clickjacking, MIME sniffing y embedding no autorizado en iframes externos.</td>
+            </tr>
+            <tr>
+                <td><strong>Preload 404 & OpenGraph</strong><br><code>index.html:57,82</code></td>
+                <td><span class="badge amber">MEDIO</span></td>
+                <td>Se intenta precargar <code>/fonts/sora.woff2</code> y referenciar <code>og-image.jpg</code>, pero ninguno de los dos archivos existe físicamente en <code>/public/</code>.</td>
+                <td>Dispara errores 404 innecesarios en la consola de cada visitante y rompe la previsualización al compartir en WhatsApp / LinkedIn / X.</td>
+            </tr>
+            <tr>
+                <td><strong>Componentes Duplicados</strong><br><code>src/components/effects/CustomCursor.jsx</code></td>
+                <td><span class="badge amber">MEDIO</span></td>
+                <td>Existe una versión pesada de CustomCursor con <code>setInterval</code> y 5 partículas continuas que compite con la versión optimizada en <code>src/components/ui/CustomCursor.jsx</code>.</td>
+                <td>Confusión de dependencias y consumo fantasma de ciclos de CPU en background.</td>
+            </tr>
+            <tr>
+                <td><strong>Transiciones de Rutas Huérfanas</strong><br><code>src/App.jsx:68-75</code></td>
+                <td><span class="badge cyan">FUNCIONAL</span></td>
+                <td>El componente <code>PageTransition.jsx</code> fue programado pero <strong>nunca se conectó a <code>App.jsx</code></strong> ni a las rutas (<code>/</code>, <code>/cv</code>, <code>/finance-nexus</code>).</td>
+                <td>Navegación abrupta sin animaciones de salida (fade-out) ni entrada suave (fade-in) entre páginas.</td>
+            </tr>
+            <tr>
+                <td><strong>Sobrecarga 3D en Dispositivos Móviles</strong><br><code>src/components/hero/HeroScene.jsx</code></td>
+                <td><span class="badge amber">MEDIO</span></td>
+                <td>El chunk de Three.js (683 kB / 175 kB gzip) inicializa WebGL sin verificación adaptativa del GPU tier en dispositivos de gama baja.</td>
+                <td>Posible caída de FPS o tartamudeo en el scroll táctil inicial en smartphones.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- SECCIÓN 2: PLAN DE IMPLEMENTACIÓN // TOABOLLUA FADES & ESTÉTICA -->
+    <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>PLAN DE IMPLEMENTACIÓN: SISTEMA DE FADES ESTILO TOABOLLUA</h2>
+    </div>
+
+    <div class="card purple">
+        <div class="card-header purple">
+            <span>INSPIRACIÓN Y ANÁLISIS DE `ToaBollua.github.io`</span>
+            <span class="badge purple">VISUAL BENCHMARK</span>
+        </div>
+        <p>En el portafolio del Arquitecto (<code>ToaBollua.github.io</code>), la sensación de fluidez y peso visual se logra mediante:</p>
+        <ul style="margin-left: 20px; margin-top: 8px; color: var(--text-dim);">
+            <li><strong>AOS Directional Fades:</strong> Entradas escalonadas con <code>fade-up</code>, <code>fade-right</code> y <code>fade-left</code> vinculadas al scroll con curvas Bezier elásticas.</li>
+            <li><strong>Page Exit & Enter Orchestration:</strong> Transiciones de pantalla completa que evitan el parpadeo de contenido en blanco.</li>
+            <li><strong>Scanlines & Terminal Atmosphere:</strong> Micro-texturas retrofuturistas y bordes con iluminación focalizada (Glow Box).</li>
+        </ul>
+
+        <pre class="ascii-art">
+[ ARQUITECTURA DEL SISTEMA DE FADES PROPUESTO PARA ISAAC ]
+
+ Router Navigation Event (URL Change: / -> /cv)
+      │
+      ▼
+ ┌───────────────────────────────────────────────────────────┐
+ │ <AnimatePresence mode="wait"> en App.jsx                  │
+ │   ├── 1. EXIT: Página Actual desvanece (opacity 0, y: -16) │
+ │   ├── 2. BLUR OVERLAY: Micro-desenfoque cinemático (300ms)│
+ │   └── 3. ENTER: Nueva Página emerge (opacity 1, y: 0)     │
+ └───────────────────────────────────────────────────────────┘
+      │
+      ▼
+ ┌───────────────────────────────────────────────────────────┐
+ │ <ScrollReveal direction="up|left|right" stagger={0.1}>    │
+ │   ├── IntersectionObserver pasivo (threshold: 0.15)       │
+ │   ├── Transforms con aceleración GPU (will-change)        │
+ │   └── Soporte estricto de prefers-reduced-motion          │
+ └───────────────────────────────────────────────────────────┘
+        </pre>
+    </div>
+
+    <!-- SECCIÓN 3: CÓDIGO DE LOS PARCHES DE IMPLEMENTACIÓN -->
+    <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>CÓDIGO DE IMPLEMENTACIÓN Y PARCHES LISTOS PARA APLICAR</h2>
+    </div>
+
+    <!-- PARCHE 1 -->
+    <div class="card green">
+        <div class="card-header green">
+            <span>PARCHE 1: CONECTAR TRANSICIONES DE PÁGINA EN `App.jsx` CON FRAMER MOTION</span>
+            <span class="badge green">ROUTE FADES</span>
+        </div>
+        <p>Integrar <code>AnimatePresence</code> y <code>useLocation</code> para activar transiciones suaves entre la vista principal, el CV interactivo y Finance Nexus:</p>
+
+        <pre><code>// --- src/App.jsx ---
+import React, { lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
+import PageTransition from './components/transitions/PageTransition';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Experience from './components/Experience';
+import Portfolio from './components/Portfolio';
+import Services from './components/Services';
+import Process from './components/Process';
+import Certifications from './components/Certifications';
+import HobbiesLanguages from './components/HobbiesLanguages';
+import Testimonials from './components/Testimonials';
+import Numbers from './components/Numbers';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import CustomCursor from './components/ui/CustomCursor';
+import SectionDivider from './components/ui/SectionDivider';
+
+const CVPage = lazy(() => import('./pages/CVPage'));
+const FinanceNexusPage = lazy(() => import('./pages/FinanceNexusPage'));
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    &lt;AnimatePresence mode="wait"&gt;
+      &lt;Routes location={location} key={location.pathname}&gt;
+        &lt;Route path="/" element={
+          &lt;PageTransition&gt;
+            &lt;MainSite /&gt;
+          &lt;/PageTransition&gt;
+        } /&gt;
+        &lt;Route path="/cv" element={
+          &lt;PageTransition&gt;
+            &lt;CVPage /&gt;
+          &lt;/PageTransition&gt;
+        } /&gt;
+        &lt;Route path="/finance-nexus" element={
+          &lt;PageTransition&gt;
+            &lt;FinanceNexusPage /&gt;
+          &lt;/PageTransition&gt;
+        } /&gt;
+      &lt;/Routes&gt;
+    &lt;/AnimatePresence&gt;
+  );
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Suspense fallback={&lt;PageLoader /&gt;}&gt;
+        &lt;AnimatedRoutes /&gt;
+      &lt;/Suspense&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></pre>
+    </div>
+
+    <!-- PARCHE 2 -->
+    <div class="card green">
+        <div class="card-header green">
+            <span>PARCHE 2: HARDENING DE SEGURIDAD EN `vercel.json`</span>
+            <span class="badge green">HTTP SECURITY</span>
+        </div>
+        <p>Añadir cabeceras HTTP de nivel bancario/producción para proteger la plataforma contra inyecciones y clickjacking:</p>
+
+        <pre><code>{
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}</code></pre>
+    </div>
+
+    <!-- PARCHE 3 -->
+    <div class="card green">
+        <div class="card-header green">
+            <span>PARCHE 3: LIMPIEZA DE 404S EN `index.html`</span>
+            <span class="badge green">CLEAN BOOT</span>
+        </div>
+        <p>Eliminar el preload roto de la fuente inexistente y generar un fallback limpio para OpenGraph:</p>
+
+        <pre><code>&lt;!-- Corregir en index.html --&gt;
+&lt;!-- REMOVER: &lt;link rel="preload" as="font" href="/fonts/sora.woff2" type="font/woff2" crossorigin /&gt; --&gt;
+&lt;!-- Las fuentes de Google Fonts ya se cargan optimizadas vía preconnect en las líneas 48-50 --&gt;</code></pre>
+    </div>
+
+    <!-- SECCIÓN 4: HOJA DE RUTA Y RECOMENDACIONES -->
+    <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>HOJA DE RUTA RECOMENDADA // PRÓXIMOS PASOS</h2>
+    </div>
+
+    <div class="card cyan">
+        <div class="card-header cyan">
+            <span>PLAN TÁCTICO DE 3 PASOS</span>
+            <span class="badge cyan">EXECUTION ROADMAP</span>
+        </div>
+        <ol style="margin-left: 20px; line-height: 1.8;">
+            <li><strong>Paso 1 (Fusión y Limpieza):</strong> Purgar <code>src/components/effects/CustomCursor.jsx</code> redundante y eliminar la línea de preload 404 en <code>index.html</code>.</li>
+            <li><strong>Paso 2 (Inyección de Fades):</strong> Activar <code>AnimatePresence</code> en <code>App.jsx</code> y envolver las secciones del <code>MainSite</code> con <code>RevealOnScroll</code> direccionales.</li>
+            <li><strong>Paso 3 (Hardening Vercel):</strong> Desplegar el nuevo <code>vercel.json</code> con cabeceras de seguridad y caché inmutable de assets.</li>
+        </ol>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        GLITCHPOINT AUDIT & MODERNIZATION // PERSONAL PLATFORM ISAAC // RAMA: GlitchPoint-audit
+    </footer>
+</div>
+</body>
+</html>

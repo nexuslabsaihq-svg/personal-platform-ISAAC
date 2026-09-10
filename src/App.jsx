@@ -1,5 +1,7 @@
-import React, { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React, { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
+import PageTransition from './components/transitions/PageTransition';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -26,6 +28,14 @@ function PageLoader() {
       <div className="w-8 h-8 rounded-full border-2 border-accent/30 border-t-accent animate-spin" />
     </div>
   );
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+  return null;
 }
 
 function MainSite() {
@@ -61,15 +71,47 @@ function MainSite() {
   );
 }
 
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route
+          path="/"
+          element={
+            <PageTransition>
+              <MainSite />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/cv"
+          element={
+            <PageTransition>
+              <CVPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/finance-nexus"
+          element={
+            <PageTransition>
+              <FinanceNexusPage />
+            </PageTransition>
+          }
+        />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Suspense fallback={<PageLoader />}>
-        <Routes>
-          <Route path="/" element={<MainSite />} />
-          <Route path="/cv" element={<CVPage />} />
-          <Route path="/finance-nexus" element={<FinanceNexusPage />} />
-        </Routes>
+        <AnimatedRoutes />
       </Suspense>
     </BrowserRouter>
   );

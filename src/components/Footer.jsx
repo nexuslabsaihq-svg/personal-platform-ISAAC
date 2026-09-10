@@ -181,20 +181,29 @@ export default function Footer() {
         >
           <p>© 2026 Isaac Pastén Díaz. Todos los derechos reservados.</p>
 
-          <motion.div
-            className="flex items-center gap-1.5"
-            animate={!reducedMotion ? { y: [0, -3, 0] } : {}}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <span>Hecho con</span>
+          <div className="flex items-center gap-3 flex-wrap justify-center">
             <motion.div
-              animate={!reducedMotion ? { scale: [1, 1.2, 1] } : {}}
-              transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="flex items-center gap-1.5"
+              animate={!reducedMotion ? { y: [0, -3, 0] } : {}}
+              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <Heart size={12} className="text-red-500 fill-red-500" />
+              <span>Hecho con</span>
+              <motion.div
+                animate={!reducedMotion ? { scale: [1, 1.2, 1] } : {}}
+                transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <Heart size={12} className="text-red-500 fill-red-500" />
+              </motion.div>
+              <span>y React</span>
             </motion.div>
-            <span>y React</span>
-          </motion.div>
+
+            <span className="text-border-dark hidden sm:inline">|</span>
+
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-accent/10 border border-accent/30 text-accent font-semibold text-[11px] shadow-sm shadow-accent/10">
+              <Zap size={11} className="text-gold animate-pulse" />
+              Optimizado por GlitchNexus
+            </span>
+          </div>
 
           <a
             href="https://vercel.com"
