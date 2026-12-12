@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Phone, MapPin, Briefcase, Send, CheckCircle2, Copy, AlertCircle } from 'lucide-react';
+import { Mail, Linkedin, MapPin, Briefcase, Send, CheckCircle2, Copy, AlertCircle } from 'lucide-react';
 import MagneticButton from './ui/MagneticButton';
 import RevealOnScroll from './ui/RevealOnScroll';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -15,17 +15,17 @@ const CONTACT_INFO = [
     color: 'accent',
   },
   {
-    icon: Phone,
-    label: 'Teléfono / WhatsApp',
-    value: '+56 9 4564 2085',
-    href: 'https://wa.me/56945642085',
+    icon: Linkedin,
+    label: 'LinkedIn Oficial',
+    value: 'isaac-patricio-diaz-14041b3b3',
+    href: 'https://www.linkedin.com/in/isaac-patricio-diaz-14041b3b3',
     action: 'link',
     color: 'accent',
   },
   {
     icon: MapPin,
     label: 'Ubicación',
-    value: 'Macul, Santiago, Chile',
+    value: 'Santiago, Región Metropolitana, Chile',
     href: null,
     action: null,
     color: 'accent',
@@ -334,7 +334,7 @@ export default function Contact() {
               >
                 <p className="text-xs text-text-muted leading-relaxed">
                   <strong className="text-accent">Respuesta rápida:</strong> Intento responder todos los mensajes en menos de 24 horas.
-                  Si es urgente, prefiéro WhatsApp.
+                  Si es urgente, prefiero LinkedIn o correo..
                 </p>
               </motion.div>
             </RevealOnScroll>
