@@ -19,7 +19,7 @@ import SectionDivider from './components/ui/SectionDivider';
 // Lazy-loaded pages
 const CVPage = lazy(() => import('./pages/CVPage'));
 const FinanceNexusPage = lazy(() => import('./pages/FinanceNexusPage'));
-
+const CentroEstrategiaPage = lazy(() => import('./pages/CentroEstrategiaPage'));
 function PageLoader() {
   return (
     <div className="min-h-screen bg-base flex items-center justify-center">
@@ -69,6 +69,7 @@ export default function App() {
           <Route path="/" element={<MainSite />} />
           <Route path="/cv" element={<CVPage />} />
           <Route path="/finance-nexus" element={<FinanceNexusPage />} />
+          <Route path="/centro-estrategia" element={<CentroEstrategiaPage />} />
         </Routes>
       </Suspense>
     </BrowserRouter>
