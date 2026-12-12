@@ -8,8 +8,8 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 const CV_META = {
   name: 'Isaac Patricio Pastén Díaz',
   title: 'Estudiante de Ingeniería en Administración de Empresas',
-  location: 'Macul, Santiago, Chile',
-  availability: 'Abierto a trabajar',
+  location: 'Santiago, Región Metropolitana, Chile',
+  availability: 'Práctica Profesional (360h) · Disponible',
   github: 'https://github.com/nexuslabsaihq-svg',
   linkedin: 'https://www.linkedin.com/in/isaac-patricio-diaz-14041b3b3',
 };
@@ -68,7 +68,7 @@ const EDUCACION = [
     degree: 'Técnico de Nivel Superior en Administración de Empresas',
     institution: 'INACAP — Centro de Formación Técnica',
     period: 'Titulado · Certificado de egreso: Ene. 2025',
-    nota: '5.9 / 7.0 — Ranking N°2 de 3',
+    nota: '5.9 / 7.0 — Ranking N°2 de cohorte',
     highlights: ['8 certificaciones técnicas INACAP', 'Software ERP: formación académica, nota 6.4'],
   },
 ];
@@ -88,12 +88,12 @@ const SKILLS_CV = [
 const CERTS_CV = [
   { title: 'Business Analytics', year: 'Nov. 2024', number: '11462629' },
   { title: 'Analista de Gestión Administrativo', year: 'Nov. 2024', number: '11462618' },
-  { title: 'Asistente Administrativo', year: 'Nov. 2024', number: '11461648' },
+  { title: 'Asistente Administrativo', year: '27-07-2024', number: '102636108' },
   { title: 'Asistente Tributario', year: 'Nov. 2024', number: '11462626' },
   { title: 'Asistente en Marketing', year: 'Nov. 2024', number: '11462623' },
   { title: 'Compras Públicas', year: 'Nov. 2024', number: '11462632' },
   { title: 'Administración de la Emergencia', year: 'Nov. 2024', number: '11462608' },
-  { title: 'Asistente en Remuneraciones', year: 'Dic. 2023', number: 'no disponible' },
+  { title: 'Asistente en Remuneraciones', year: '23-12-2023', number: '9772292' },
 ];
 
 const IDIOMAS_CV = [
@@ -240,7 +240,7 @@ export default function CVPage() {
                 <a href={CV_META.linkedin} target="_blank" rel="noreferrer"
                   className="text-xs text-[#6B9BFF] hover:underline">LinkedIn</a>
                 <a href="/#contact"
-                  className="text-xs text-[#6B9BFF] hover:underline">Contacto directo →</a>
+                  className="text-xs text-[#6B9BFF] hover:underline">Contacto directo →</a> <a href="/centro-estrategia" className="text-xs text-[#6B9BFF] hover:underline">Centro de Estrategia & 6 Anexos</a>
               </div>
             </div>
 
