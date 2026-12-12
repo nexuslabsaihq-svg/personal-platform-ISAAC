@@ -8,7 +8,7 @@ const EXPERIENCES = [
     role: 'Bartender — Operación Integral de Barra',
     company: 'Delicias · Mallplaza Egaña',
     period: 'Jun. 2023 — Dic. 2023',
-    duration: '7 meses',
+    duration: '7 meses · Experiencia laboral formal',
     icon: ClipboardCheck,
     highlights: [
       'Operación integral de barra: cócteles, cafés y postres con estándares de calidad y presentación.',
@@ -20,14 +20,16 @@ const EXPERIENCES = [
     role: 'Operario / Subgerente de Turno',
     company: 'Dunkin · Mallplaza Calama',
     period: 'Ene. 2022 — May. 2023',
-    duration: '17 meses',
+    duration: '17 meses · Experiencia laboral formal',
     icon: Users,
     highlights: [
       'Coordinación de la operación diaria de equipos de 7 o más colaboradores en sala y barra.',
       'Cierres de caja, cuadraturas y control de efectivo y medios de pago electrónicos.',
-      'Control de inventario, reposición de insumos y cumplimiento de procedimientos operacionales.',
+      'Control de inventario, reposición de insumos y cumplimiento de procedimientos operacionales.', 
+      'Uso operativo de HCMFRONT para turnos y gestión de personal.',
     ],
-  },
+  }, 
+  { role: 'Operaciones, Facility y Servicios', company: 'Serper Ltda. / Aramark / Grupo Norte', period: 'Oct. 2020 – Jun. 2022', duration: 'Experiencia laboral formal · Respaldo AFP UNO', icon: BriefcaseBusiness, highlights: ['Trayectoria laboral formal anterior verificada mediante cotizaciones AFP UNO.', 'Desempeño en operaciones, facility y servicios generales bajo estándares de cumplimiento.', 'Continuidad operativa, trabajo en equipo y sujeción a protocolos de seguridad y calidad.'] },
 ];
 
 export default function Experience() {
