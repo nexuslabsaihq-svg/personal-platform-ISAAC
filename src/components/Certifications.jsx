@@ -6,7 +6,7 @@ import RevealOnScroll from './ui/RevealOnScroll';
 const CERTIFICATES = [
   {
     id: 1,
-    title: 'Gestión Estratégica & Business Intelligence',
+    title: 'Business Analytics',
     number: '11462629',
     date: '14-11-2024',
     year: 2024,
@@ -27,8 +27,8 @@ const CERTIFICATES = [
   {
     id: 3,
     title: 'Asistente Administrativo',
-    number: '11461648',
-    date: '14-11-2024',
+    number: '10263610',
+    date: '27-07-2024',
     year: 2024,
     issuer: 'INACAP',
     issuerUrl: 'https://www.inacap.cl',
@@ -77,16 +77,17 @@ const CERTIFICATES = [
   {
     id: 8,
     title: 'Asistente en Remuneraciones',
-    number: null, // no disponible
-    date: 'Diciembre 2023',
+    number:'9772292',
+    date: '23-12-2023',
     year: 2023,
     issuer: 'INACAP',
     issuerUrl: 'https://www.inacap.cl',
     description: 'Liquidación de sueldos y haberes, cotizaciones previsionales y de salud, leyes laborales aplicadas a remuneraciones, finiquitos y manejo de sistemas de RRHH.',
-  },
+  }, { id: 9, title: 'Excel (8h · Serie OA-2025-0312000887399)', number: 'OA-2025-0312000887399', date: '12-03-2025', year: 2025, issuer: 'Santander Open Academy', issuerUrl: 'https://www.santanderopenacademy.com', description: 'Manejo de hojas de cálculo, fórmulas y análisis de datos en Excel.' }, { id: 10, title: 'Prompt Engineering: How to talk to the AIs', number: null, date: '07-06-2025', year: 2025, issuer: 'LinkedIn Learning', issuerUrl: 'https://www.linkedin.com/learning/', description: 'Diseño de prompts efectivos y comunicación estratégica con modelos de inteligencia artificial.' }, { id: 11, title: 'Liderazgo con Inteligencia Emocional', number: null, date: '06-06-2025', year: 2025, issuer: 'LinkedIn Learning', issuerUrl: 'https://www.linkedin.com/learning/', description: 'Gestión emocional, empatía, comunicación asertiva y liderazgo efectivo de equipos.' }, { id: 12, title: 'AI Fluency for students', number: null, date: '11-12-2026', year: 2026, issuer: 'Anthropic Claude Academy', issuerUrl: 'https://anthropic.skilljar.com', description: 'Fundamentos de fluidez en IA aplicada al aprendizaje, investigación y productividad académica.' },
+    { id: 13, title: 'AI Fluency: Framework and foundations', number: null, date: '23-11-2026', year: 2026, issuer: 'Anthropic Claude Academy', issuerUrl: 'https://anthropic.skilljar.com', description: 'Marco conceptual 4D y bases prácticas para la colaboración responsable y efectiva con IA.' }, { id: 14, title: 'AI Fluency for builders', number: null, date: '16-11-2026', year: 2026, issuer: 'Anthropic Claude Academy', issuerUrl: 'https://anthropic.skilljar.com', description: 'Construcción de soluciones, flujos de trabajo y aplicaciones prácticas con modelos de IA.' }, { id: 15, title: 'Claude 101 & Claude Code 101', number: null, date: '14-04-2026', year: 2026, issuer: 'Anthropic Claude Academy', issuerUrl: 'https://anthropic.skilljar.com', description: 'Uso esencial de Claude y Claude Code para desarrollo, automatización y asistencia técnica.' },
 ];
 
-const YEARS = [2025, 2024, 2023];
+const YEARS = [2026, 2025, 2024, 2023];
 
 export default function Certifications() {
   const [selectedYear, setSelectedYear] = useState(null);
