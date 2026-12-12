@@ -211,7 +211,19 @@ export default function Navbar() {
               className="group-hover:rotate-12 transition-transform"
             />
           </motion.a>
-
+ {/* Finance Nexus link */}
+          <motion.a
+            href="/centro-estrategia"
+            className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-accent/10 border border-accent/30 text-accent text-xs font-semibold hover:bg-accent/20 hover:border-accent/60 transition-all duration-200 group"
+            whileHover={!reducedMotion ? { scale: 1.05, y: -2 } : {}}
+            whileTap={!reducedMotion ? { scale: 0.95 } : {}}
+          >
+           Centro de Estrategia
+            <ExternalLink
+              size={10}
+              className="group-hover:rotate-12 transition-transform"
+            />
+          </motion.a>
           {/* Mobile menu toggle */}
           <motion.button
             className="xl:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-surface border border-border-dark text-text-muted hover:text-text-main transition-colors relative z-20"
@@ -338,6 +350,19 @@ export default function Navbar() {
                   whileHover={!reducedMotion ? { scale: 1.02 } : {}}
                 >
                   Finance Nexus
+                  <ExternalLink size={12} />
+                </motion.a>
+                     <motion.a
+                  href="/centro-estrategia"
+                  className="inline-flex w-full items-center gap-2 px-4 py-2.5 rounded-lg bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20 transition-all duration-200"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    delay: NAV_ITEMS.length * 0.05 + 0.25,
+                  }}
+                  whileHover={!reducedMotion ? { scale: 1.02 } : {}}
+                >
+                  Centro de Estrategia
                   <ExternalLink size={12} />
                 </motion.a>
               </div>
