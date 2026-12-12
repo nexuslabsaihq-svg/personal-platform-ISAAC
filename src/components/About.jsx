@@ -6,18 +6,18 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const QUICK_INFO = [
   { icon: User, label: 'Nombre', value: 'Isaac Patricio Pastén Díaz' },
-  { icon: MapPin, label: 'Ubicación', value: 'Macul, Santiago' },
-  { icon: Mail, label: 'Email', value: 'isaacpasten.dev@gmail.com' },
-  { icon: Calendar, label: 'Disponibilidad', value: 'Abierto a trabajar' },
+  { icon: MapPin, label: 'Ubicación', value: 'Santiago, Región Metropolitana, Chile' },
+  { icon: Mail, label: 'Email', value: 'isaacipp1709@gmail.com' },
+  { icon: Calendar, label: 'Disponibilidad', value: 'Práctica Profesional (360h) · Disponible' },
 ];
 
 const SKILLS = [
-  { name: 'Excel Intermedio', level: 65, color: 'accent' },
-  { name: 'Power BI Básico', level: 40, color: 'accent' },
+  { name: 'Excel Intermedio', level: 70, color: 'accent' },
+  { name: 'Power BI en formación', level: 45, color: 'accent' },
   { name: 'HCMFRONT ERP', level: 70, color: 'accent' },
   { name: 'Gestión de Equipos', level: 80, color: 'gold' },
   { name: 'Atención al Cliente', level: 90, color: 'gold' },
-  { name: 'IA Aplicada', level: 75, color: 'violet-custom' },
+  { name: 'IA Aplicada', level: 80, color: 'violet-custom' },
 ];
 
 const COLOR_MAP = {
@@ -154,9 +154,9 @@ export default function About() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.1 }}
               >
-                Soy estudiante en etapa final de{' '}
+                Curso el último año de{' '}
                 <strong className="text-text-main">Ingeniería en Administración de Empresas</strong>{' '}
-                en INACAP, con foco en gestión operativa, control de procesos y automatización
+                en INACAP Sede Ñuñoa, con foco en gestión operativa, control de procesos y automatización
                 administrativa con Inteligencia Artificial.
               </motion.p>
               <motion.p
@@ -167,7 +167,7 @@ export default function About() {
               >
                 Lideré equipos de <strong className="text-text-main">7+ personas</strong> en
                 operaciones de retail gastronómico de alto flujo, obtuve una nota de egreso de{' '}
-                <strong className="text-text-main">5.9</strong> y actualmente desarrollo{' '}
+                <strong className="text-text-main">5.9</strong> en el Título Técnico de Nivel Superior en Administración de Empresas (Ene. 2025) y actualmente desarrollo{' '}
                 <strong className="text-text-main">Finance Nexus</strong>, un ERP financiero
                 para PYMEs chilenas con integración de IA (Gemini API).
               </motion.p>
@@ -195,7 +195,7 @@ export default function About() {
           </RevealOnScroll>
 
           {/* CTA download CV */}
-          <RevealOnScroll delay={0.3}>
+          <RevealOnScroll delay={0.3}><div className="flex flex-wrap items-center gap-6">
             <motion.a
               href="/cv"
               className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-white transition-colors group"
@@ -204,7 +204,7 @@ export default function About() {
               <Zap size={14} className="group-hover:rotate-12 transition-transform" />
               Ver CV interactivo completo
               <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </motion.a>
+            </motion.a><motion.a href="/centro-estrategia" className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-white transition-colors group" whileHover={{ x: 4 }}><Zap size={14} className="group-hover:rotate-12 transition-transform" />Abrir Centro de Estrategia<ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" /></motion.a></div>
           </RevealOnScroll>
         </div>
 
