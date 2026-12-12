@@ -15,7 +15,7 @@ export default function CentroEstrategiaPage() {
         </Link>
       </header>
       <iframe
-        src="/centro-estrategia-original.html"
+        src="/centro_de_estrategia_cv_trazabilidad_cuadernos_isaac_patricio_past_n_d_az.html"
         title="Centro de Estrategia CV"
         className="w-full min-h-[100vh] flex-1 border-0"
       />
