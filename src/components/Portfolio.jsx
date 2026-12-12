@@ -6,7 +6,7 @@ import { usePointerDevice } from '../hooks/usePointerDevice';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const TABS = [
-  { id: 'projects', label: 'Projects', icon: FolderGit2 },
+  { id: 'projects', label: 'Proyectos', icon: FolderGit2 },
   { id: 'certificates', label: 'Certificaciones', icon: Award },
   { id: 'tech-stack', label: 'Stack Técnico', icon: Cpu },
 ];
