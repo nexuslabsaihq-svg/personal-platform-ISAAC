@@ -4,17 +4,17 @@ import { ArrowUp, Github, Linkedin, Mail, Heart, Code2, Zap } from 'lucide-react
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const FOOTER_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Process', href: '#process' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Inicio', href: '#home' },
+  { label: 'Sobre m\u00ed', href: '#about' },
+  { label: 'Portafolio', href: '#portfolio' },
+  { label: 'Proceso', href: '#process' },
+  { label: 'Contacto', href: '#contact' },
 ];
 
 const SOCIAL_LINKS = [
   { icon: Github, href: 'https://github.com/nexuslabsaihq-svg', label: 'GitHub', color: 'hover:text-white' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/isaacpasten', label: 'LinkedIn', color: 'hover:text-blue-400' },
-  { icon: Mail, href: 'mailto:isaacpasten.dev@gmail.com', label: 'Email', color: 'hover:text-accent' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/isaac-patricio-diaz-14041b3b3', label: 'LinkedIn', color: 'hover:text-blue-400' },
+  { icon: Mail, href: 'mailto:isaacipp1709@gmail.com', label: 'Email', color: 'hover:text-accent' },
 ];
 
 export default function Footer() {
@@ -179,7 +179,7 @@ export default function Footer() {
           animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 0.5 }}
         >
-          <p>© 2026 Isaac Pastén Díaz. Todos los derechos reservados.</p>
+          <p>© 2026 Isaac Patricio  Pastén Díaz. Todos los derechos reservados.</p>
 
           <motion.div
             className="flex items-center gap-1.5"
