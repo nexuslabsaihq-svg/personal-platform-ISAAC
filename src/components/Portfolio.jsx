@@ -7,8 +7,8 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const TABS = [
   { id: 'projects', label: 'Projects', icon: FolderGit2 },
-  { id: 'certificates', label: 'Certificates', icon: Award },
-  { id: 'tech-stack', label: 'Tech Stack', icon: Cpu },
+  { id: 'certificates', label: 'Certificaciones', icon: Award },
+  { id: 'tech-stack', label: 'Stack Técnico', icon: Cpu },
 ];
 
 const PROJECTS = [
@@ -39,10 +39,10 @@ const PROJECTS = [
     badgeColor: 'bg-green-custom/15 text-green-custom border-green-custom/40',
     description: 'Informe de evaluación sumativa y tangibilización de servicios enfocado en satisfacción, retención de clientes y experiencia de usuario en telecomunicaciones.',
     tags: ['INACAP', 'Experiencia del Usuario'],
-    link: '#',
+    link: 'https://docs.google.com/document/d/1WU8YMOMcZHCro7J9gQFfTJ-rwfBzC4isbLbZ_SgLRjU/edit?usp=drivesdk',
     featured: false,
     accentColor: '#4ADE80',
-  },
+  }, { title: 'Centro de Estrategia & CV Maestro', badge: 'Estrategia', badgeColor: 'bg-purple-custom/15 text-purple-custom border-purple-custom/40', description: 'Centro de Estrategia, análisis ejecutivo y CV Maestro interactivo.', tags: ['Estrategia', 'CV Maestro'], deepLink: '/centro-estrategia', featured: true, accentColor: '#9B7FFF' },
 ];
 
 const CERTIFICATES = [
@@ -60,7 +60,7 @@ const TECH_STACK = {
   'Gestión & Negocios': [
     { name: 'Excel / Google Sheets', level: 'Intermedio' },
     { name: 'Power BI', level: 'Básico' },
-    { name: 'HCMFRONT ERP', level: 'Avanzado' },
+    { name: 'HCMFRONT ERP', level: 'Intermedio (70%)' },
     { name: 'BPMN 2.0', level: 'Intermedio' },
     { name: 'Gestión de Proyectos Scrum', level: 'Intermedio' },
   ],
