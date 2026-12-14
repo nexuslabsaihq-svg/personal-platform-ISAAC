@@ -94,7 +94,7 @@
         background: #FFFFFF !important;
         color: #111827 !important;
       }
-      #app-header, #app-nav, #cv-controls, #cv-subnav, #tab-concordancia, #tab-proyectos, #tab-certificaciones, #tab-cuadernos, #tab-ruta, #tab-ia, #tab-matriz, #tab-postulaciones, #toast-msg {
+      #app-header, #app-nav, #cv-controls, #cv-subnav, #tab-concordancia, #tab-proyectos, #tab-certificaciones, #tab-cuadernos, #tab-ruta, #tab-ia, #tab-postulaciones, #toast-msg {
         display: none !important;
       }
       #tab-cv {
@@ -168,13 +168,9 @@
         <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
         <span>7. Ecosistema IA</span>
       </button>
-      <button type="button" data-tab="matriz" class="tab-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg text-[11px] sm:text-xs font-medium bg-[#1A202E] text-slate-300 border border-slate-700/60 hover:bg-slate-800 transition-colors min-h-[40px] justify-center sm:justify-start">
-        <i data-lucide="table-2" class="w-3.5 h-3.5 shrink-0"></i>
-        <span>8. Matriz 2020–2026</span>
-      </button>
-      <button type="button" data-tab="postulaciones" class="tab-btn col-span-2 sm:col-span-1 inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg text-[11px] sm:text-xs font-medium bg-[#1A202E] text-slate-300 border border-slate-700/60 hover:bg-slate-800 transition-colors min-h-[40px] justify-center sm:justify-start">
+      <button type="button" data-tab="postulaciones" class="tab-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-lg text-[11px] sm:text-xs font-medium bg-[#1A202E] text-slate-300 border border-slate-700/60 hover:bg-slate-800 transition-colors min-h-[40px] justify-center sm:justify-start">
         <i data-lucide="briefcase" class="w-3.5 h-3.5 shrink-0"></i>
-        <span>9. Postulaciones</span>
+        <span>8. Postulaciones</span>
       </button>
     </nav>
   </header>
@@ -467,46 +463,7 @@
       <div id="cert-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- TAB 3: MATRIZ COMPLETA 2020-2026 -->
-    <section id="tab-matriz" class="hidden space-y-4">
-      <div class="card-exec p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-          <input id="matrix-search" type="text" placeholder="Buscar empresa, RUT, certificado, proyecto..." class="w-full sm:w-72 min-h-[44px] px-3 py-2 rounded-lg bg-[#0B0E14] border border-slate-700 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500" />
-          <select id="matrix-cat" class="min-h-[44px] px-3 py-2 rounded-lg bg-[#0B0E14] border border-slate-700 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-blue-500">
-            <option value="ALL">Todas las categorías</option>
-            <option value="LABORAL">Laboral (AFP UNO / Mi DT / Otros)</option>
-            <option value="HONORARIOS">Honorarios SII &amp; Eventos</option>
-            <option value="ACADEMICO">Académico, VcM &amp; Certificaciones</option>
-            <option value="PROYECTOS">Proyectos &amp; GitHub</option>
-          </select>
-          <select id="matrix-status" class="min-h-[44px] px-3 py-2 rounded-lg bg-[#0B0E14] border border-slate-700 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-blue-500">
-            <option value="ALL">Todos los estados</option>
-            <option value="Acreditado">Acreditado</option>
-            <option value="Corroborado">Corroborado</option>
-            <option value="Parcial">Parcial</option>
-            <option value="En curso">En curso</option>
-            <option value="Omitido">Omitido</option>
-          </select>
-        </div>
-        <div id="matrix-count" class="text-xs text-slate-400 font-mono-num"></div>
-      </div>
-
-      <div class="card-exec overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[760px]">
-          <thead>
-            <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px] bg-[#10141F]">
-              <th class="py-3 px-4">Período</th>
-              <th class="py-3 px-4">Entidad / Hito</th>
-              <th class="py-3 px-4">Rol / Detalle Verificado</th>
-              <th class="py-3 px-4">Respaldo</th>
-              <th class="py-3 px-4">Estado</th>
-              <th class="py-3 px-4">Uso en CV</th>
-            </tr>
-          </thead>
-          <tbody id="matrix-tbody" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
-        </table>
-      </div>
-    </section>
+     
 
     <!-- TAB 4: EVALUACIONES PSICOLÓGICAS Y SANEAMIENTO -->
     <section id="tab-ruta" class="hidden space-y-6">
@@ -572,16 +529,7 @@
       </div>
 
 
-      <!-- Checklist -->
-      <div class="card-exec p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <h2 class="text-sm sm:text-base font-semibold text-slate-100">
-            Hoja de Ruta de Saneamiento Externo (Pre-Postulación)
-          </h2>
-          <span id="checklist-progress" class="text-xs font-mono-num text-amber-300">0/6 completado</span>
-        </div>
-        <div id="checklist-container" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1"></div>
-      </div>
+       
     </section>
 
     
@@ -1843,43 +1791,7 @@
         return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
       }
 
-      function renderMatrix() {
-        const q = searchInput.value.trim().toLowerCase();
-        const cat = catSelect.value;
-        const st = statusSelect.value;
-
-        const filtered = MATRIX_DATA.filter((row) => {
-          const matchCat = cat === 'ALL' || row.cat === cat;
-          const matchStatus = st === 'ALL' || row.status === st;
-          const blob = (row.period + ' ' + row.entity + ' ' + row.role + ' ' + row.backup + ' ' + row.cvUse).toLowerCase();
-          const matchQ = !q || blob.includes(q);
-          return matchCat && matchStatus && matchQ;
-        });
-
-        countEl.textContent = filtered.length + ' de ' + MATRIX_DATA.length + ' registros';
-
-        if (filtered.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">No hay registros que coincidan con el filtro aplicado.</td></tr>';
-          return;
-        }
-
-        tbody.innerHTML = filtered.map((r) => `
-          <tr class="hover:bg-slate-800/30 transition-colors">
-            <td class="py-2.5 px-4 font-mono-num text-xs whitespace-nowrap text-slate-300">${r.period}</td>
-            <td class="py-2.5 px-4 font-medium text-slate-100">${r.entity}</td>
-            <td class="py-2.5 px-4 text-slate-300">${r.role}</td>
-            <td class="py-2.5 px-4 text-xs text-slate-400">${r.backup}</td>
-            <td class="py-2.5 px-4 whitespace-nowrap">
-              <span class="px-2 py-0.5 text-[11px] rounded border ${badgeClass(r.status)}">${r.status}</span>
-            </td>
-            <td class="py-2.5 px-4 text-xs text-slate-300">${r.cvUse}</td>
-          </tr>
-        `).join('');
-      }
-
-      searchInput.addEventListener('input', renderMatrix);
-      catSelect.addEventListener('change', renderMatrix);
-      statusSelect.addEventListener('change', renderMatrix);
+       
 
       // Tab 5: Cuadernos NotebookLM
       const nbButtons = document.querySelectorAll('.nb-sub-btn');
@@ -3366,8 +3278,7 @@ document.getElementById('skill-search')?.addEventListener('input', renderAiEcosy
         renderPostulaciones();
         initCharts();
         renderCV('practica');
-        renderMatrix();
-        renderChecklist();
+         
         renderNotebookCards('inacap2026');
         refreshIcons();
       });
