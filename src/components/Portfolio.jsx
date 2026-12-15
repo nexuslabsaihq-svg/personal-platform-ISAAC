@@ -12,37 +12,95 @@ const TABS = [
 ];
 
 const PROJECTS = [
+  // BLOQUE 1: Proyectos Académicos INACAP
   {
+    category: 'inacap',
+    title: 'Sensitel — Diagnóstico Empresarial',
+    badge: 'INACAP · Diagnóstico',
+    badgeColor: 'bg-green-custom/15 text-green-custom border-green-custom/30',
+    description: 'Análisis organizacional, financiero y propuesta de mejora integral para empresa de servicios de telecomunicaciones.',
+    problem: 'Resuelve la falta de visibilidad sobre brechas operativas, estructura de costos y cuellos de botella administrativos en la operación.',
+    profileProof: 'Demuestra capacidad analítica, diagnóstico financiero-organizacional y formulación de planes de mejora viables.',
+    tags: ['Diagnóstico Organizacional', 'Análisis Financiero', 'Propuesta de Mejora'],
+    accentColor: '#3DDC97',
+    links: [
+      { label: 'Informe PDF', url: 'https://drive.google.com/file/d/1gpgQom9TTPp9LneWt4g8RIvVj1-tAOzk/view' },
+      { label: 'Presentación Definitiva', url: 'https://docs.google.com/presentation/d/1tbC5nWsZrTsr8Nc0X007Wau2ffZb8CfiGY91A4tXfNY/view' },
+    ],
+  },
+  {
+    category: 'inacap',
+    title: 'Barrio Brasil Vivo (FGIE03) — Innovación & Prototipos',
+    badge: 'INACAP · Innovación',
+    badgeColor: 'bg-green-custom/15 text-green-custom border-green-custom/30',
+    description: 'Diseño de solución territorial y prototipado orientado a revitalizar la experiencia comunitaria y comercial del sector.',
+    problem: 'Aborda la desconexión entre actores locales y la necesidad de soluciones territoriales centradas en las personas.',
+    profileProof: 'Demuestra pensamiento de diseño (Design Thinking), prototipado rápido e innovación aplicada al entorno real.',
+    tags: ['Innovación Territorial', 'Prototipado', 'Design Thinking'],
+    accentColor: '#3DDC97',
+    links: [
+      { label: 'Presentación Prototipos', url: 'https://docs.google.com/presentation/d/1cCZOa9aznovr4GzG_bwMna4WM-BXF0GA6sRM8glC9ms/view' },
+      { label: 'Informe Interactivo', url: 'https://drive.google.com/file/d/1JGkbAXYQ7HHKqei0KPdsonJaXuU2_Gzg/view' },
+    ],
+  },
+  {
+    category: 'inacap',
+    title: 'WOM Chile — Experiencia del Usuario (UX)',
+    badge: 'INACAP · UX & Cultura',
+    badgeColor: 'bg-green-custom/15 text-green-custom border-green-custom/30',
+    description: 'Evaluación integral de cultura digital, puntos de contacto omnicanal y experiencia cliente en telecomunicaciones.',
+    problem: 'Identifica fricciones en el viaje del usuario y oportunidades de mejora en la adopción digital y atención al cliente.',
+    profileProof: 'Demuestra dominio de metodologías UX, análisis de experiencia cliente y comunicación ejecutiva de hallazgos.',
+    tags: ['UX Research', 'Cultura Digital', 'Experiencia Cliente'],
+    accentColor: '#3DDC97',
+    links: [
+      { label: 'Presentación Oral Élite', url: 'https://docs.google.com/presentation/d/1Ars05aDl5-wwUlO8DBWeJkaMwydnZPRF_LI9h3oWHGM/view' },
+      { label: 'Informe Escrito', url: 'https://docs.google.com/document/d/12NJDD5XxNvU7mrizAKgfIKESAtxUbta7aMTxbbYcbZA/view' },
+    ],
+  },
+  {
+    category: 'inacap',
+    title: 'Renacimiento Minimarket — Estrategia y Control de Gestión',
+    badge: 'INACAP · Control PYME',
+    badgeColor: 'bg-green-custom/15 text-green-custom border-green-custom/30',
+    description: 'Ordenamiento operativo, control de inventarios y estructuración financiera para negocio minorista PYME.',
+    problem: 'Soluciona el desorden en flujo de caja, control de mermas, reposición de stock y falta de indicadores de rentabilidad.',
+    profileProof: 'Demuestra aplicación práctica de control de gestión, finanzas PYME y estandarización de procesos comerciales.',
+    tags: ['Control de Gestión', 'Ordenamiento PYME', 'Flujo de Caja'],
+    accentColor: '#3DDC97',
+    links: [],
+  },
+  // BLOQUE 2: Tecnología, IA & Sistemas
+  {
+    category: 'tech',
     title: 'Finance Nexus',
-    badge: 'Full Stack',
+    badge: 'ERP SaaS · SII / Previred',
     badgeColor: 'bg-accent/15 text-accent border-accent/40',
-    description: 'Fundador y desarrollador de ERP financiero para PYMEs chilenas. Plataforma integral de control de liquidez, facturación y métricas de rentabilidad operativa.',
-    tags: ['React', 'Firebase', 'Gemini API'],
-    link: 'https://finance-nexus.vercel.app',
+    description: 'ERP SaaS adaptado a la normativa chilena (SII / Previred) para gestión financiera, remuneraciones y control de liquidez PYME.',
+    problem: 'Resuelve la fragmentación contable, el cálculo manual de obligaciones tributarias/previsionales y la falta de KPIs en tiempo real.',
+    profileProof: 'Demuestra capacidad de traducir normativa chilena y gestión administrativa en arquitectura de software productiva.',
+    tags: ['React', 'Firebase', 'Normativa SII/Previred', 'Gemini API'],
     deepLink: '/finance-nexus',
     featured: true,
     accentColor: '#6B9BFF',
+    links: [
+      { label: 'Ver Plataforma', url: 'https://finance-nexus.vercel.app' },
+    ],
   },
   {
-    title: 'Ecosistema NOSTRADAMUZ',
-    badge: 'IA Aplicada',
-    badgeColor: 'bg-violet-custom/15 text-violet-custom border-violet-custom/40',
-    description: 'Sistema propio de orquestación de agentes de IA con 8+ skills especializadas para automatización de flujos y análisis de contexto empresarial avanzado.',
-    tags: ['Claude', 'Gemini', 'Prompt Engineering'],
-    link: 'https://github.com/nexuslabsaihq-svg/personal-platform-ISAAC',
-    featured: true,
-    accentColor: '#9B7FFF',
+    category: 'tech',
+    title: 'Dante AI Core / La Casa de Dante',
+    badge: 'Sistema Multi-Agente',
+    badgeColor: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+    description: 'Arquitectura multi-agente orientada a automatización inteligente de flujos operativos, análisis y orquestación de tareas.',
+    problem: 'Elimina tareas repetitivas de coordinación, procesamiento de información y seguimiento operativo mediante agentes especializados.',
+    profileProof: 'Demuestra visión tecnológica avanzada, diseño de sistemas con IA aplicada y ejecución técnica en entornos reales.',
+    tags: ['Multi-Agente', 'IA Aplicada', 'Automatización', 'GitHub'],
+    accentColor: '#A78BFA',
+    links: [
+      { label: 'GitHub', url: 'https://github.com/isaacipp1709-cloud', icon: 'github' },
+    ],
   },
-  {
-    title: 'Análisis UX — WOM Chile',
-    badge: 'Académico',
-    badgeColor: 'bg-green-custom/15 text-green-custom border-green-custom/40',
-    description: 'Informe de evaluación sumativa y tangibilización de servicios enfocado en satisfacción, retención de clientes y experiencia de usuario en telecomunicaciones.',
-    tags: ['INACAP', 'Experiencia del Usuario'],
-    link: 'https://docs.google.com/document/d/1WU8YMOMcZHCro7J9gQFfTJ-rwfBzC4isbLbZ_SgLRjU/edit?usp=drivesdk',
-    featured: false,
-    accentColor: '#4ADE80',
-  }, { title: 'Centro de Estrategia & CV Maestro', badge: 'Estrategia', badgeColor: 'bg-purple-custom/15 text-purple-custom border-purple-custom/40', description: 'Centro de Estrategia, análisis ejecutivo y CV Maestro interactivo.', tags: ['Estrategia', 'CV Maestro'], deepLink: '/centro-estrategia', featured: true, accentColor: '#9B7FFF' },
 ];
 
 const CERTIFICATES = [
@@ -160,7 +218,20 @@ function ProjectCard({ project, index, total }) {
           <p className="text-sm text-text-muted leading-relaxed flex-1 mb-4 relative z-10">
             {project.description}
           </p>
-
+            {(project.problem || project.profileProof) && (
+              <div className="bg-base/60 border border-border-dark/60 rounded-lg p-3 space-y-1.5 mb-4 text-xs relative z-10">
+                {project.problem && (
+                  <p className="text-text-muted leading-relaxed">
+                    <span className="text-white font-semibold">Problema que resuelve:</span> {project.problem}
+                  </p>
+                )}
+                {project.profileProof && (
+                  <p className="text-text-muted leading-relaxed">
+                    <span className="text-accent font-semibold">Qué demuestra:</span> {project.profileProof}
+                  </p>
+                )}
+              </div>
+            )}
           {/* Tags — reveal on hover */}
           <motion.div className="flex flex-wrap gap-1.5 mb-4 relative z-10">
             {project.tags.map((tag) => (
@@ -176,35 +247,33 @@ function ProjectCard({ project, index, total }) {
             ))}
           </motion.div>
 
-          {/* Links — appear on hover */}
-          <motion.div
-            className="flex items-center gap-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 relative z-10"
-            initial={{ opacity: 0, y: 8 }}
-          >
-            {project.deepLink && (
-              <motion.a
-                href={project.deepLink}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:text-white transition-colors group/link"
-                whileHover={{ x: 4 }}
-              >
-                Ver en detalle{' '}
-                <ArrowRight size={12} className="group-hover/link:translate-x-1 transition-transform" />
-              </motion.a>
-            )}
-            {project.link && project.link !== '#' && (
-              <motion.a
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-muted hover:text-text-main transition-colors group/link"
-                whileHover={{ x: 2 }}
-              >
-                <ExternalLink size={12} className="group-hover/link:rotate-12 transition-transform" />
-                Visitar
-              </motion.a>
+                  {/* Links */}
+            {(project.deepLink || (project.links && project.links.length > 0)) && (
+              <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-border-dark/60 relative z-10">
+                {project.deepLink && (
+                  <a
+                    href={project.deepLink}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:text-accent/80 bg-accent/10 border border-accent/30 px-2.5 py-1.5 rounded-lg transition-colors"
+                  >
+                    <ExternalLink size={13} />
+                    Ver Módulo
+                  </a>
+                )}
+                {project.links?.map((item) => (
+                  <a
+                    key={item.url}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-white/90 hover:text-accent bg-base/70 hover:bg-accent/10 border border-border-dark hover:border-accent/40 px-2.5 py-1.5 rounded-lg transition-colors"
+                  >
+                    {item.icon === 'github' ? <Github size={13} /> : <ExternalLink size={13} />}
+                    {item.label}
+                  </a>
+                ))}
+              </div>
             )}
           </motion.div>
-        </motion.div>
       </TiltCard>
     </RevealOnScroll>
   );
@@ -385,13 +454,33 @@ export default function Portfolio() {
             transition={{ duration: 0.3, ease: 'easeOut' }}
           >
             {/* PROJECTS */}
-            {activeTab === 'projects' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {PROJECTS.map((project, i) => (
-                  <ProjectCard key={project.title} project={project} index={i} total={PROJECTS.length} />
-                ))}
+                 {activeTab === 'projects' && (
+            <div className="space-y-12">
+              <div>
+                <h3 className="text-lg font-display font-bold text-white mb-6 flex items-center gap-2.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-green-custom" />
+                  Proyectos Académicos INACAP
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {PROJECTS.filter((p) => p.category === 'inacap').map((project, i, arr) => (
+                    <ProjectCard key={project.title} project={project} index={i} total={arr.length} />
+                  ))}
+                </div>
               </div>
-            )}
+
+              <div>
+                <h3 className="text-lg font-display font-bold text-white mb-6 flex items-center gap-2.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-accent" />
+                  Tecnología, IA & Sistemas
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {PROJECTS.filter((p) => p.category === 'tech').map((project, i, arr) => (
+                    <ProjectCard key={project.title} project={project} index={i} total={arr.length} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
 
             {/* CERTIFICATES */}
             {activeTab === 'certificates' && (
