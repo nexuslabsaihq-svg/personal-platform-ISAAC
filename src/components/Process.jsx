@@ -13,6 +13,7 @@ const PROCESS_STEPS = [
     icon: Search,
     color: 'accent',
     bgGradient: 'from-accent/10 to-accent/5',
+    deliverables: ['Matriz FODA', 'Levantamiento de brechas operativas', 'Revisión de flujo de caja'],
   },
   {
     step: '02',
@@ -21,6 +22,7 @@ const PROCESS_STEPS = [
     icon: CalendarDays,
     color: 'violet-custom',
     bgGradient: 'from-violet-custom/10 to-violet-custom/5',
+  deliverables: ['Carta Gantt', 'Programación de turnos en HCMFront', 'Presupuesto y metas de merma/ticket'],
   },
   {
     step: '03',
@@ -29,6 +31,7 @@ const PROCESS_STEPS = [
     icon: Play,
     color: 'green-custom',
     bgGradient: 'from-green-custom/10 to-green-custom/5',
+  deliverables: ['Operación diaria en POS/ERP', 'Coordinación de equipo (7+ personas)', 'Cumplimiento de protocolos'],
   },
   {
     step: '04',
@@ -36,6 +39,7 @@ const PROCESS_STEPS = [
     desc: 'Verificar el cumplimiento riguroso de procedimientos, normas y estándares.',
     icon: ShieldAlert,
     color: 'gold',
+     deliverables: ['Monitoreo de KPIs diarios', 'Arqueos de caja', 'Reposición e inventario crítico'],
     bgGradient: 'from-gold/10 to-gold/5',
   },
   {
@@ -44,6 +48,7 @@ const PROCESS_STEPS = [
     desc: 'Revisar cuadraturas financieras, control de inventario y análisis de desviaciones.',
     icon: CheckCircle,
     color: 'accent',
+     deliverables: ['Verificación documental (normativa SII, DT y Previred)', 'Conciliación financiera', 'Detección de desviaciones'],
     bgGradient: 'from-accent/10 to-accent/5',
   },
   {
@@ -52,6 +57,7 @@ const PROCESS_STEPS = [
     desc: 'Reportar resultados cuantitativos, documentar aprendizajes y cerrar el ciclo.',
     icon: CheckCheck,
     color: 'gold',
+      deliverables: ['Tablero de control', 'Informe ejecutivo accionable', 'Cierre con resultados cuantificables'],
     bgGradient: 'from-gold/10 to-gold/5',
   },
 ];
@@ -123,7 +129,7 @@ function TimelineConnector({ index, total, color, reducedMotion }) {
 }
 
 // Process Card con 3D tilt y glow effects
-function ProcessCard({ step, title, desc, icon: Icon, color, bgGradient, index, total, reducedMotion, isFine }) {
+function ProcessCard({ step, title, desc, deliverables = [], icon: Icon, color, bgGradient, index, total, reducedMotion, isFine }) {
   const cardRef = useRef(null);
   const isInView = useInView(cardRef, { once: true, amount: 0.3 });
   const tiltX = useSpring(0, { stiffness: 300, damping: 25 });
@@ -210,6 +216,8 @@ function ProcessCard({ step, title, desc, icon: Icon, color, bgGradient, index, 
             <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
               {desc}
             </p>
+                     {deliverables.length > 0 && (
+                       <ul className="pt-3 mt-3 border-t border-white/10 space-y-1.5">{deliverables.map((item) => (<li key={item} className="flex items-start gap-2 text-xs text-text-main/90"><span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: colorClass.glow }} /><span>{item}</span></li>))}</ul>)}
           </div>
 
           {/* Progress indicator */}
@@ -314,7 +322,8 @@ export default function Process() {
               <strong className="text-gold">precisión financiera</strong> y{' '}
               <strong className="text-text-main">resultados cuantificables</strong>.
             </p>
-          </motion.div>
+          <            <div className="mt-4 pt-4 border-t border-border-dark/60 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs text-text-muted"><div className="rounded-lg bg-surface/40 p-3 border border-border-dark"><span className="font-semibold text-accent block mb-1">Orden operativo</span><span>Matriz FODA y brechas, carta Gantt, turnos en HCMFront, operación POS/ERP y protocolos (7+ personas).</span></div><div className="rounded-lg bg-surface/40 p-3 border border-border-dark"><span className="font-semibold text-gold block mb-1">Precisión financiera</span><span>Flujo de caja, presupuesto y metas de merma/ticket, arqueos, inventario crítico, normativa SII/DT/Previred y conciliación.</span></div><div className="rounded-lg bg-surface/40 p-3 border border-border-dark"><span className="font-semibold text-text-main block mb-1">Resultados cuantificables</span><span>KPIs diarios, detección de desviaciones, tablero de control, informe ejecutivo accionable y cierre medible.</span></div></div>
+            /motion.div>
         </RevealOnScroll>
       </div>
     </section>
