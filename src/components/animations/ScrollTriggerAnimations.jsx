@@ -15,7 +15,7 @@ import { motion, useInView, useScroll, useTransform } from 'framer-motion';
  */
 export function useScrollTrigger(ref, options = {}) {
   const {
-    threshold = 0.2,
+    threshold = 0.05,
     once = true,
     margin = '0px',
   } = options;
@@ -43,12 +43,12 @@ export function ScrollReveal({
   children,
   variant = 'slideUp',
   delay = 0,
-  duration = 0.6,
+  duration = 0.32,
   once = true,
   className = '',
 }) {
   const ref = useRef(null);
-  const isInView = useScrollTrigger(ref, { threshold: 0.2, once });
+  const isInView = useScrollTrigger(ref, { threshold: 0.05, once });
 
   const variants = {
     fade: {
@@ -56,27 +56,27 @@ export function ScrollReveal({
       visible: { opacity: 1 },
     },
     slideUp: {
-      hidden: { opacity: 0, y: 40 },
+      hidden: { opacity: 0, y: 14 },
       visible: { opacity: 1, y: 0 },
     },
     slideLeft: {
-      hidden: { opacity: 0, x: -40 },
+      hidden: { opacity: 0, x: -14 },
       visible: { opacity: 1, x: 0 },
     },
     slideRight: {
-      hidden: { opacity: 0, x: 40 },
+      hidden: { opacity: 0, x: 14 },
       visible: { opacity: 1, x: 0 },
     },
     scale: {
-      hidden: { opacity: 0, scale: 0.8 },
+      hidden: { opacity: 0, scale: 0.96 },
       visible: { opacity: 1, scale: 1 },
     },
     blur: {
-      hidden: { opacity: 0, filter: 'blur(10px)' },
+      hidden: { opacity: 0, filter: 'blur(4px)' },
       visible: { opacity: 1, filter: 'blur(0px)' },
     },
     rotateIn: {
-      hidden: { opacity: 0, rotate: -10 },
+      hidden: { opacity: 0, rotate: -3 },
       visible: { opacity: 1, rotate: 0 },
     },
   };
@@ -111,12 +111,12 @@ export function ScrollReveal({
  */
 export function StaggerContainer({
   children,
-  staggerDelay = 0.1,
+  staggerDelay = 0.04,
   once = true,
   className = '',
 }) {
   const ref = useRef(null);
-  const isInView = useScrollTrigger(ref, { threshold: 0.2, once });
+  const isInView = useScrollTrigger(ref, { threshold: 0.05, once });
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -124,18 +124,18 @@ export function StaggerContainer({
       opacity: 1,
       transition: {
         staggerChildren: staggerDelay,
-        delayChildren: 0.1,
+        delayChildren: 0.02,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 12 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.5,
+        duration: 0.32,
         ease: [0.25, 0.46, 0.45, 0.94],
       },
     },
@@ -206,7 +206,7 @@ export function NumberCounter({
   className = '',
 }) {
   const ref = useRef(null);
-  const isInView = useScrollTrigger(ref, { threshold: 0.5, once: true });
+  const isInView = useScrollTrigger(ref, { threshold: 0.05, once: true });
   const [displayValue, setDisplayValue] = useState(from);
 
   useEffect(() => {
