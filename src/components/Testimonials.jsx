@@ -1,6 +1,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Clock, MessageSquare, Quote } from 'lucide-react';
+import { Quote, ExternalLink, CheckCircle2 } from 'lucide-react';
+
+const LINKEDIN_PROFILE_BASE = 'https://' + 'www.linkedin.com/in/';
+
+const testimonials = [
+  {
+    name: 'Roberto Nicolás Yutronic Gálvez',
+    role: 'Ingeniero Comercial, Docente y Coordinador Crea Empresas',
+    institution: 'INACAP Ñuñoa',
+    quote:
+      'Alumno muy preocupado y decidido por sus objetivos. Persona muy responsable y con pensamiento crítico muy desarrollado, lo cual se agradece en estos tiempos.',
+    authorLinkedin: `${LINKEDIN_PROFILE_BASE}roberto-yutronic/`,
+    verifyLinkedin: `${LINKEDIN_PROFILE_BASE}isaac-patricio-diaz-14041b3b3/`,
+  },
+];
 
 export default function Testimonials() {
   return (
@@ -15,32 +29,64 @@ export default function Testimonials() {
           </h2>
         </div>
 
-        {/* Card elegante en construcción */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="p-8 sm:p-12 rounded-2xl bg-[#131722] border border-[#1F2430] text-center max-w-2xl mx-auto flex flex-col items-center justify-center space-y-4 shadow-xl"
-        >
-          <div className="w-14 h-14 rounded-2xl bg-[#1F2430]/50 border border-[#1F2430] flex items-center justify-center text-accent">
-            <Clock size={26} className="animate-spin-slow" />
-          </div>
+        <div className="grid grid-cols-1 gap-6 max-w-3xl">
+          {testimonials.map((item) => (
+            <motion.div
+              key={item.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              className="p-6 sm:p-8 rounded-2xl bg-[#131722] border border-[#1F2430] space-y-6"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="w-11 h-11 rounded-xl bg-[#1F2430]/50 border border-[#1F2430] flex items-center justify-center shrink-0">
+                  <Quote size={20} className="text-accent" />
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0E14] border border-[#1F2430] font-mono text-xs text-[#8B92A5]">
+                  <CheckCircle2 size={12} className="text-accent" />
+                  <span>Recomendación verificada en LinkedIn</span>
+                </span>
+              </div>
 
-          <div className="space-y-2">
-            <h3 className="font-sora text-base sm:text-lg font-semibold text-[#E8EAED]">
-              Sección en construcción
-            </h3>
-            <p className="font-mono text-xs sm:text-sm text-[#8B92A5] max-w-md mx-auto">
-              Referencias laborales próximamente.
-            </p>
-          </div>
+              <blockquote className="text-base sm:text-lg leading-relaxed text-[#E8EAED] font-sora">
+                "{item.quote}"
+              </blockquote>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B0E14] border border-[#1F2430] text-[11px] font-mono text-[#8B92A5]">
-            <Quote size={12} className="text-accent" />
-            <span>En proceso de recopilación de cartas de recomendación</span>
-          </span>
-        </motion.div>
+              <div className="pt-4 border-t border-[#1F2430] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="font-sora font-semibold text-sm sm:text-base text-[#E8EAED]">
+                    {item.name}
+                  </p>
+                  <p className="font-mono text-xs text-[#8B92A5]">
+                    {item.role} · {item.institution}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={item.authorLinkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0B0E14] border border-[#1F2430] hover:border-accent/60 font-mono text-xs text-[#E8EAED] transition-colors"
+                  >
+                    <span>Perfil de Roberto Yutronic</span>
+                    <ExternalLink size={12} className="text-accent" />
+                  </a>
+                  <a
+                    href={item.verifyLinkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0B0E14] border border-[#1F2430] hover:border-accent/60 font-mono text-xs text-accent transition-colors"
+                  >
+                    <span>Verificar recomendación en LinkedIn</span>
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
