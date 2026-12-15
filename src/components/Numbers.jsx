@@ -9,7 +9,8 @@ const STATS_DATA = [
     value: 7,
     suffix: '+',
     label: 'Personas Lideradas',
-    sublabel: 'Operación retail y turnos',
+sublabel: 'Caja, atención, cocina y reposición',
+detail: 'Coordinación de equipos en caja, atención al cliente, cocina/producción y reposición. Gestión de turnos en HCMFront, arqueos de caja, operación POS, control de mermas y metas diarias.',
     icon: Users,
     color: 'accent',
     accentColor: '#6B9BFF',
@@ -18,7 +19,8 @@ const STATS_DATA = [
     value: 17,
     suffix: '+',
     label: 'Certificaciones Verificadas',
-    sublabel: '8 INACAP + 7 Claude + Santander',
+    sublabel: 'INACAP, Claude, Santander y LinkedIn',
+    detail: 'Especialización en Asistente Administrativo, Remuneraciones, Excel Avanzado, Power BI, IA Aplicada y cursos de LinkedIn Learning.',
     icon: Award,
     color: 'gold',
     accentColor: '#E5C158',
@@ -27,15 +29,18 @@ const STATS_DATA = [
     value: 5.9,
     decimals: 1,
     label: 'Nota de Egreso TNS',
-    sublabel: 'Ranking N°2 de cohorte',
+    sublabel: '2° Lugar Ranking INACAP + Defensa Título Ingeniería',
+    detail: '2° lugar en el ranking de egreso INACAP con Defensa de Título en Ingeniería aprobada. Ramos clave aprobados: Finanzas, Control de Gestión, Remuneraciones, Business Analytics y Planificación Estratégica.',
     icon: Star,
     color: 'violet-custom',
     accentColor: '#9B7FFF',
   },
   {
-    value: 38,
-    label: 'Cotizaciones Formales',
-    sublabel: 'Trayectoria AFP 2020–2025',
+    value: 5,
+    suffix: '+ años',
+    label: 'Continuidad & Trayectoria Operativa',
+    sublabel: 'Permanencia consolidada y contratos acotados',
+    detail: "Experiencias de mayor permanencia en Dunkin', Pedro Juan & Diego y Restobar Delicias, diferenciadas de contratos acotados por temporada, reemplazos o fechas puntuales (Juan Maestro, Fuente Chilena, Taco Bell, Anfitrión INACAP y Telepizza).",
     icon: Trophy,
     color: 'green-custom',
     accentColor: '#4ADE80',
@@ -224,7 +229,7 @@ function StatCard({ stat, index, total, reducedMotion }) {
                   initial={{ opacity: 0, scale: 0 }}
                   animate={isInView ? { opacity: 1, scale: 1 } : {}}
                   transition={{ delay: index * 0.08 + 0.4, duration: 0.3 }}
-                  className={`px-2 py-1 rounded-full text-[10px] font-mono font-semibold ${colorClass.bg} ${colorClass.text} border ${colorClass.border}`}
+            className={`px-2.5 py-1 rounded-full text-xs font-mono font-semibold ${colorClass.bg} ${colorClass.text} border ${colorClass.border}`}
                 >
                   Top {index + 1}
                 </motion.span>
@@ -243,11 +248,10 @@ function StatCard({ stat, index, total, reducedMotion }) {
                     decimals={stat.decimals}
                   />
                 </motion.div>
-
-                <p className="text-xs sm:text-sm font-medium text-text-main">
+          <p className="text-sm sm:text-base font-semibold text-text-main mt-1">
                   {stat.label}
-                </p>
-                <p className="text-[10px] font-mono text-text-muted">
+          </p>
+          <p className="text-xs font-mono text-text-muted leading-snug mt-0.5">
                   {stat.sublabel}
                 </p>
               </motion.div>
@@ -273,17 +277,10 @@ function StatCard({ stat, index, total, reducedMotion }) {
             <div className="relative z-10 text-center space-y-3">
               <Sparkles className={`mx-auto ${colorClass.text}`} size={28} />
               <p className="text-sm font-sora font-semibold text-text-main">
-                Logro verificado
+                {stat.label}
               </p>
               <p className="text-xs text-text-muted leading-relaxed">
-                {stat.color === 'accent' &&
-                  'Experiencia real en liderazgo de equipos.'}
-                {stat.color === 'gold' &&
-                  'Certificaciones oficiales INACAP con registro.'}
-                {stat.color === 'violet-custom' &&
-                  'Nota basada en desempeño académico real.'}
-                {stat.color === 'green-custom' &&
-                  'Ranking según calificación final de cohorte.'}
+                {stat.detail}
               </p>
             </div>
           </motion.div>
