@@ -1017,6 +1017,11 @@ export default function Navbar() {
     } else {
       root.classList.remove('dark');
     }
+    if (typeof document !== 'undefined' && document.body) {
+      // Fondo del body con color explícito para que el cambio se vea siempre
+      document.body.style.backgroundColor = isDark ? '#181512' : '#F5EFE6';
+      document.body.style.color = isDark ? '#F5EFE6' : '#1C1917';
+    }
   }, [isDark]);
 
   const toggleTheme = () => {

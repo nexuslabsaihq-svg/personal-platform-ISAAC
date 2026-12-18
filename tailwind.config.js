@@ -8,11 +8,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: '#0B0E14',
-        surface: '#151A24',
-        'border-dark': '#262C3A',
-        'text-main': '#F5F6F8',
-        'text-muted': '#A8AFC0',
+        base: 'var(--bg-main)',
+        surface: 'var(--bg-card)',
+        'bg-dark': 'var(--bg-dark)',
+        'border-dark': 'var(--border-color)',
+        'text-main': 'var(--text-main)',
+        'text-muted': 'var(--text-muted)',
         accent: {
           DEFAULT: '#6B9BFF',
           hover: '#5A8AEE',

@@ -122,11 +122,11 @@ const SOLUCIONES = [
 
 export default function FinanceNexusPage() {
   return (
-    <div className="min-h-screen bg-[#0B0E14] font-inter">
+    <div className="min-h-screen bg-[var(--bg-dark)] font-inter">
       {/* Nav */}
-      <div className="border-b border-[#262C3A] bg-[#151A24]/80 backdrop-blur-md sticky top-0 z-40">
+      <div className="border-b border-[var(--border-color)] bg-[var(--bg-card)]/80 backdrop-blur-md sticky top-0 z-40">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-          <a href="/" className="inline-flex items-center gap-2 text-sm text-[#A8AFC0] hover:text-[#F5F6F8] transition-colors">
+          <a href="/" className="inline-flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">
             <ArrowLeft size={14} />
             Volver al portafolio
           </a>
@@ -152,10 +152,10 @@ export default function FinanceNexusPage() {
                 <Zap size={11} />
                 Full Stack · IA Aplicada · ERP
               </div>
-              <h1 className="font-sora font-bold text-4xl sm:text-5xl text-[#F5F6F8] mb-4 leading-tight">
+              <h1 className="font-sora font-bold text-4xl sm:text-5xl text-[var(--text-main)] mb-4 leading-tight">
                 Finance Nexus
               </h1>
-              <p className="text-[#A8AFC0] text-lg leading-relaxed mb-6">
+              <p className="text-[var(--text-muted)] text-lg leading-relaxed mb-6">
                 ERP financiero para PYMEs chilenas. Desarrollado desde cero por Isaac Pastén
                 con{' '}
                 <strong className="text-[#6B9BFF]">IA aplicada como componente central</strong>{' '}
@@ -175,7 +175,7 @@ export default function FinanceNexusPage() {
                   href="https://github.com/nexuslabsaihq-svg"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#151A24] border border-[#262C3A] text-[#A8AFC0] hover:text-[#F5F6F8] font-semibold text-sm transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--text-main)] font-semibold text-sm transition-all"
                 >
                   <Github size={14} />
                   GitHub
@@ -186,7 +186,7 @@ export default function FinanceNexusPage() {
 
           {/* 3D Scene */}
           <RevealOnScroll delay={0.2}>
-            <div className="relative rounded-3xl overflow-hidden bg-[#151A24] border border-[#262C3A]" style={{ height: 360 }}>
+            <div className="relative rounded-3xl overflow-hidden bg-[var(--bg-card)] border border-[var(--border-color)]" style={{ height: 360 }}>
               <div className="absolute inset-0 bg-gradient-to-br from-[#6B9BFF]/5 to-[#E5C158]/5" />
               <Suspense fallback={
                 <div className="w-full h-full flex items-center justify-center">
@@ -215,16 +215,16 @@ export default function FinanceNexusPage() {
 
         {/* Rol de Isaac */}
         <RevealOnScroll>
-          <div className="p-6 rounded-2xl bg-[#151A24] border border-[#6B9BFF]/30 mb-12">
+          <div className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[#6B9BFF]/30 mb-12">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-xl bg-[#6B9BFF]/10 border border-[#6B9BFF]/30 flex items-center justify-center text-[#6B9BFF] shrink-0">
                 <Users size={18} />
               </div>
               <div>
-                <h2 className="font-sora font-bold text-lg text-[#F5F6F8] mb-2">
+                <h2 className="font-sora font-bold text-lg text-[var(--text-main)] mb-2">
                   Rol: Fundador & Desarrollador Líder
                 </h2>
-                <p className="text-[#A8AFC0] leading-relaxed">
+                <p className="text-[var(--text-muted)] leading-relaxed">
                   Isaac Pastén concibió, diseñó y desarrolla Finance Nexus de manera independiente.
                   Responsable de la arquitectura técnica completa, el diseño UX/UI, la integración de
                   IA aplicada y la estrategia de producto orientada al mercado PYME chileno.
@@ -237,13 +237,13 @@ export default function FinanceNexusPage() {
         {/* Problema / Solución */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           <RevealOnScroll delay={0.1}>
-            <div className="p-6 rounded-2xl bg-[#151A24] border border-[#262C3A] h-full">
-              <h3 className="font-sora font-semibold text-[#F5F6F8] mb-4 flex items-center gap-2">
+            <div className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] h-full">
+              <h3 className="font-sora font-semibold text-[var(--text-main)] mb-4 flex items-center gap-2">
                 <span className="text-red-400">⚠</span> El Problema
               </h3>
               <ul className="space-y-2.5">
                 {PROBLEMAS.map((p, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-[#A8AFC0]">
+                  <li key={i} className="flex items-start gap-2 text-sm text-[var(--text-muted)]">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-400/60 mt-1.5 shrink-0" />
                     {p}
                   </li>
@@ -253,13 +253,13 @@ export default function FinanceNexusPage() {
           </RevealOnScroll>
 
           <RevealOnScroll delay={0.2}>
-            <div className="p-6 rounded-2xl bg-[#151A24] border border-[#4ADE80]/20 h-full">
-              <h3 className="font-sora font-semibold text-[#F5F6F8] mb-4 flex items-center gap-2">
+            <div className="p-6 rounded-2xl bg-[var(--bg-card)] border border-[#4ADE80]/20 h-full">
+              <h3 className="font-sora font-semibold text-[var(--text-main)] mb-4 flex items-center gap-2">
                 <span className="text-[#4ADE80]">✓</span> La Solución
               </h3>
               <ul className="space-y-2.5">
                 {SOLUCIONES.map((s, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-[#A8AFC0]">
+                  <li key={i} className="flex items-start gap-2 text-sm text-[var(--text-muted)]">
                     <CheckCircle2 size={14} className="text-[#4ADE80] mt-0.5 shrink-0" />
                     {s}
                   </li>
@@ -271,16 +271,16 @@ export default function FinanceNexusPage() {
 
         {/* IA Aplicada — sección destacada */}
         <RevealOnScroll>
-          <div className="p-8 rounded-3xl bg-gradient-to-br from-[#151A24] to-[#1a1f2e] border border-[#9B7FFF]/30 mb-12">
+          <div className="p-8 rounded-3xl bg-gradient-to-br from-[var(--bg-card)] to-[#1a1f2e] border border-[#9B7FFF]/30 mb-12">
             <div className="flex items-start gap-4 mb-6">
               <div className="w-12 h-12 rounded-2xl bg-[#9B7FFF]/10 border border-[#9B7FFF]/30 flex items-center justify-center text-[#9B7FFF]">
                 <Bot size={22} />
               </div>
               <div>
-                <h2 className="font-sora font-bold text-xl text-[#F5F6F8] mb-1">
+                <h2 className="font-sora font-bold text-xl text-[var(--text-main)] mb-1">
                   IA Aplicada — No un buzzword
                 </h2>
-                <p className="text-[#A8AFC0] text-sm">
+                <p className="text-[var(--text-muted)] text-sm">
                   La integración de IA es parte central de Finance Nexus, no un accesorio.
                 </p>
               </div>
@@ -293,7 +293,7 @@ export default function FinanceNexusPage() {
               ].map((item, i) => (
                 <div key={i} className="p-4 rounded-xl bg-[#9B7FFF]/5 border border-[#9B7FFF]/15">
                   <h4 className="font-sora font-semibold text-sm text-[#9B7FFF] mb-2">{item.title}</h4>
-                  <p className="text-xs text-[#A8AFC0] leading-relaxed">{item.desc}</p>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -302,16 +302,16 @@ export default function FinanceNexusPage() {
 
         {/* Tech Stack */}
         <RevealOnScroll>
-          <h2 className="font-sora font-bold text-2xl text-[#F5F6F8] mb-6">Stack Técnico</h2>
+          <h2 className="font-sora font-bold text-2xl text-[var(--text-main)] mb-6">Stack Técnico</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-12">
             {STACK.map((s, i) => {
               const Icon = s.icon;
               return (
                 <RevealOnScroll key={s.name} delay={i * 0.08}>
-                  <div className="p-4 rounded-2xl bg-[#151A24] border border-[#262C3A] hover:border-[#6B9BFF]/30 transition-colors text-center group">
+                  <div className="p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] hover:border-[#6B9BFF]/30 transition-colors text-center group">
                     <Icon size={24} className="text-[#6B9BFF] mx-auto mb-3 group-hover:scale-110 transition-transform" />
-                    <div className="font-sora font-semibold text-sm text-[#F5F6F8] mb-1">{s.name}</div>
-                    <div className="text-[11px] text-[#A8AFC0] leading-relaxed">{s.desc}</div>
+                    <div className="font-sora font-semibold text-sm text-[var(--text-main)] mb-1">{s.name}</div>
+                    <div className="text-[11px] text-[var(--text-muted)] leading-relaxed">{s.desc}</div>
                   </div>
                 </RevealOnScroll>
               );
@@ -321,11 +321,11 @@ export default function FinanceNexusPage() {
 
         {/* CTA final */}
         <RevealOnScroll>
-          <div className="text-center p-10 rounded-3xl bg-[#151A24] border border-[#262C3A]">
-            <h2 className="font-sora font-bold text-2xl text-[#F5F6F8] mb-3">
+          <div className="text-center p-10 rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)]">
+            <h2 className="font-sora font-bold text-2xl text-[var(--text-main)] mb-3">
               ¿Quieres saber más?
             </h2>
-            <p className="text-[#A8AFC0] mb-6 max-w-md mx-auto">
+            <p className="text-[var(--text-muted)] mb-6 max-w-md mx-auto">
               Visita el proyecto en vivo o contáctame para hablar sobre el desarrollo,
               la integración de IA o colaboración.
             </p>
@@ -341,7 +341,7 @@ export default function FinanceNexusPage() {
               </a>
               <a
                 href="/#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-transparent border border-[#262C3A] text-[#A8AFC0] hover:text-[#F5F6F8] hover:border-[#6B9BFF]/40 font-semibold text-sm transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-transparent border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[#6B9BFF]/40 font-semibold text-sm transition-all"
               >
                 Contactar a Isaac
               </a>

@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 
 export default function CentroEstrategiaPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0E14] text-white">
-      <header className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#151A24]">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-dark)] text-white">
+      <header className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[var(--bg-card)]">
         <h1 className="text-base sm:text-lg font-semibold tracking-tight">
           Centro de Estrategia & CV Maestro
         </h1>

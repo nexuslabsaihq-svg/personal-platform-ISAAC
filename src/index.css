@@ -7,6 +7,7 @@
   --bg-main: #F5EFE6;
   --bg-secondary: #FAF7F2;
   --bg-card: #FAF7F2;
+  --bg-dark: #E9DFD0;
   --bg-card-alt: #EFE7DA;
   --bg-surface: #FAF7F2;
   --border-color: #DDD2C2;
@@ -25,6 +26,7 @@ html.dark {
   --bg-main: #181512;
   --bg-secondary: #231E19;
   --bg-card: #231E19;
+  --bg-dark: #181512;
   --bg-card-alt: #2C251F;
   --bg-surface: #231E19;
   --border-color: #3D332A;
@@ -36,6 +38,8 @@ html.dark {
   --accent-primary: #D4A373;
   --accent-hover: #E0B589;
   --accent-secondary: #D4A373;
+  background-color: var(--bg-main);
+  color: var(--text-main);
 }
 
 @layer base {
@@ -47,6 +51,10 @@ html.dark {
     color: var(--text-main);
     font-family: 'Inter', sans-serif;
     transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  html.dark body {
+    background-color: var(--bg-main) !important;
+    color: var(--text-main) !important;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Sora', sans-serif;

@@ -183,20 +183,20 @@ const IDIOMAS_CV = [
 function AccordionSection({ title, icon: Icon, children, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border border-[#262C3A] rounded-2xl overflow-hidden">
+    <div className="border border-[var(--border-color)] rounded-2xl overflow-hidden">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-4 bg-[#151A24] hover:bg-[#1a2030] transition-colors text-left group"
+        className="w-full flex items-center justify-between px-6 py-4 bg-[var(--bg-card)] hover:bg-[var(--bg-card)] transition-colors text-left group"
         aria-expanded={open}
       >
         <div className="flex items-center gap-3">
           <Icon size={18} className="text-[#6B9BFF]" />
-          <span className="font-sora font-semibold text-[#F5F6F8] group-hover:text-white transition-colors">
+          <span className="font-sora font-semibold text-[var(--text-main)] group-hover:text-white transition-colors">
             {title}
           </span>
         </div>
         <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
-          <ChevronDown size={16} className="text-[#A8AFC0]" />
+          <ChevronDown size={16} className="text-[var(--text-muted)]" />
         </motion.div>
       </button>
       <AnimatePresence initial={false}>
@@ -207,7 +207,7 @@ function AccordionSection({ title, icon: Icon, children, defaultOpen = false }) 
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
           >
-            <div className="px-6 py-5 bg-[#0B0E14] border-t border-[#262C3A]">
+            <div className="px-6 py-5 bg-[var(--bg-dark)] border-t border-[var(--border-color)]">
               {children}
             </div>
           </motion.div>
@@ -233,14 +233,14 @@ function AnimatedSkillBar({ name, level, category, delay = 0 }) {
     <div ref={ref} className="space-y-1.5">
       <div className="flex justify-between items-center">
         <div className="flex items-center gap-2">
-          <span className="text-sm text-[#F5F6F8]">{name}</span>
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#151A24] border border-[#262C3A] text-[#A8AFC0]">
+          <span className="text-sm text-[var(--text-main)]">{name}</span>
+          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-muted)]">
             {category}
           </span>
         </div>
-        <span className="text-xs font-mono text-[#A8AFC0]">{level}%</span>
+        <span className="text-xs font-mono text-[var(--text-muted)]">{level}%</span>
       </div>
-      <div className="h-1.5 w-full rounded-full bg-[#151A24] border border-[#262C3A] overflow-hidden">
+      <div className="h-1.5 w-full rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] overflow-hidden">
         <motion.div
           className="h-full rounded-full"
           style={{ backgroundColor: catColor }}
@@ -260,19 +260,19 @@ export default function CVPage() {
   const selectedArea = CV_POR_AREA.find((a) => a.id === selectedAreaId) ?? CV_POR_AREA[0];
 
   return (
-    <div className="min-h-screen bg-[#0B0E14] font-inter">
+    <div className="min-h-screen bg-[var(--bg-dark)] font-inter">
       {/* Header del CV */}
-      <div className="border-b border-[#262C3A] bg-[#151A24]/80 backdrop-blur-md sticky top-0 z-40">
+      <div className="border-b border-[var(--border-color)] bg-[var(--bg-card)]/80 backdrop-blur-md sticky top-0 z-40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <a
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-[#A8AFC0] hover:text-[#F5F6F8] transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
           >
             <ArrowLeft size={14} />
             Volver al portafolio
           </a>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-[#A8AFC0]">CV Maestro Dic 2026 — Actualizado</span>
+            <span className="text-xs font-mono text-[var(--text-muted)]">CV Maestro Dic 2026 — Actualizado</span>
             <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           </div>
         </div>
@@ -285,7 +285,7 @@ export default function CVPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="p-8 rounded-3xl bg-[#151A24] border border-[#262C3A] relative overflow-hidden"
+          className="p-8 rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] relative overflow-hidden"
         >
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#6B9BFF]/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
 
@@ -295,13 +295,13 @@ export default function CVPage() {
             </div>
 
             <div className="flex-1">
-              <h1 className="font-sora font-bold text-2xl sm:text-3xl text-[#F5F6F8] mb-1">
+              <h1 className="font-sora font-bold text-2xl sm:text-3xl text-[var(--text-main)] mb-1">
                 {CV_META.name}
               </h1>
-              <p className="text-[#A8AFC0] mb-4">{CV_META.title}</p>
+              <p className="text-[var(--text-muted)] mb-4">{CV_META.title}</p>
 
               <div className="flex flex-wrap gap-3">
-                <div className="inline-flex items-center gap-1.5 text-xs text-[#A8AFC0]">
+                <div className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                   <MapPin size={12} className="text-[#6B9BFF]" />
                   {CV_META.location}
                 </div>
@@ -325,13 +325,13 @@ export default function CVPage() {
 
             <div className="shrink-0 text-center">
               <div className="text-3xl font-sora font-bold text-[#E5C158]">5,9</div>
-              <div className="text-xs text-[#A8AFC0] mt-0.5">Nota TNS</div>
+              <div className="text-xs text-[var(--text-muted)] mt-0.5">Nota TNS</div>
               <div className="text-[10px] font-mono text-[#E5C158] mt-0.5">Promedio final · Defensa aprobada</div>
             </div>
           </div>
 
           {/* Descarga CV Maestro + Selector por Área */}
-          <div className="relative z-10 mt-6 pt-6 border-t border-[#262C3A] space-y-4">
+          <div className="relative z-10 mt-6 pt-6 border-t border-[var(--border-color)] space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {CV_MAESTROS.map((cv) => (
                 <a
@@ -341,8 +341,8 @@ export default function CVPage() {
                   rel="noreferrer"
                   className={`flex items-center justify-between gap-3 p-4 rounded-2xl border transition-all ${
                     cv.primary
-                      ? 'bg-[#6B9BFF]/15 border-[#6B9BFF]/40 hover:border-[#6B9BFF] text-[#F5F6F8]'
-                      : 'bg-[#0B0E14] border-[#262C3A] hover:border-emerald-400/50 text-[#F5F6F8]'
+                      ? 'bg-[#6B9BFF]/15 border-[#6B9BFF]/40 hover:border-[#6B9BFF] text-[var(--text-main)]'
+                      : 'bg-[var(--bg-dark)] border-[var(--border-color)] hover:border-emerald-400/50 text-[var(--text-main)]'
                   }`}
                 >
                   <div className="min-w-0">
@@ -350,18 +350,18 @@ export default function CVPage() {
                       <Download size={15} className={cv.primary ? 'text-[#6B9BFF] shrink-0' : 'text-emerald-400 shrink-0'} />
                       <span className="truncate">{cv.label}</span>
                     </div>
-                    <p className="text-xs text-[#A8AFC0] mt-1">{cv.subtitle}</p>
+                    <p className="text-xs text-[var(--text-muted)] mt-1">{cv.subtitle}</p>
                   </div>
-                  <ExternalLink size={14} className="text-[#A8AFC0] shrink-0" />
+                  <ExternalLink size={14} className="text-[var(--text-muted)] shrink-0" />
                 </a>
               ))}
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#0B0E14] border border-[#262C3A] space-y-3">
+            <div className="p-4 rounded-2xl bg-[var(--bg-dark)] border border-[var(--border-color)] space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <FileText size={15} className="text-[#E5C158]" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#F5F6F8]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-main)]">
                     Descarga de CV por Área (Dic 2026)
                   </span>
                 </div>
@@ -387,8 +387,8 @@ export default function CVPage() {
                       onClick={() => setSelectedAreaId(area.id)}
                       className={`text-left px-3 py-2.5 rounded-xl border text-xs transition-all ${
                         active
-                          ? 'bg-[#151A24] border-[#6B9BFF] text-[#F5F6F8] font-semibold'
-                          : 'bg-[#151A24]/50 border-[#262C3A] text-[#A8AFC0] hover:border-[#6B9BFF]/40 hover:text-[#F5F6F8]'
+                          ? 'bg-[var(--bg-card)] border-[#6B9BFF] text-[var(--text-main)] font-semibold'
+                          : 'bg-[var(--bg-card)]/50 border-[var(--border-color)] text-[var(--text-muted)] hover:border-[#6B9BFF]/40 hover:text-[var(--text-main)]'
                       }`}
                     >
                       {area.label}
@@ -396,7 +396,7 @@ export default function CVPage() {
                   );
                 })}
               </div>
-              <p className="text-xs text-[#A8AFC0]">{selectedArea.description}</p>
+              <p className="text-xs text-[var(--text-muted)]">{selectedArea.description}</p>
             </div>
           </div>
         </motion.div>
@@ -410,37 +410,37 @@ export default function CVPage() {
         >
           {/* Resumen */}
           <AccordionSection title="Resumen Profesional" icon={Briefcase} defaultOpen>
-            <p className="text-[#A8AFC0] leading-relaxed">{RESUMEN}</p>
+            <p className="text-[var(--text-muted)] leading-relaxed">{RESUMEN}</p>
           </AccordionSection>
 
           {/* Experiencia */}
           <AccordionSection title="Experiencia y Proyectos Aplicados" icon={Briefcase} defaultOpen>
             <div className="space-y-8">
               {EXPERIENCIA.map((exp, i) => (
-                <div key={i} className="relative pl-6 border-l-2 border-[#262C3A]">
+                <div key={i} className="relative pl-6 border-l-2 border-[var(--border-color)]">
                   <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-[#6B9BFF]/30 border-2 border-[#6B9BFF]" />
                   <div className="mb-1">
-                    <h3 className="font-sora font-semibold text-[#F5F6F8]">{exp.role}</h3>
+                    <h3 className="font-sora font-semibold text-[var(--text-main)]">{exp.role}</h3>
                     <div className="flex flex-wrap items-center gap-3 mt-1">
                       {exp.companyUrl ? (
                         <a href={exp.companyUrl} target="_blank" rel="noreferrer"
                           className="text-sm text-[#6B9BFF] hover:underline">{exp.company}</a>
                       ) : (
-                        <span className="text-sm text-[#A8AFC0]">{exp.company}</span>
+                        <span className="text-sm text-[var(--text-muted)]">{exp.company}</span>
                       )}
-                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#151A24] border border-[#262C3A] text-[#A8AFC0]">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-muted)]">
                         {exp.type}
                       </span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-[#A8AFC0] mt-1">
+                    <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] mt-1">
                       <Calendar size={11} />
                       {exp.period}
                     </div>
                   </div>
-                  <p className="text-sm text-[#A8AFC0] leading-relaxed mt-3 mb-3">{exp.description}</p>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed mt-3 mb-3">{exp.description}</p>
                   <ul className="space-y-1">
                     {exp.highlights.map((h, j) => (
-                      <li key={j} className="flex items-start gap-2 text-xs text-[#A8AFC0]">
+                      <li key={j} className="flex items-start gap-2 text-xs text-[var(--text-muted)]">
                         <CheckCircle2 size={12} className="text-[#6B9BFF] mt-0.5 shrink-0" />
                         {h}
                       </li>
@@ -455,19 +455,19 @@ export default function CVPage() {
           <AccordionSection title="Educación" icon={GraduationCap} defaultOpen>
             <div className="space-y-6">
               {EDUCACION.map((edu, i) => (
-                <div key={i} className="relative pl-6 border-l-2 border-[#262C3A]">
+                <div key={i} className="relative pl-6 border-l-2 border-[var(--border-color)]">
                   <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-[#E5C158]/30 border-2 border-[#E5C158]" />
-                  <h3 className="font-sora font-semibold text-[#F5F6F8]">{edu.degree}</h3>
-                  <p className="text-sm text-[#A8AFC0] mt-0.5">{edu.institution}</p>
+                  <h3 className="font-sora font-semibold text-[var(--text-main)]">{edu.degree}</h3>
+                  <p className="text-sm text-[var(--text-muted)] mt-0.5">{edu.institution}</p>
                   <div className="flex flex-wrap items-center gap-3 mt-1">
-                    <span className="text-xs text-[#A8AFC0] flex items-center gap-1">
+                    <span className="text-xs text-[var(--text-muted)] flex items-center gap-1">
                       <Calendar size={11} /> {edu.period}
                     </span>
                     <span className="text-xs font-mono text-[#E5C158]">{edu.nota}</span>
                   </div>
                   <ul className="mt-3 space-y-1">
                     {edu.highlights.map((h, j) => (
-                      <li key={j} className="flex items-start gap-2 text-xs text-[#A8AFC0]">
+                      <li key={j} className="flex items-start gap-2 text-xs text-[var(--text-muted)]">
                         <CheckCircle2 size={12} className="text-[#E5C158] mt-0.5 shrink-0" />
                         {h}
                       </li>
@@ -491,11 +491,11 @@ export default function CVPage() {
           <AccordionSection title="Certificaciones INACAP" icon={Award}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {CERTS_CV.map((c, i) => (
-                <div key={i} className="p-3.5 rounded-xl bg-[#151A24] border border-[#262C3A] hover:border-[#E5C158]/30 transition-colors">
-                  <p className="text-sm font-medium text-[#F5F6F8] leading-snug mb-2">{c.title}</p>
+                <div key={i} className="p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] hover:border-[#E5C158]/30 transition-colors">
+                  <p className="text-sm font-medium text-[var(--text-main)] leading-snug mb-2">{c.title}</p>
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono text-[#E5C158]">{c.year}</span>
-                    <span className="text-[10px] font-mono text-[#A8AFC0]">N° {c.number}</span>
+                    <span className="text-[10px] font-mono text-[var(--text-muted)]">N° {c.number}</span>
                   </div>
                 </div>
               ))}
@@ -506,10 +506,10 @@ export default function CVPage() {
           <AccordionSection title="Idiomas" icon={Globe}>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {IDIOMAS_CV.map((l, i) => (
-                <div key={i} className="p-3 rounded-xl bg-[#151A24] border border-[#262C3A] text-center">
+                <div key={i} className="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] text-center">
                   <div className="text-2xl mb-1">{l.flag}</div>
-                  <div className="text-sm font-semibold text-[#F5F6F8]">{l.lang}</div>
-                  <div className="text-[11px] text-[#A8AFC0] mt-0.5">{l.level}</div>
+                  <div className="text-sm font-semibold text-[var(--text-main)]">{l.lang}</div>
+                  <div className="text-[11px] text-[var(--text-muted)] mt-0.5">{l.level}</div>
                 </div>
               ))}
             </div>
@@ -517,8 +517,8 @@ export default function CVPage() {
         </motion.div>
 
         {/* Footer del CV */}
-        <div className="text-center py-6 border-t border-[#262C3A]">
-          <p className="text-xs text-[#A8AFC0]">
+        <div className="text-center py-6 border-t border-[var(--border-color)]">
+          <p className="text-xs text-[var(--text-muted)]">
             CV Maestro actualizado — Diciembre 2026 ·{' '}
             <a href="/#contact" className="text-[#6B9BFF] hover:underline">Contacto directo</a>
           </p>
