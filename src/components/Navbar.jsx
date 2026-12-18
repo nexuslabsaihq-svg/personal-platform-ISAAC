@@ -11,6 +11,7 @@ import {
   Globe,
 } from 'lucide-react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import EXTRA from './i18nExtras';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#home' },
@@ -650,9 +651,17 @@ const EXACT_DICTIONARY = {
   },
 };
 
+// Fusiona traducciones adicionales (bloque de Experiencia y textos nuevos)
+Object.keys(EXTRA).forEach((lang) => Object.assign(EXACT_DICTIONARY[lang], EXTRA[lang]));
+
 // Fragmentos y palabras clave para traducción parcial de párrafos y textos dinámicos
 const FRAGMENT_RULES = {
   en: [
+    ['que funcionan', 'that work'],
+    ['administración de empresas', 'business administration'],
+    ['ingeniería en administración de empresas', 'business administration engineering'],
+    ['construyo', 'I build'],
+    ['administrativos', 'administrative'],
     ['años de experiencia', 'years of experience'],
     ['inteligencia artificial', 'artificial intelligence'],
     ['transformación digital', 'digital transformation'],
@@ -724,7 +733,11 @@ const FRAGMENT_RULES = {
     ['leer más', 'read more'],
   ],
   fr: [
-    ['años de experiencia', "ans d'expérience"],
+      ['administración de empresas', 'gestion des entreprises'],
+      ['que funcionan', 'qui fonctionnent'],
+      ['construyo', 'je construis'],
+      ['administrativos', 'administratifs'],
+      ['años de experiencia', "années d'expérience"],
     ['inteligencia artificial', 'intelligence artificielle'],
     ['transformación digital', 'transformation numérique'],
     ['gestión de proyectos', 'gestion de projets'],
@@ -795,6 +808,10 @@ const FRAGMENT_RULES = {
     ['leer más', 'lire la suite'],
   ],
   it: [
+    ['administración de empresas', 'amministrazione delle imprese'],
+    ['que funcionan', 'che funzionano'],
+    ['construyo', 'costruisco'],
+    ['administrativos', 'amministrativi'],
     ['años de experiencia', 'anni di esperienza'],
     ['inteligencia artificial', 'intelligenza artificiale'],
     ['transformación digital', 'trasformazione digitale'],

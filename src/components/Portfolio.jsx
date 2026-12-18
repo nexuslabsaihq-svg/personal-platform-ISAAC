@@ -12,22 +12,6 @@ const TABS = [
 ];
 
 const PROJECTS = [
-  // BLOQUE 1: Proyectos Académicos INACAP
-  {
-    category: 'inacap',
-    title: 'Sensitel — Diagnóstico Empresarial',
-    badge: 'INACAP · Diagnóstico',
-    badgeColor: 'bg-green-custom/15 text-green-custom border-green-custom/30',
-    description: 'Análisis organizacional, financiero y propuesta de mejora integral para empresa de servicios de telecomunicaciones.',
-    problem: 'Resuelve la falta de visibilidad sobre brechas operativas, estructura de costos y cuellos de botella administrativos en la operación.',
-    profileProof: 'Demuestra capacidad analítica, diagnóstico financiero-organizacional y formulación de planes de mejora viables.',
-    tags: ['Diagnóstico Organizacional', 'Análisis Financiero', 'Propuesta de Mejora'],
-    accentColor: '#3DDC97',
-    links: [
-      { label: 'Informe PDF', url: 'https://drive.google.com/file/d/1gpgQom9TTPp9LneWt4g8RIvVj1-tAOzk/view' },
-      { label: 'Presentación Definitiva', url: 'https://docs.google.com/presentation/d/1tbC5nWsZrTsr8Nc0X007Wau2ffZb8CfiGY91A4tXfNY/view' },
-    ],
-  },
   {
     category: 'inacap',
     title: 'Barrio Brasil Vivo (FGIE03) — Innovación & Prototipos',
@@ -98,7 +82,7 @@ const PROJECTS = [
     tags: ['Multi-Agente', 'IA Aplicada', 'Automatización', 'GitHub'],
     accentColor: '#A78BFA',
     links: [
-      { label: 'GitHub', url: 'https://github.com/isaacipp1709-cloud', icon: 'github' },
+      { label: 'GitHub', url: 'https://github.com/nexuslabsaihq-svg', icon: 'github' },
     ],
   },
 ];

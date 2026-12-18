@@ -33,13 +33,13 @@ const CV_POR_AREA = [
   {
     id: 'administracion',
     label: 'Administración y Gestión',
-    description: 'Control administrativo, ERP Defontana/HCMFront, procesos y gestión operativa.',
+    description: 'Control administrativo, procesos y gestión operativa; práctica académica en HCMFRONT (APGP01).',
     url: 'https://drive.google.com/file/d/1TVdZKreRzsx9tVbGS4ieJHIf5ezCMqh_/view?usp=drivesdk',
   },
   {
     id: 'rrhh',
     label: 'Recursos Humanos y Remuneraciones',
-    description: 'Remuneraciones, Previred, turnos en HCMFront y coordinación de equipos.',
+    description: 'Remuneraciones, Previred y coordinación de equipos; práctica académica en HCMFRONT (APGP01).',
     url: 'https://drive.google.com/file/d/1sj-wKc2Ni3wS9Zg3QNyhsMqFgZuWkLNg/view?usp=drivesdk',
   },
   {
@@ -56,12 +56,12 @@ const CV_POR_AREA = [
   },
 ];
 
-const RESUMEN = `Egresado de Ingeniería en Administración de Empresas en INACAP (defensa de título aprobada, Dic. 2026) y Técnico de Nivel Superior en Administración de Empresas titulado con promedio 5,9 (2° lugar de cohorte). Experiencia operativa y administrativa en retail gastronómico de alto flujo (Dunkin', Pedro, Juan & Diego y Restobar Delicias), liderando turnos de 7+ personas, cuadraturas de caja POS, validación de facturas y control de inventarios. Manejo de ERP Defontana, HCMFront y 8 certificaciones INACAP, complementado con desarrollo de soluciones tecnológicas propias como Finance Nexus, Dante AI Core y diagnóstico empresarial en Sensitel.`;
+const RESUMEN = `Egresado de Ingeniería en Administración de Empresas en IP INACAP Sede Ñuñoa (2023–2026), con defensa de título aprobada y sin ramos pendientes por cursar. Técnico de Nivel Superior en Administración de Empresas, CFT INACAP Sede Ñuñoa (2023–2024; 1.602 horas, promedio final 5,9/7,0). Experiencia operativa en retail y gastronomía (Dunkin' — Alimentos Arauco, Calama; Restobar Delicias — Cuatro SpA, Mallplaza Egaña) y un resumen de 38 cotizaciones previsionales en 17 razones sociales (oct. 2020–ago. 2025), además de contratos de honorarios de 2024. Perfil híbrido en etapa de inserción: criterio administrativo + operación real + analítica de datos + supervisión humana responsable de IA. 18 credenciales acreditadas, 37 cuadernos de investigación en Gemini Notebook y prototipos funcionales desarrollados con desarrollo asistido por IA.`;
 
 const EXPERIENCIA = [
   {
     role: 'Operador de Barra y Caja POS',
-    company: 'Restobar Delicias · Mallplaza Egaña',
+    company: 'Restobar Delicias · Cuatro SpA, Mallplaza Egaña',
     period: 'Jun. 2023 — Dic. 2023',
     type: 'Experiencia laboral',
     description: 'Operación integral de barra en entorno de alto flujo, atención de clientes, gestión de caja POS y apertura/cierre de local mediante checklist operativo.',
@@ -72,65 +72,54 @@ const EXPERIENCIA = [
     ],
   },
   {
-    role: 'Operador Administrativo de Local',
-    company: 'Pedro, Juan & Diego · Costanera Center',
-    period: 'Abr. 2023 — Jul. 2023',
-    type: 'Experiencia laboral',
-    description: 'Soporte administrativo y operativo de local en centro comercial de alto tráfico, asegurando control documental, inventarios y flujo de caja.',
-    highlights: [
-      'Validación de facturas y órdenes de compra frente a entregas de proveedores',
-      'Control de inventarios, caja y preparación de depósitos bancarios',
-      'Apoyo en cumplimiento de estándares operativos y trazabilidad administrativa',
-    ],
-  },
-  {
     role: 'Operario / Subgerente de Turno',
-    company: "Dunkin' · Mallplaza Calama",
-    period: 'Sep. 2022 — Ene. 2023',
+    company: "Dunkin' · Alimentos Arauco Ltda., Calama",
+    period: 'Sep. 2022 – Ene. 2023',
     type: 'Experiencia laboral',
-    description: 'Coordinación de operaciones diarias de sala y barra, con responsabilidad directa sobre equipos de trabajo, cierres de caja, inventario y cumplimiento de procedimientos.',
+    description: 'Operación de sala y barra en un local de alto tráfico, con apertura, cierre, cuadratura de caja POS y control de inventarios y mermas.',
     highlights: [
-      'Coordinación de turnos operativos de 7+ colaboradores en HCMFront',
-      'Apertura, cierre y cuadratura de caja POS y control de efectivo',
+      'Cuadratura de caja POS y control de efectivo al cierre de turno',
       'Control diario de inventarios, mermas y continuidad del servicio',
-    ],
-  },
-  {
-    role: 'Consultor / Diagnóstico Empresarial (Proyecto de Título)',
-    company: 'Sensitel · Diagnóstico Empresarial INACAP',
-    period: 'Sep. 2026 — Dic. 2026',
-    type: 'Proyecto aplicado',
-    description: 'Diagnóstico organizacional, estratégico y financiero integral (PESTEL, 5 Fuerzas de Porter, FODA cruzado) y estructura de costos marginales para empresa de telecomunicaciones.',
-    highlights: [
-      'Estructuración de costos marginales y propuesta estratégica "Sensitel Control y Escala"',
-      'Identificación de brechas operativas y cuellos de botella administrativos',
-      'Defensa aprobada ante comisión de Ingeniería en Administración de Empresas',
+      'Atención de clientes y apoyo en la coordinación del turno',
     ],
   },
   {
     role: 'Fundador & Desarrollador',
     company: 'Finance Nexus',
-    companyUrl: 'https://finance-nexus.vercel.app',
+    companyUrl: 'https://github.com/nexuslabsaihq-svg',
     period: '2025 — Presente',
-    type: 'Proyecto propio',
-    description: 'ERP SaaS financiero adaptado a la normativa chilena (SII / Previred) orientado a PYMEs para control de liquidez, remuneraciones y métricas operativas.',
+    type: 'Proyecto propio (prototipo funcional)',
+    description: 'ERP SaaS financiero para pymes (React 19 / Vite / Firebase / Gemini API), orientado a control de liquidez, remuneraciones y métricas operativas. Prototipo funcional: no es una empresa con clientes pagos ni ingresos comerciales; el aporte humano es conceptualización, lógica de negocio y dirección técnica con desarrollo asistido por IA.',
     highlights: [
-      'Stack productivo: React, Firebase y Gemini API',
-      'Automatización de reportes, flujo de caja y obligaciones SII/Previred',
-      'Diseño mobile-first enfocado en control de gestión PYME',
+      'Automatización de reportes y flujo de caja con Gemini API',
+      'Diseño mobile-first para control de gestión de PYME',
+      'Estado: prototipo funcional en desarrollo',
     ],
   },
   {
     role: 'Arquitecto de Sistemas Multi-Agente',
     company: 'Dante AI Core / La Casa de Dante',
-    companyUrl: 'https://github.com/isaacipp1709-cloud',
+    companyUrl: 'https://github.com/nexuslabsaihq-svg',
     period: '2025 — Presente',
-    type: 'Proyecto propio',
-    description: 'Arquitectura multi-agente orientada a automatización inteligente de flujos operativos, análisis documental y orquestación de tareas.',
+    type: 'Proyecto propio (arquitectura en desarrollo)',
+    description: 'Arquitectura modular de orquestación cognitiva (TypeScript / Next.js / Supabase) y bóveda BYOK con cifrado AES-256-GCM (PKCE). Proyectos en desarrollo, no empresas con clientes pagos; aporte humano en conceptualización, lógica de negocio y dirección técnica con desarrollo asistido por IA.',
     highlights: [
-      'Orquestación de agentes especializados con IA aplicada',
-      'Reducción de tareas repetitivas de coordinación y seguimiento operativo',
+      'Dante AI Core: arquitectura modular de orquestación, 58 commits',
+      'La Casa de Dante: interfaz web y bóveda BYOK AES-256-GCM, 85 commits',
       'Integración práctica en flujos administrativos y de productividad',
+    ],
+  },
+  {
+    role: 'Desarrollador del Portafolio',
+    company: 'Portafolio Personal',
+    companyUrl: 'https://github.com/nexuslabsaihq-svg',
+    period: '2026 — Presente',
+    type: 'Proyecto propio',
+    description: 'Sitio personal en React 18 / Vite 5 / Three.js (56 commits), con temas Beige Claro/Oscuro, traductor ES/EN/FR/IT y escena 3D.',
+    highlights: [
+      'Diseño responsive y accesible en ambos temas',
+      'Traductor multilingüe ES/EN/FR/IT',
+      'Escena Three.js con carga diferida y fallback',
     ],
   },
 ];
@@ -138,31 +127,32 @@ const EXPERIENCIA = [
 const EDUCACION = [
   {
     degree: 'Ingeniería en Administración de Empresas',
-    institution: 'INACAP — Instituto Profesional, Sede Ñuñoa',
-    period: '2023 — Dic. 2026 · Egresado (Defensa aprobada)',
-    nota: 'Defensa aprobada',
+    institution: 'IP INACAP — Sede Ñuñoa',
+    period: '2023 — Dic. 2026 · Egresado (defensa aprobada)',
+    nota: '40/46 asignaturas · sin ramos pendientes',
     highlights: [
       'Egresado con defensa de título aprobada (Dic. 2026)',
-      'Formación en control de gestión, finanzas corporativas y ERP Defontana',
+      'Promedio parcial Primavera 2026: 6,56/7,0; asistencia media 90,3%',
+      'Formación en control de gestión, finanzas corporativas y análisis de datos',
     ],
   },
   {
     degree: 'Técnico de Nivel Superior en Administración de Empresas',
-    institution: 'INACAP — Centro de Formación Técnica',
-    period: 'Titulado · Certificado de egreso: Ene. 2025',
-    nota: '5,9 / 7,0 — 2° lugar de cohorte',
+    institution: 'CFT INACAP — Sede Ñuñoa',
+    period: 'Titulado · 2023–2024 (1.602 horas)',
+    nota: '5,9 / 7,0 — promedio final',
     highlights: [
-      'Promedio 5,9 y 2° lugar de promoción',
-      '8 certificaciones técnicas INACAP y formación práctica en ERP (Defontana / HCMFront)',
+      'Promedio final 5,9/7,0 en 1.602 horas de formación',
+      '8 salidas intermedias acreditadas por INACAP',
+      'Práctica académica en HCMFRONT (Gestión de Personas, APGP01, nota 6,7)',
     ],
   },
 ];
 
 const SKILLS_CV = [
   { name: 'Excel / Google Sheets', level: 75, category: 'Herramientas' },
-  { name: 'Defontana ERP', level: 70, category: 'Herramientas' },
-  { name: 'HCMFront', level: 75, category: 'Herramientas' },
-  { name: 'Power BI', level: 45, category: 'Herramientas' },
+  { name: 'HCMFRONT (práctica académica, APGP01)', level: 65, category: 'Herramientas' },
+  { name: 'Power BI (en curso)', level: 45, category: 'Herramientas' },
   { name: 'Gestión de Equipos', level: 85, category: 'Blandas' },
   { name: 'Atención al Cliente', level: 90, category: 'Blandas' },
   { name: 'IA Aplicada (Gemini / Claude)', level: 80, category: 'Tecnología' },
@@ -184,8 +174,8 @@ const CERTS_CV = [
 
 const IDIOMAS_CV = [
   { lang: 'Español', level: 'Nativo', flag: '🇨🇱' },
-  { lang: 'Inglés', level: 'Intermedio (B1)', flag: '🇬🇧' },
-  { lang: 'Francés', level: 'Básico (A2)', flag: '🇫🇷' },
+  { lang: 'Inglés', level: 'Intermedio funcional (lectura técnica y estudio autónomo)', flag: '🇬🇧' },
+  { lang: 'Francés', level: 'Básico (estudio autónomo continuo en Duolingo)', flag: '🇫🇷' },
 ];
 
 // ─── Componentes ─────────────────────────────────────────────────────────────
@@ -336,7 +326,7 @@ export default function CVPage() {
             <div className="shrink-0 text-center">
               <div className="text-3xl font-sora font-bold text-[#E5C158]">5,9</div>
               <div className="text-xs text-[#A8AFC0] mt-0.5">Nota TNS</div>
-              <div className="text-[10px] font-mono text-[#E5C158] mt-0.5">2° Lugar · Defensa aprobada</div>
+              <div className="text-[10px] font-mono text-[#E5C158] mt-0.5">Promedio final · Defensa aprobada</div>
             </div>
           </div>
 

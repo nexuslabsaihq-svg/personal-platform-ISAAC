@@ -1,95 +1,76 @@
 import React from 'react';
-import { BriefcaseBusiness, Calendar, CheckCircle2, ClipboardCheck, Clock, Users } from 'lucide-react';
+import { BriefcaseBusiness, Calendar, CheckCircle2, Clock, Users, FileText } from 'lucide-react';
 import { motion } from 'framer-motion';
 import RevealOnScroll from './ui/RevealOnScroll';
 
 const PRINCIPAL_EXPERIENCES = [
   {
     role: 'Operario / Subgerente de Turno',
-    company: "Dunkin' Donuts — Mallplaza Calama",
+    company: "Dunkin' — Alimentos Arauco Ltda., Calama",
     period: 'Sep. 2022 – Ene. 2023',
-    duration: 'Experiencia Principal',
+    duration: 'Experiencia principal',
     icon: Users,
     highlights: [
-      'Coordiné turnos operativos de 7+ personas en HCMFront.',
-      'Ejecuté apertura, cierre y cuadratura de caja POS.',
-      'Controlé inventarios diarios y mermas asegurando continuidad del servicio.',
-    ],
-  },
-  {
-    role: 'Operador Administrativo de Local',
-    company: 'Pedro, Juan & Diego — Costanera Center',
-    period: 'Abr. 2023 – Jul. 2023',
-    duration: 'Experiencia Principal',
-    icon: ClipboardCheck,
-    highlights: [
-      'Validé facturas y órdenes de compra frente a entregas de proveedores.',
-      'Controlé inventarios, caja y preparación de depósitos bancarios.',
+      'Operación de sala y barra en un local de alto tráfico, con apertura, cierre y control de orden.',
+      'Cuadratura de caja POS y control de efectivo al cierre de turno.',
+      'Control diario de inventarios y mermas para sostener la continuidad del servicio.',
+      'Atención a clientes y apoyo en la coordinación del turno.',
     ],
   },
   {
     role: 'Operador de Barra y Caja POS',
-    company: 'Restobar Delicias — Mallplaza Egaña',
+    company: 'Restobar Delicias — Cuatro SpA, Mallplaza Egaña',
     period: 'Jun. – Dic. 2023',
-    duration: 'Experiencia Principal',
+    duration: 'Experiencia principal',
     icon: BriefcaseBusiness,
     highlights: [
-      'Atendí clientes de alto flujo en barra.',
-      'Operé caja POS con conciliación de medios de pago.',
-      'Controlé stock de insumos.',
+      'Atención de clientes de alto flujo en barra y servicio.',
+      'Operación de caja POS con conciliación de medios de pago.',
+      'Control de stock de insumos y reposición durante el turno.',
+      'Apoyo en apertura y cierre de local con checklist operativo.',
     ],
   },
 ];
 
-const SEASONAL_EXPERIENCES = [
+const CONTRATOS_BREVES = [
   {
     role: 'Operador Multifuncional (Reemplazo)',
-    company: 'Juan Maestro',
-    period: '2025',
+    company: 'Retail y gastronomía (reemplazos puntuales)',
+    period: '2024 – 2025',
     type: 'Reemplazo puntual',
     highlights: [
-      'Apoyé la operación de cocina y despacho en horarios de alta demanda.',
-      'Ejecuté atención en caja y cumplimiento de estándares de inocuidad.',
+      'Cobertura de turnos en alta demanda con operación de barra, caja y atención al cliente.',
+      'Apoyo en apertura/cierre, reposición de insumos y cumplimiento de protocolos.',
     ],
   },
   {
     role: 'Atención y Servicio (Temporada)',
-    company: 'Fuente Chilena',
-    period: '2024',
+    company: 'Retail y servicios (temporadas altas)',
+    period: '2023 – 2025',
     type: 'Apoyo por temporada',
     highlights: [
-      'Atendí clientes en salón y barra manteniendo tiempos ágiles de servicio.',
-      'Coordiné reposición de insumos y orden de estación durante turnos peak.',
+      'Atención de clientes y apoyo en estaciones de servicio durante picos de tráfico.',
+      'Coordinación de reposición y orden de estación en turnos de fin de semana.',
     ],
   },
   {
-    role: 'Operador de Local (Reemplazo)',
-    company: 'Taco Bell',
-    period: '2024',
-    type: 'Reemplazo puntual',
-    highlights: [
-      'Operé línea de preparación y empaque cumpliendo protocolos de calidad.',
-      'Apoyé apertura y cierre operativo asegurando limpieza y reposición de stock.',
-    ],
-  },
-  {
-    role: 'Anfitrión Feria Laboral INACAP',
-    company: 'INACAP',
+    role: 'Anfitrión — Feria Laboral INACAP',
+    company: 'INACAP (evento puntual)',
     period: '2024',
     type: 'Evento puntual',
     highlights: [
-      'Orienté a asistentes y postulantes en el recorrido y stands de empresas.',
-      'Gestioné registro de participantes y logística operativa durante la jornada.',
+      'Orientación de asistentes y postulantes en stands y recorrido de empresas.',
+      'Apoyo en registro de participantes y logística operativa de la jornada.',
     ],
   },
   {
-    role: 'Operador de Tienda (Temporada)',
-    company: 'Telepizza',
-    period: '2023',
-    type: 'Apoyo por temporada',
+    role: 'Honorarios 2024',
+    company: 'Gravita SpA · INACAP Feria Laboral · Ladera Sur · Efood SpA',
+    period: '2024',
+    type: 'Contratos de honorarios',
     highlights: [
-      'Preparé pedidos y coordiné tiempos de entrega en turnos de fin de semana.',
-      'Operé punto de venta y apoyé cierre de caja y control básico de insumos.',
+      'Apoyo operativo y administrativo puntual para organizaciones distintas.',
+      'Ejecución de tareas según alcance y jornada definida por cada contrato.',
     ],
   },
 ];
@@ -106,7 +87,8 @@ export default function Experience() {
             Experiencia Laboral
           </h2>
           <p className="text-text-muted mt-3 max-w-2xl mx-auto">
-            Experiencia real en operación de locales, control administrativo, gestión de equipos y caja POS bajo exigencia diaria.
+            Operación de locales y control administrativo en entornos de alto flujo, con
+            contratos breves y reemplazos separados de la experiencia principal.
           </p>
         </RevealOnScroll>
 
@@ -118,7 +100,7 @@ export default function Experience() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {PRINCIPAL_EXPERIENCES.map((exp, idx) => {
               const Icon = exp.icon;
               return (
@@ -168,16 +150,18 @@ export default function Experience() {
             <div className="flex items-center gap-3">
               <span className="h-2.5 w-2.5 rounded-full bg-accent/70" />
               <h3 className="font-sora font-semibold text-xl sm:text-2xl text-text-main">
-                Experiencia Adicional por Temporada y Reemplazos
+                Contratos Breves y Reemplazos
               </h3>
             </div>
             <p className="text-sm text-text-muted mt-2 ml-5">
-              Contratos breves, apoyos por temporada alta, eventos puntuales y reemplazos operativos en terreno.
+              Resumen de exposición operativa: 38 cotizaciones previsionales en 17
+              razones sociales entre octubre de 2020 y agosto de 2025, en retail,
+              gastronomía y servicios. Incluye contratos de honorarios de 2024.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {SEASONAL_EXPERIENCES.map((exp, idx) => (
+            {CONTRATOS_BREVES.map((exp, idx) => (
               <motion.article
                 key={`${exp.company}-${exp.period}`}
                 initial={{ opacity: 0, y: 16 }}
@@ -211,6 +195,16 @@ export default function Experience() {
                 </ul>
               </motion.article>
             ))}
+          </div>
+
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-gold/30 bg-gold/5 p-4">
+            <FileText className="w-4 h-4 text-gold shrink-0 mt-0.5" />
+            <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
+              <span className="font-semibold text-text-main">Nota de transparencia:</span>{' '}
+              la práctica con el ERP HCMFRONT se realizó como práctica académica en
+              Gestión de Personas (APGP01, nota 6,7), no como herramienta usada en los
+              locales de operación principal.
+            </p>
           </div>
         </div>
       </div>

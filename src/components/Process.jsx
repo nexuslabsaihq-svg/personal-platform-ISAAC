@@ -31,7 +31,7 @@ const PROCESS_STEPS = [
     icon: Play,
     color: 'green-custom',
     bgGradient: 'from-green-custom/10 to-green-custom/5',
-  deliverables: ['Operación diaria en POS/ERP', 'Coordinación de equipo (7+ personas)', 'Cumplimiento de protocolos'],
+  deliverables: ['Operación diaria en POS/ERP', 'Coordinación de equipo', 'Cumplimiento de protocolos'],
   },
   {
     step: '04',
@@ -322,8 +322,21 @@ export default function Process() {
               <strong className="text-gold">precisión financiera</strong> y{' '}
               <strong className="text-text-main">resultados cuantificables</strong>.
             </p>
-          <            <div className="mt-4 pt-4 border-t border-border-dark/60 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs text-text-muted"><div className="rounded-lg bg-surface/40 p-3 border border-border-dark"><span className="font-semibold text-accent block mb-1">Orden operativo</span><span>Matriz FODA y brechas, carta Gantt, turnos en HCMFront, operación POS/ERP y protocolos (7+ personas).</span></div><div className="rounded-lg bg-surface/40 p-3 border border-border-dark"><span className="font-semibold text-gold block mb-1">Precisión financiera</span><span>Flujo de caja, presupuesto y metas de merma/ticket, arqueos, inventario crítico, normativa SII/DT/Previred y conciliación.</span></div><div className="rounded-lg bg-surface/40 p-3 border border-border-dark"><span className="font-semibold text-text-main block mb-1">Resultados cuantificables</span><span>KPIs diarios, detección de desviaciones, tablero de control, informe ejecutivo accionable y cierre medible.</span></div></div>
-            /motion.div>
+          <div className="mt-4 pt-4 border-t border-border-dark/60 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs text-text-muted">
+                        <div className="rounded-lg bg-surface/40 p-3 border border-border-dark">
+                          <span className="font-semibold text-accent block mb-1">Orden operativo</span>
+                          <span>Matriz FODA y brechas, carta Gantt, programación de turnos, operación POS/ERP y protocolos.</span>
+                        </div>
+                        <div className="rounded-lg bg-surface/40 p-3 border border-border-dark">
+                          <span className="font-semibold text-gold block mb-1">Precisión financiera</span>
+                          <span>Flujo de caja, presupuesto y metas de merma/ticket, arqueos, inventario crítico, normativa SII/DT/Previred y conciliación.</span>
+                        </div>
+                        <div className="rounded-lg bg-surface/40 p-3 border border-border-dark">
+                          <span className="font-semibold text-text-main block mb-1">Resultados cuantificables</span>
+                          <span>KPIs diarios, detección de desviaciones, tablero de control, informe ejecutivo accionable y cierre medible.</span>
+                        </div>
+                      </div>
+                    </motion.div>
         </RevealOnScroll>
       </div>
     </section>

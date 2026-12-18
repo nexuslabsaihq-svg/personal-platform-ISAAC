@@ -17,7 +17,7 @@ const EXPERTISES = [
     level: 88,
     color: '#38bdf8',
     textClass: 'text-accent',
-    detail: 'Validación de facturas, órdenes de compra, depósitos, inventarios y control en HCMFront.',
+    detail: 'Validación de facturas, órdenes de compra, depósitos, inventarios y control (práctica académica en HCMFRONT, APGP01).',
   },
   {
     id: 'pos',
@@ -26,7 +26,7 @@ const EXPERTISES = [
     level: 92,
     color: '#f59e0b',
     textClass: 'text-gold',
-    detail: 'Cuadratura de caja POS, control de mermas, coordinación de turnos (7+ personas) y atención de alto flujo.',
+    detail: 'Cuadratura de caja POS, control de mermas, coordinación de turnos operativos y atención de alto flujo.',
   },
   {
     id: 'data',
@@ -236,15 +236,16 @@ export default function About() {
                   Egresado de <strong className="text-accent font-medium">Ingeniería en Administración de Empresas</strong>{' '}
                   (Defensa de Título Aprobada, <strong className="text-text-primary font-medium">INACAP Sede Ñuñoa</strong>)
                   y <strong className="text-text-primary font-medium">Técnico de Nivel Superior en Administración de Empresas</strong>{' '}
-                  (Promedio <strong className="text-gold font-mono">5,9</strong> / <strong className="text-gold font-medium">2° lugar de cohorte</strong>),
-                  respaldado por <strong className="text-text-primary font-medium">8 Salidas Intermedias certificadas</strong>.
+                  (Promedio <strong className="text-gold font-mono">5,9</strong> / <strong className="text-gold font-medium">7,0</strong>),
+                  respaldado por <strong className="text-text-primary font-medium">18 credenciales acreditadas</strong>.
                 </p>
 
                 <p className="text-text-secondary leading-relaxed">
                   Mi trayectoria integra formación académica sólida con experiencia operativa real en terreno:
-                  he coordinado turnos de 7 o más personas en HCMFront, operado cajas POS de alto flujo,
-                  ejecutado cuadraturas y depósitos, controlado inventarios y mermas, y validado facturas
-                  y órdenes de compra en entornos comerciales y gastronómicos exigentes.
+                  operé cajas POS de alto flujo, ejecuté cuadraturas y depósitos, controlé inventarios
+                  y mermas, y validé facturas y órdenes de compra en entornos comerciales y
+                  gastronómicos exigentes. Además, practicé el ERP HCMFRONT en Gestión de Personas
+                  (APGP01, nota 6,7) como práctica académica.
                 </p>
 
                 <p className="text-text-secondary leading-relaxed">

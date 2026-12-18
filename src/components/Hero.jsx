@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef, lazy, Suspense } from 'react';
 import { motion, useMotionValue, useTransform, useInView, useScroll } from 'framer-motion';
-import { ArrowDown, Linkedin, Github, Mail, Users, Award, Trophy } from 'lucide-react';
+import { ArrowDown, Linkedin, Github, Mail, Users, Award, Trophy, Star } from 'lucide-react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { usePointerDevice } from '../hooks/usePointerDevice';
 import MagneticButton from './ui/MagneticButton';
@@ -85,7 +85,7 @@ function FloatingStat({ value, suffix = '', prefix = '', decimals = 0, label, su
 const TERMINAL_LINES = [
   { text: '✓ Excel Intermedio', delay: 0.6 },
   { text: '✓ Power BI Básico', delay: 0.9 },
-  { text: '✓ HCMFRONT ERP', delay: 1.2 },
+  { text: '✓ HCMFRONT (práctica académica, APGP01)', delay: 1.2 },
   { text: '✓ IA Aplicada (Gemini / Claude)', delay: 1.5 },
 ];
 
@@ -182,7 +182,7 @@ export default function Hero() {
                 animate={!reducedMotion ? { scale: [1, 1.2, 1] } : {}}
                 transition={{ duration: 2, repeat: Infinity }}
               />
-              Estudiante de Administración de Empresas — INACAP
+              Egresado de Ingeniería en Administración de Empresas — INACAP
             </motion.div>
           </RevealOnScroll>
 
@@ -210,10 +210,9 @@ export default function Hero() {
           {/* Bio */}
           <RevealOnScroll delay={0.3}>
             <motion.p className="text-text-muted text-base sm:text-lg leading-relaxed max-w-xl">
-              En etapa final de Ingeniería en Administración de Empresas en INACAP.
-              Lideré equipos de <strong className="text-text-main">7+ personas</strong>,
-              desarrollé soluciones con <strong className="text-text-main">IA aplicada</strong> y
-              construí herramientas que simplifican la gestión operativa real.
+              Egresado de Ingeniería en Administración de Empresas en INACAP.
+              Operación real de locales, control administrativo, análisis de
+              datos e <strong className="text-text-main">IA aplicada</strong> con supervisión humana.
             </motion.p>
           </RevealOnScroll>
 
@@ -260,9 +259,9 @@ export default function Hero() {
           <RevealOnScroll delay={0.5}>
             <motion.div className="flex items-center gap-4">
               {[
-                { href: 'https://www.linkedin.com/in/isaacpasten', icon: Linkedin, label: 'LinkedIn' },
+                { href: 'https://www.linkedin.com/in/isaac-patricio-diaz-14041b3b3', icon: Linkedin, label: 'LinkedIn' },
                 { href: 'https://github.com/nexuslabsaihq-svg', icon: Github, label: 'GitHub' },
-                { href: 'mailto:isaacpasten.dev@gmail.com', icon: Mail, label: 'Email' },
+                { href: 'mailto:isaacipp1709@gmail.com', icon: Mail, label: 'Email' },
               ].map(({ href, icon: Icon, label }) => (
                 <motion.a
                   key={label}
@@ -359,7 +358,7 @@ export default function Hero() {
             >
               <img
                 src="/images/profile.jpg"
-                alt="Isaac Patricio Pastén Díaz — Estudiante de Administración de Empresas"
+                alt="Isaac Patricio Pastén Díaz — Egresado de Ingeniería en Administración de Empresas"
                 className="w-full h-full object-cover object-center"
                 loading="eager"
               />
@@ -373,11 +372,10 @@ export default function Hero() {
               className="absolute -bottom-4 -right-4 sm:-right-8"
             >
               <FloatingStat
-                value={7}
-                suffix="+"
-                label="Personas lideradas"
-                sublabel="Operación retail"
-                icon={Users}
+                value={18}
+                label="Credenciales acreditadas"
+                sublabel="8 INACAP · 10 externas"
+                icon={Award}
               />
             </motion.div>
 
@@ -398,11 +396,11 @@ export default function Hero() {
               className="absolute top-1/2 -right-4 sm:-right-10 -translate-y-1/2"
             >
               <FloatingStat
-                value={5.9}
-                decimals={1}
-                label="Nota de egreso"
-                sublabel="Ranking N°2 de cohorte"
-                icon={Trophy}
+                value={40}
+                suffix="/ 46"
+                label="Asignaturas aprobadas"
+                sublabel="Registro al 11-12-2026"
+                icon={Star}
               />
             </motion.div>
           </motion.div>

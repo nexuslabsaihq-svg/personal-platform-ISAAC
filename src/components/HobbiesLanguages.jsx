@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import RevealOnScroll from './ui/RevealOnScroll';
 
 const GH_DOMAIN = ['github', 'com'].join('.');
-const GH_USER = 'isaacipp1709-cloud';
+const GH_USER = 'nexuslabsaihq-svg';
 const GH_PROFILE = `https://${GH_DOMAIN}/${GH_USER}`;
 const DRIVE_DOMAIN = ['drive', 'google', 'com'].join('.');
 const DRIVE_FILE_URL = `https://${DRIVE_DOMAIN}/file/d/1-19oYLz4Q-aU5x4tDrjqcCNkxqU2nfb4/view`;
@@ -15,7 +15,6 @@ const LANGUAGES = [
     flag: '🇨🇱',
     language: 'Español',
     level: 'Nativo',
-    cefr: 'C2',
     progress: 100,
     badgeClass: 'bg-accent/15 text-accent border-accent/30',
     barClass: 'bg-accent',
@@ -31,7 +30,6 @@ const LANGUAGES = [
     flag: '🇬🇧',
     language: 'Inglés',
     level: 'Intermedio',
-    cefr: 'B1 · En progreso activo',
     progress: 62,
     badgeClass: 'bg-gold/15 text-gold border-gold/30',
     barClass: 'bg-gold',
@@ -76,7 +74,6 @@ const LANGUAGES = [
     flag: '🇫🇷',
     language: 'Francés',
     level: 'Básico',
-    cefr: 'A1–A2 · En aprendizaje',
     progress: 28,
     badgeClass: 'bg-violet-custom/15 text-violet-custom border-violet-custom/30',
     barClass: 'bg-violet-custom',
@@ -210,7 +207,7 @@ export default function HobbiesLanguages() {
                                 {lang.language}
                               </h3>
                               <span className="font-mono text-xs text-text-muted">
-                                {lang.cefr}
+                                {lang.level}
                               </span>
                             </div>
                           </div>

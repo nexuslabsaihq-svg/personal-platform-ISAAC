@@ -85,7 +85,9 @@ const CERTIFICATES = [
     description: 'Liquidación de sueldos y haberes, cotizaciones previsionales y de salud, leyes laborales aplicadas a remuneraciones, finiquitos y manejo de sistemas de RRHH.',
   }, { id: 9, title: 'Excel (8h · Serie OA-2025-0312000887399)', number: 'OA-2025-0312000887399', date: '12-03-2025', year: 2025, issuer: 'Santander Open Academy', issuerUrl: 'https://www.santanderopenacademy.com', description: 'Manejo de hojas de cálculo, fórmulas y análisis de datos en Excel.' }, { id: 10, title: 'Prompt Engineering: How to talk to the AIs', number: null, date: '07-06-2025', year: 2025, issuer: 'LinkedIn Learning', issuerUrl: 'https://www.linkedin.com/learning/', description: 'Diseño de prompts efectivos y comunicación estratégica con modelos de inteligencia artificial.' }, { id: 11, title: 'Liderazgo con Inteligencia Emocional', number: null, date: '06-06-2025', year: 2025, issuer: 'LinkedIn Learning', issuerUrl: 'https://www.linkedin.com/learning/', description: 'Gestión emocional, empatía, comunicación asertiva y liderazgo efectivo de equipos.' }, { id: 12, title: 'AI Fluency for students', number: null, date: '11-12-2026', year: 2026, issuer: 'Anthropic Claude Academy', issuerUrl: 'https://anthropic.skilljar.com', description: 'Fundamentos de fluidez en IA aplicada al aprendizaje, investigación y productividad académica.' },
     { id: 13, title: 'AI Fluency: Framework and foundations', number: null, date: '23-11-2026', year: 2026, issuer: 'Anthropic Claude Academy', issuerUrl: 'https://anthropic.skilljar.com', description: 'Marco conceptual 4D y bases prácticas para la colaboración responsable y efectiva con IA.' }, { id: 14, title: 'AI Fluency for builders', number: null, date: '16-11-2026', year: 2026, issuer: 'Anthropic Claude Academy', issuerUrl: 'https://anthropic.skilljar.com', description: 'Construcción de soluciones, flujos de trabajo y aplicaciones prácticas con modelos de IA.' }, { id: 15, title: 'Claude 101 & Claude Code 101', number: null, date: '14-04-2026', year: 2026, issuer: 'Anthropic Claude Academy', issuerUrl: 'https://anthropic.skilljar.com', description: 'Uso esencial de Claude y Claude Code para desarrollo, automatización y asistencia técnica.' },
-]const getCertArea = (cert) => {
+];
+
+const getCertArea = (cert) => {
   const text = `${cert.title} ${cert.issuer} ${cert.description || ''}`.toLowerCase();
   if (/anthropic|claude|\bai\b|\bia\b|inteligencia artificial|prompt|llm|fluency/.test(text)) {
     return 'IA & Tecnología';
@@ -312,6 +314,21 @@ export default function Certifications() {
           </div>
         </div>
       </div>
+
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-text-muted">
+          <div className="rounded-xl border border-border-dark bg-surface/60 p-3">
+            <p className="font-semibold text-text-main mb-1">18 credenciales acreditadas</p>
+            <p>8 salidas intermedias de INACAP (con folio), 7 Anthropic Claude Academy (2026), 2 LinkedIn Learning (2025) y 1 Excel de Santander Open Academy (2025).</p>
+          </div>
+          <div className="rounded-xl border border-border-dark bg-surface/60 p-3">
+            <p className="font-semibold text-text-main mb-1">15 documentadas en esta sección</p>
+            <p>Las credenciales restantes (3 de Claude Academy, 2026) se verifican en tu perfil de Anthropic.</p>
+          </div>
+          <div className="rounded-xl border border-gold/30 bg-gold/5 p-3">
+            <p className="font-semibold text-text-main mb-1">Power BI · En curso</p>
+            <p>Curso de Santander Open Academy en progreso; no se reporta como certificado finalizado.</p>
+          </div>
+        </div>
     </section>
   );
 };

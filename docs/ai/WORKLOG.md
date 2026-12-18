@@ -100,3 +100,11 @@ Review the local experience section and CV at `/` and `/cv`, then commit the ver
 ### Next action
 
 For Finance Nexus development, open its actual private repository, provide the five canonical documents plus the planilla specification, and resolve contradictions before coding.
+
+## 2026-12-18 — Auditoría y actualización del portafolio (ISAAC)
+
+- Alcance: repo `personal-platform-ISAAC` (rama main), build local y preview en 127.0.0.1.
+- Hallazgos previos: build roto por sintaxis en `Process.jsx` (`<` suelto) y `Certifications.jsx` (`]const`); datos falsos (2° lugar, 7+ personas, Sensitel, Pedro Juan & Diego, SAP, cifras Sensitel); correos/LinkedIn/GitHub obsoletos; `og-image.jpg` y `/fonts/sora.woff2` inexistentes; `vercel.json` sin cabeceras; JSON-LD con datos incorrectos.
+- Correcciones aplicadas: contenido real (Dunkin'/Delicias como experiencia principal; 38 cotizaciones/17 razones sociales oct 2020–ago 2025; honorarios 2024), HCMFRONT solo como práctica académica APGP01 (nota 6,7), 18 credenciales, 40/46 asignaturas, 1.602 h TNS, Power BI en curso, CEFR eliminado, canales oficiales, cabeceras de seguridad, OG image, robots/sitemap, react-router-dom 7.18.8.
+- Validación: `npm run build` OK; `npm audit --omit=dev` → 0 vulnerabilidades; preview sin errores de consola; rutas `/`, `/cv`, `/finance-nexus`, `/centro-estrategia` OK; sin desbordamiento horizontal; sin imágenes sin alt.
+- Pendiente: push a `origin/main` requiere credenciales de GitHub (no hay `gh auth` ni token configurado); despliegue en Vercel pendiente del push. El traductor DOM sigue siendo parcial en algunos textos heredados; migración a i18next recomendada para cobertura total ES/EN/FR/IT.
