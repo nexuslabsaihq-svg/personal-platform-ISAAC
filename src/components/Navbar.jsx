@@ -24,6 +24,13 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
+const NAV_LABELS = {
+  es: { home: 'Inicio', about: 'Sobre mí', skills: 'Habilidades', experience: 'Experiencia', portfolio: 'Portafolio', servicios: 'Servicios', process: 'Proceso', contact: 'Contacto' },
+  en: { home: 'Home', about: 'About', skills: 'Skills', experience: 'Experience', portfolio: 'Portfolio', servicios: 'Services', process: 'Process', contact: 'Contact' },
+  fr: { home: 'Accueil', about: 'À propos', skills: 'Compétences', experience: 'Expérience', portfolio: 'Portfolio', servicios: 'Services', process: 'Processus', contact: 'Contact' },
+  it: { home: 'Home', about: 'Chi sono', skills: 'Competenze', experience: 'Esperienza', portfolio: 'Portfolio', servicios: 'Servizi', process: 'Processo', contact: 'Contatti' },
+};
+
 const SECTION_IDS = NAV_ITEMS.map((i) => i.id);
 
 const LANGUAGES = [
@@ -1223,7 +1230,7 @@ export default function Navbar() {
 
                   {/* Text content */}
                   <span className="relative z-10 flex items-center gap-1.5">
-                    {item.label}
+                    {NAV_LABELS[lang]?.[item.id] || item.label}
 
                     {/* Animated dot under active */}
                     {isActive && !reducedMotion && (
@@ -1348,7 +1355,7 @@ export default function Navbar() {
                         }`}
                       >
                         <span>{item.name}</span>
-                        <span className="font-mono text-[10px] opacity-80">{item.label}</span>
+                        <span className="font-mono text-[10px] opacity-80">{NAV_LABELS[lang]?.[item.id] || item.label}</span>
                       </button>
                     );
                   })}
@@ -1427,7 +1434,7 @@ export default function Navbar() {
                   whileHover={!reducedMotion ? { x: 4 } : {}}
                 >
                   <span className="flex items-center gap-2">
-                    {item.label}
+                    {NAV_LABELS[lang]?.[item.id] || item.label}
                     {activeSection === item.id && (
                       <motion.span
                         className="w-1.5 h-1.5 rounded-full bg-accent"
@@ -1469,7 +1476,7 @@ export default function Navbar() {
                           : 'bg-surface border-border-dark text-text-muted hover:text-text-main'
                       }`}
                     >
-                      {item.label}
+                      {NAV_LABELS[lang]?.[item.id] || item.label}
                     </button>
                   );
                 })}
