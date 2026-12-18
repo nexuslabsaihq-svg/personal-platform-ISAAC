@@ -8,7 +8,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 const CV_META = {
   name: 'Isaac Patricio Pastén Díaz',
   title: 'Egresado de Ingeniería en Administración de Empresas (Defensa Aprobada) · TNS en Administración',
-  location: 'Santiago, Región Metropolitana, Chile',
+  location: 'La Reina, Santiago, Chile · +56 9 4564 2085',
   availability: 'Práctica Profesional (360h) · Disponible',
   github: 'https://github.com/nexuslabsaihq-svg',
   linkedin: 'https://www.linkedin.com/in/isaac-patricio-diaz-14041b3b3',
@@ -16,43 +16,19 @@ const CV_META = {
 
 const CV_MAESTROS = [
   {
-    label: 'CV Maestro Completo (Dic 2026)',
-    subtitle: 'Versión integral con trayectoria, proyectos y certificaciones',
-    url: 'https://drive.google.com/file/d/1MCwkFS7wPNumVJsrsBPL-7EeXfWvV_KT/view?usp=drivesdk',
+    label: 'CV Imprimir con QR (PDF)',
+    subtitle: 'Edición impresa de dos páginas con código QR — descarga abierta',
+    url: '/cv/isaac-pasten-cv-imprimir-qr.pdf',
     primary: true,
-  },
-  {
-    label: 'CV Maestro Práctica Profesional 360h',
-    subtitle: 'Enfocado en práctica profesional, gestión y soporte administrativo',
-    url: 'https://drive.google.com/file/d/1Waxiinh6BDKvYUyeu9DE4j45L-8qf370/view?usp=drivesdk',
-    primary: false,
   },
 ];
 
 const CV_POR_AREA = [
   {
-    id: 'administracion',
-    label: 'Administración y Gestión',
-    description: 'Control administrativo, procesos y gestión operativa; práctica académica en HCMFRONT (APGP01).',
-    url: 'https://drive.google.com/file/d/1TVdZKreRzsx9tVbGS4ieJHIf5ezCMqh_/view?usp=drivesdk',
-  },
-  {
-    id: 'rrhh',
-    label: 'Recursos Humanos y Remuneraciones',
-    description: 'Remuneraciones, Previred y coordinación de equipos; práctica académica en HCMFRONT (APGP01).',
-    url: 'https://drive.google.com/file/d/1sj-wKc2Ni3wS9Zg3QNyhsMqFgZuWkLNg/view?usp=drivesdk',
-  },
-  {
-    id: 'finanzas',
-    label: 'Finanzas y Control de Gestión',
-    description: 'Cuadraturas de caja, facturación, costos marginales y KPIs financieros.',
-    url: 'https://drive.google.com/file/d/1vPsHQX5hq7MitaHDQv3LhZXOYd35yy-6/view?usp=drivesdk',
-  },
-  {
-    id: 'ventas',
-    label: 'Ventas, Retail y Atención al Cliente',
-    description: 'Operación de locales de alto flujo, caja POS, venta sugerida y servicio.',
-    url: 'https://drive.google.com/file/d/1TGy8AX6ZvKoEFlvp0HrTUmqrLG1pbMNC/view?usp=drivesdk',
+    id: 'completo',
+    label: 'CV completo',
+    description: 'Edición impresa con QR: perfil, proyectos, experiencia, formación y certificaciones.',
+    url: '/cv/isaac-pasten-cv-imprimir-qr.pdf',
   },
 ];
 
@@ -362,7 +338,7 @@ export default function CVPage() {
                 <div className="flex items-center gap-2">
                   <FileText size={15} className="text-[#E5C158]" />
                   <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-main)]">
-                    Descarga de CV por Área (Dic 2026)
+                    Descarga del CV (Dic 2026)
                   </span>
                 </div>
                 <a
