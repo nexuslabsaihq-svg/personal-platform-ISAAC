@@ -664,6 +664,7 @@ Object.keys(EXTRA).forEach((lang) => Object.assign(EXACT_DICTIONARY[lang], EXTRA
 // Fragmentos y palabras clave para traducción parcial de párrafos y textos dinámicos
 const FRAGMENT_RULES = {
   en: [
+    ['procesos administrativos', 'administrative processes'],
     ['que funcionan', 'that work'],
     ['administración de empresas', 'business administration'],
     ['ingeniería en administración de empresas', 'business administration engineering'],
@@ -740,6 +741,7 @@ const FRAGMENT_RULES = {
     ['leer más', 'read more'],
   ],
   fr: [
+      ['procesos administrativos', 'des processus administratifs'],
       ['administración de empresas', 'gestion des entreprises'],
       ['que funcionan', 'qui fonctionnent'],
       ['construyo', 'je construis'],
@@ -815,6 +817,7 @@ const FRAGMENT_RULES = {
     ['leer más', 'lire la suite'],
   ],
   it: [
+    ['procesos administrativos', 'processi amministrativi'],
     ['administración de empresas', 'amministrazione delle imprese'],
     ['que funcionan', 'che funzionano'],
     ['construyo', 'costruisco'],

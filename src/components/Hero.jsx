@@ -188,22 +188,15 @@ export default function Hero() {
 
           {/* Título */}
           <RevealOnScroll delay={0.2}>
-            <h1 className="font-sora font-bold text-4xl sm:text-5xl lg:text-6xl text-text-main leading-tight tracking-tight">
-              Construyo{' '}
-              <span className="text-accent">procesos</span>{' '}
-              <br className="hidden sm:block" />
-              administrativos{' '}
-              <br className="hidden sm:block" />
-              {' '}
-              <span className="relative inline-block">
-                que funcionan.
-                <motion.span
-                  className="absolute bottom-0 left-0 h-[3px] bg-gradient-to-r from-accent via-accent to-accent/0 rounded-full"
-                  initial={{ width: 0 }}
-                  animate={isInView ? { width: '100%' } : { width: 0 }}
-                  transition={{ delay: 0.8, duration: 0.8, ease: 'easeOut' }}
-                />
-              </span>
+            <h1 className="relative font-sora font-bold text-4xl sm:text-5xl lg:text-6xl text-text-main leading-tight tracking-tight">
+              Construyo procesos administrativos que funcionan.
+              <motion.span
+                aria-hidden="true"
+                className="absolute bottom-1 left-0 h-[3px] w-1/2 bg-gradient-to-r from-accent via-accent to-accent/0 rounded-full"
+                initial={{ width: 0 }}
+                animate={isInView ? { width: '50%' } : { width: 0 }}
+                transition={{ delay: 0.8, duration: 0.8, ease: 'easeOut' }}
+              />
             </h1>
           </RevealOnScroll>
 
