@@ -80,9 +80,11 @@ const PROJECTS = [
     problem: 'Elimina tareas repetitivas de coordinación, procesamiento de información y seguimiento operativo mediante agentes especializados.',
     profileProof: 'Demuestra visión tecnológica avanzada, diseño de sistemas con IA aplicada y ejecución técnica en entornos reales.',
     tags: ['Multi-Agente', 'IA Aplicada', 'Automatización', 'GitHub'],
+    deepLink: '/dante',
     accentColor: '#A78BFA',
     links: [
-      { label: 'GitHub', url: 'https://github.com/nexuslabsaihq-svg', icon: 'github' },
+      { label: 'Dante AI Core', url: 'https://github.com/isaacipp1709-cloud/Dante-AI-Core', icon: 'github' },
+      { label: 'La Casa de Dante', url: 'https://github.com/isaacipp1709-cloud/la-casa-de-dante', icon: 'github' },
     ],
   },
 ];

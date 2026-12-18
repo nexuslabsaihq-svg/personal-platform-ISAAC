@@ -1313,6 +1313,20 @@ export default function Navbar() {
             />
           </motion.a>
 
+          {/* Dante link */}
+          <motion.a
+            href="/dante"
+            className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold hover:bg-purple-500/20 hover:border-purple-500/60 transition-all duration-200 group"
+            whileHover={!reducedMotion ? { scale: 1.05, y: -2 } : {}}
+            whileTap={!reducedMotion ? { scale: 0.95 } : {}}
+          >
+            Dante
+            <ExternalLink
+              size={10}
+              className="group-hover:rotate-12 transition-transform"
+            />
+          </motion.a>
+
           {/* Selector de idioma */}
           <div className="relative" ref={langMenuRef} data-no-translate="true">
             <motion.button
@@ -1545,6 +1559,20 @@ export default function Navbar() {
                   whileHover={!reducedMotion ? { scale: 1.02 } : {}}
                 >
                   Centro de Estrategia
+                  <ExternalLink size={12} />
+                </motion.a>
+
+                <motion.a
+                  href="/dante"
+                  className="inline-flex w-full items-center gap-2 px-4 py-2.5 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-300 text-sm font-semibold hover:bg-purple-500/20 transition-all duration-200"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    delay: NAV_ITEMS.length * 0.05 + 0.3,
+                  }}
+                  whileHover={!reducedMotion ? { scale: 1.02 } : {}}
+                >
+                  Dante AI Core / La Casa de Dante
                   <ExternalLink size={12} />
                 </motion.a>
               </div>
