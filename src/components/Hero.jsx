@@ -194,9 +194,9 @@ export default function Hero() {
               <br className="hidden sm:block" />
               administrativos{' '}
               <br className="hidden sm:block" />
-              que{' '}
+              {' '}
               <span className="relative inline-block">
-                funcionan.
+                que funcionan.
                 <motion.span
                   className="absolute bottom-0 left-0 h-[3px] bg-gradient-to-r from-accent via-accent to-accent/0 rounded-full"
                   initial={{ width: 0 }}
