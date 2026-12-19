@@ -221,7 +221,7 @@ export default function HobbiesLanguages() {
                         <p className="text-sm text-text-muted mb-3">{lang.summary}</p>
 
                         {/* Barra de progreso visual */}
-                        <div className="w-full h-2 rounded-full bg-base overflow-hidden">
+                        <div className="w-full h-2 rounded-full bg-app overflow-hidden">
                           <motion.div
                             initial={{ width: 0 }}
                             whileInView={{ width: `${lang.progress}%` }}
@@ -256,7 +256,7 @@ export default function HobbiesLanguages() {
 
                               {/* Tarjeta interactiva Duolingo para Inglés */}
                               {lang.duolingo && (
-                                <div className="mt-4 p-4 rounded-xl bg-base border border-gold/30">
+                                <div className="mt-4 p-4 rounded-xl bg-app border border-gold/30">
                                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                                     <div className="flex items-center gap-2">
                                       <span className="text-lg" aria-hidden="true">
@@ -413,7 +413,7 @@ export default function HobbiesLanguages() {
                                   href={repo.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="font-mono text-xs px-2.5 py-1 rounded-lg bg-base border border-border-dark text-text-main hover:border-gold/50 hover:text-gold transition-colors"
+                                  className="font-mono text-xs px-2.5 py-1 rounded-lg bg-app border border-border-dark text-text-main hover:border-gold/50 hover:text-gold transition-colors"
                                 >
                                   {repo.name} ↗
                                 </a>
@@ -432,7 +432,7 @@ export default function HobbiesLanguages() {
                                   href={book.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="p-3 rounded-xl bg-base border border-border-dark hover:border-violet-custom/50 transition-colors block"
+                                  className="p-3 rounded-xl bg-app border border-border-dark hover:border-violet-custom/50 transition-colors block"
                                 >
                                   <div className="font-sora text-xs font-semibold text-text-main">
                                     {book.title} ↗

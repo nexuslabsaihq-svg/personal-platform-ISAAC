@@ -4,40 +4,46 @@
 
 :root {
   color-scheme: light;
-  --bg-main: #F5EFE6;
-  --bg-secondary: #FAF7F2;
-  --bg-card: #FAF7F2;
-  --bg-dark: #E9DFD0;
-  --bg-card-alt: #EFE7DA;
-  --bg-surface: #FAF7F2;
-  --border-color: #DDD2C2;
-  --border-subtle: #DDD2C2;
-  --text-main: #1C1917;
-  --text-muted: #57534E;
-  --text-secondary: #57534E;
-  --accent: #8B5E3C;
-  --accent-primary: #8B5E3C;
-  --accent-hover: #A67C52;
-  --accent-secondary: #A67C52;
+  --bg-main: #EDE2D0;
+  --bg-secondary: #F5EDDE;
+  --bg-card: #F5EDDE;
+  --bg-dark: #D8C7AC;
+  --bg-card-alt: #E2D3BB;
+  --bg-surface: #F5EDDE;
+  --border-color: #C9B69C;
+  --border-subtle: #C9B69C;
+  --text-main: #1B1713;
+  --text-muted: #463F37;
+  --text-secondary: #463F37;
+  --accent: #244B94;
+  --accent-primary: #2F5FB8;
+  --accent-hover: #1B3A70;
+  --accent-secondary: #254C96;
+  --gold: #6F5212;
+  --gold-hover: #5A4210;
+  --violet-custom: #6D46C9;
 }
 
 html.dark {
   color-scheme: dark;
-  --bg-main: #181512;
-  --bg-secondary: #231E19;
-  --bg-card: #231E19;
-  --bg-dark: #181512;
-  --bg-card-alt: #2C251F;
-  --bg-surface: #231E19;
-  --border-color: #3D332A;
-  --border-subtle: #3D332A;
-  --text-main: #F5EFE6;
-  --text-muted: #C7B9A5;
-  --text-secondary: #C7B9A5;
-  --accent: #D4A373;
-  --accent-primary: #D4A373;
-  --accent-hover: #E0B589;
-  --accent-secondary: #D4A373;
+  --bg-main: #14110E;
+  --bg-secondary: #1D1915;
+  --bg-card: #1D1915;
+  --bg-dark: #100D0A;
+  --bg-card-alt: #28221C;
+  --bg-surface: #1D1915;
+  --border-color: #4A3E32;
+  --border-subtle: #4A3E32;
+  --text-main: #F2E9DA;
+  --text-muted: #C9BBA6;
+  --text-secondary: #C9BBA6;
+  --accent: #9CC0FF;
+  --accent-primary: #9CC0FF;
+  --accent-hover: #B4CDFF;
+  --accent-secondary: #9CC0FF;
+  --gold: #E0B964;
+  --gold-hover: #EBCD8C;
+  --violet-custom: #B9A0FF;
   background-color: var(--bg-main);
   color: var(--text-main);
 }
@@ -79,4 +85,81 @@ html.dark {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
+}
+
+/* ─── A11y y responsive: foco, movimiento y cabecera ─────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* La cabecera usa un contenedor de 1152px: a 1280–1719px la nav y los
+   botones chocan. Se ocultan secundarios y se limita el ancho. */
+header > div > div {
+  max-width: min(1280px, 100%);
+}
+
+@media (min-width: 1280px) and (max-width: 1719px) {
+  header > div > div:last-child a[href="/finance-nexus"],
+  header > div > div:last-child a[href="/centro-estrategia"],
+  header > div > div:last-child a[href="/dante"] {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  header a[href="/finance-nexus"],
+  header a[href="/centro-estrategia"],
+  header a[href="/dante"],
+  header a[href="#certifications"],
+  header a[href="/cv"] {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border-color: #8C7A63;
+    --text-muted: #2E2924;
+  }
+  html.dark {
+    --border-color: #8A7661;
+    --text-muted: #E4D8C6;
+  }
 }

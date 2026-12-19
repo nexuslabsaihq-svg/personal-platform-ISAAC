@@ -75,7 +75,7 @@ const PROJECTS = [
     category: 'tech',
     title: 'Dante AI Core / La Casa de Dante',
     badge: 'Sistema Multi-Agente',
-    badgeColor: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+    badgeColor: 'bg-violet-custom/15 text-violet-custom border-violet-custom/30',
     description: 'Arquitectura multi-agente orientada a automatización inteligente de flujos operativos, análisis y orquestación de tareas.',
     problem: 'Elimina tareas repetitivas de coordinación, procesamiento de información y seguimiento operativo mediante agentes especializados.',
     profileProof: 'Demuestra visión tecnológica avanzada, diseño de sistemas con IA aplicada y ejecución técnica en entornos reales.',
@@ -196,7 +196,7 @@ function ProjectCard({ project, index, total }) {
           </div>
 
           {/* Title */}
-          <h3 className="font-sora font-bold text-lg text-text-main mb-2 group-hover:text-white transition-colors relative z-10">
+          <h3 className="font-sora font-bold text-lg text-text-main mb-2 group-hover:text-accent transition-colors relative z-10">
             {project.title}
           </h3>
 
@@ -205,10 +205,10 @@ function ProjectCard({ project, index, total }) {
             {project.description}
           </p>
             {(project.problem || project.profileProof) && (
-              <div className="bg-base/60 border border-border-dark/60 rounded-lg p-3 space-y-1.5 mb-4 text-xs relative z-10">
+              <div className="bg-app/60 border border-border-dark/60 rounded-lg p-3 space-y-1.5 mb-4 text-xs relative z-10">
                 {project.problem && (
                   <p className="text-text-muted leading-relaxed">
-                    <span className="text-white font-semibold">Problema que resuelve:</span> {project.problem}
+                    <span className="text-text-main font-semibold">Problema que resuelve:</span> {project.problem}
                   </p>
                 )}
                 {project.profileProof && (
@@ -223,7 +223,7 @@ function ProjectCard({ project, index, total }) {
             {project.tags.map((tag) => (
               <motion.span
                 key={tag}
-                className="px-2.5 py-1 rounded-md bg-base border border-border-dark text-[11px] font-mono text-text-muted group-hover:border-accent/40 transition-all duration-200"
+                className="px-2.5 py-1 rounded-md bg-app border border-border-dark text-[11px] font-mono text-text-muted group-hover:border-accent/40 transition-all duration-200"
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ delay: index * 0.08 + 0.3 }}
@@ -251,7 +251,7 @@ function ProjectCard({ project, index, total }) {
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-white/90 hover:text-accent bg-base/70 hover:bg-accent/10 border border-border-dark hover:border-accent/40 px-2.5 py-1.5 rounded-lg transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-text-main hover:text-accent bg-app/70 hover:bg-accent/10 border border-border-dark hover:border-accent/40 px-2.5 py-1.5 rounded-lg transition-colors"
                   >
                     {item.icon === 'github' ? <Github size={13} /> : <ExternalLink size={13} />}
                     {item.label}
@@ -288,7 +288,7 @@ function CertificateItem({ cert, index }) {
           <CheckCircle2 size={16} />
         </motion.div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold text-text-main leading-tight group-hover:text-white transition-colors">
+          <p className="text-sm font-semibold text-text-main leading-tight group-hover:text-accent transition-colors">
             {cert.title}
           </p>
           <div className="flex items-center gap-2 mt-1.5">
@@ -340,7 +340,7 @@ function TechCategory({ category, items, index }) {
                 {item.name}
               </span>
               <motion.span
-                className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-base border border-border-dark text-text-muted"
+                className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-app border border-border-dark text-text-muted"
                 whileHover={{ scale: 1.05, backgroundColor: 'rgba(107, 155, 255, 0.1)' }}
               >
                 {item.level}
@@ -417,7 +417,7 @@ export default function Portfolio() {
                     {isActive && (
                       <motion.span
                         layoutId="portfolio-tab"
-                        className="absolute inset-0 rounded-xl bg-base border border-border-dark shadow-sm"
+                        className="absolute inset-0 rounded-xl bg-app border border-border-dark shadow-sm"
                         transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
                       />
                     )}
@@ -443,7 +443,7 @@ export default function Portfolio() {
                  {activeTab === 'projects' && (
             <div className="space-y-12">
               <div>
-                <h3 className="text-lg font-display font-bold text-white mb-6 flex items-center gap-2.5">
+                <h3 className="text-lg font-display font-bold text-text-main mb-6 flex items-center gap-2.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-green-custom" />
                   Proyectos Académicos INACAP
                 </h3>
@@ -455,7 +455,7 @@ export default function Portfolio() {
               </div>
 
               <div>
-                <h3 className="text-lg font-display font-bold text-white mb-6 flex items-center gap-2.5">
+                <h3 className="text-lg font-display font-bold text-text-main mb-6 flex items-center gap-2.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-accent" />
                   Tecnología, IA & Sistemas
                 </h3>
@@ -488,7 +488,7 @@ export default function Portfolio() {
                     </span>
                     <motion.a
                       href="#certifications"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:text-white transition-colors group"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:text-accent transition-colors group"
                       whileHover={{ x: 4 }}
                     >
                       Ver certificaciones{' '}

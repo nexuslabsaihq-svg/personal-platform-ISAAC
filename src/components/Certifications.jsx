@@ -303,7 +303,7 @@ export default function Certifications() {
                   onClick={() => setActiveIndex(idx)}
                   className={`min-w-[26px] h-6 px-1.5 rounded-md text-[11px] font-mono transition-all cursor-pointer border ${
                     isActive
-                      ? 'bg-gold text-black font-bold border-gold'
+                      ? 'bg-gold text-[#F5EDDE] font-bold border-gold'
                       : 'bg-white/5 text-text-muted border-border-dark/60 hover:text-text-main hover:border-gold/40'
                   }`}
                 >

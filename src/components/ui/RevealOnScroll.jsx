@@ -14,9 +14,9 @@ export default function RevealOnScroll({
   children,
   delay = 0,
   direction = 'up',
-  blur = true,
+  blur = false,
   className = '',
-  threshold = 0.05,
+  threshold = 0.1,
 }) {
   const ref = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -27,10 +27,10 @@ export default function RevealOnScroll({
   }
 
   const dirMap = {
-    up: { y: 14 },
-    down: { y: -14 },
-    left: { x: 14 },
-    right: { x: -14 },
+    up: { y: 8 },
+    down: { y: -8 },
+    left: { x: 8 },
+    right: { x: -8 },
     none: {},
   };
 
@@ -50,7 +50,7 @@ export default function RevealOnScroll({
       initial={initial}
       animate={animate}
       transition={{
-        duration: 0.32,
+        duration: 0.22,
         delay,
         ease: [0.25, 0.46, 0.45, 0.94],
       }}

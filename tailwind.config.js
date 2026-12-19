@@ -8,28 +8,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: 'var(--bg-main)',
+        app: 'var(--bg-main)',
         surface: 'var(--bg-card)',
         'bg-dark': 'var(--bg-dark)',
         'border-dark': 'var(--border-color)',
         'text-main': 'var(--text-main)',
         'text-muted': 'var(--text-muted)',
+        'text-secondary': 'var(--text-secondary)',
+        'text-primary': 'var(--text-main)',
         accent: {
-          DEFAULT: '#6B9BFF',
-          hover: '#5A8AEE',
-          glow: 'rgba(107, 155, 255, 0.25)',
-          subtle: 'rgba(107, 155, 255, 0.10)',
+          DEFAULT: 'var(--accent)',
+          hover: 'var(--accent-hover)',
+          glow: 'color-mix(in srgb, var(--accent) 25%, transparent)',
+          subtle: 'color-mix(in srgb, var(--accent) 10%, transparent)',
         },
         gold: {
-          DEFAULT: '#E5C158',
-          hover: '#D4AF37',
-          glow: 'rgba(229, 193, 88, 0.25)',
-          subtle: 'rgba(229, 193, 88, 0.10)',
+          DEFAULT: 'var(--gold)',
+          hover: 'var(--gold-hover)',
+          glow: 'color-mix(in srgb, var(--gold) 25%, transparent)',
+          subtle: 'color-mix(in srgb, var(--gold) 10%, transparent)',
         },
         // Nombres sin colisión con paleta Tailwind built-in
-        'violet-custom': '#9B7FFF',
-        'violet-subtle': 'rgba(155, 127, 255, 0.10)',
-        'green-custom': '#4ADE80',
+        'violet-custom': 'var(--violet-custom)',
+        'violet-subtle': 'color-mix(in srgb, var(--violet-custom) 10%, transparent)',
+        'green-custom': '#146B34',
       },
       fontFamily: {
         sora: ['Sora', 'sans-serif'],

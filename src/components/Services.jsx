@@ -154,7 +154,7 @@ export default function Services() {
 
         <RevealOnScroll>
           <div className="flex justify-center">
-           <MagneticButton><a href="#contact" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accent/90 text-bg-dark font-semibold text-sm transition-colors">Conversemos sobre tu proyecto<ArrowRight className="w-4 h-4" /></a></MagneticButton>
+           <MagneticButton><a href="#contact" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accent/90 text-white font-semibold text-sm transition-colors">Conversemos sobre tu proyecto<ArrowRight className="w-4 h-4" /></a></MagneticButton>
           </div>
         </RevealOnScroll>
       </div>

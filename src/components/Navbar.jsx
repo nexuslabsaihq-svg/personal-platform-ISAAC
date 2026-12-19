@@ -1144,7 +1144,7 @@ export default function Navbar() {
       <motion.div
         className={`absolute inset-0 backdrop-blur-md transition-all duration-300 ${
           scrolled
-            ? 'bg-base/80 border-b border-border-dark/60 shadow-xl shadow-black/40'
+            ? 'bg-app/80 border-b border-border-dark/60 shadow-xl shadow-black/40'
             : 'bg-transparent border-b border-transparent'
         }`}
         initial={false}
@@ -1316,7 +1316,7 @@ export default function Navbar() {
           {/* Dante link */}
           <motion.a
             href="/dante"
-            className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold hover:bg-purple-500/20 hover:border-purple-500/60 transition-all duration-200 group"
+            className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/30 text-violet-custom text-xs font-semibold hover:bg-purple-500/20 hover:border-purple-500/60 transition-all duration-200 group"
             whileHover={!reducedMotion ? { scale: 1.05, y: -2 } : {}}
             whileTap={!reducedMotion ? { scale: 0.95 } : {}}
           >
@@ -1368,7 +1368,7 @@ export default function Navbar() {
                         className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between transition-colors ${
                           active
                             ? 'bg-accent/15 text-accent font-semibold'
-                            : 'text-text-muted hover:text-text-main hover:bg-base/60'
+                            : 'text-text-muted hover:text-text-main hover:bg-app/60'
                         }`}
                       >
                         <span>{item.name}</span>
@@ -1425,7 +1425,7 @@ export default function Navbar() {
               duration: reducedMotion ? 0 : 0.25,
               ease: 'easeInOut',
             }}
-            className="xl:hidden overflow-hidden bg-base/95 backdrop-blur-md border-t border-border-dark relative z-40"
+            className="xl:hidden overflow-hidden bg-app/95 backdrop-blur-md border-t border-border-dark relative z-40"
           >
             <nav
               className="max-w-6xl mx-auto px-4 py-4 space-y-1"
@@ -1564,7 +1564,7 @@ export default function Navbar() {
 
                 <motion.a
                   href="/dante"
-                  className="inline-flex w-full items-center gap-2 px-4 py-2.5 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-300 text-sm font-semibold hover:bg-purple-500/20 transition-all duration-200"
+                  className="inline-flex w-full items-center gap-2 px-4 py-2.5 rounded-lg bg-purple-500/10 border border-purple-500/30 text-violet-custom text-sm font-semibold hover:bg-purple-500/20 transition-all duration-200"
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{

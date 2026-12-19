@@ -23,7 +23,7 @@ const CentroEstrategiaPage = lazy(() => import('./pages/CentroEstrategiaPage'));
 const DantePage = lazy(() => import('./pages/DantePage'));
 function PageLoader() {
   return (
-    <div className="min-h-screen bg-base flex items-center justify-center">
+    <div className="min-h-screen bg-app flex items-center justify-center">
       <div className="w-8 h-8 rounded-full border-2 border-accent/30 border-t-accent animate-spin" />
     </div>
   );
@@ -31,7 +31,10 @@ function PageLoader() {
 
 function MainSite() {
   return (
-    <div className="bg-base text-text-main">
+    <div className="bg-app text-text-main">
+      <a href="#home" className="skip-link">
+        Saltar al contenido principal
+      </a>
       <CustomCursor />
       <Navbar />
       <main>
