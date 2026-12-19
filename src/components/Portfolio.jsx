@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { FolderGit2, Award, Cpu, ExternalLink, Github, CheckCircle2, Star, Sparkles, ArrowRight } from 'lucide-react';
+import { FolderGit2, Award, Cpu, ExternalLink, Github, CheckCircle2, Star, Sparkles, ArrowRight, Lock } from 'lucide-react';
 import RevealOnScroll from './ui/RevealOnScroll';
 import { usePointerDevice } from '../hooks/usePointerDevice';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -394,39 +394,50 @@ export default function Portfolio() {
               </h2>
             </motion.div>
 
-            {/* Tab Switcher */}
-            <motion.div
-              className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-surface border border-border-dark w-full sm:w-fit backdrop-blur-sm"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
-            >
-              {TABS.map((tab) => {
-                const Icon = tab.icon;
-                const isActive = activeTab === tab.id;
-                return (
-                  <motion.button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-colors duration-200 flex-1 sm:flex-initial justify-center ${
-                      isActive ? 'text-text-main' : 'text-text-muted hover:text-text-main'
-                    }`}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="portfolio-tab"
-                        className="absolute inset-0 rounded-xl bg-app border border-border-dark shadow-sm"
-                        transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
-                      />
-                    )}
-                    <Icon size={14} className="relative z-10" />
-                    <span className="relative z-10 hidden sm:inline">{tab.label}</span>
-                  </motion.button>
-                );
-              })}
-            </motion.div>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              {/* Tab Switcher */}
+              <motion.div
+                className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-surface border border-border-dark w-full sm:w-fit backdrop-blur-sm"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.2 }}
+              >
+                {TABS.map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <motion.button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-colors duration-200 flex-1 sm:flex-initial justify-center ${
+                        isActive ? 'text-text-main' : 'text-text-muted hover:text-text-main'
+                      }`}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="portfolio-tab"
+                          className="absolute inset-0 rounded-xl bg-app border border-border-dark shadow-sm"
+                          transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
+                        />
+                      )}
+                      <Icon size={14} className="relative z-10" />
+                      <span className="relative z-10 hidden sm:inline">{tab.label}</span>
+                    </motion.button>
+                  );
+                })}
+              </motion.div>
+
+              <a
+                href="/centro-estrategia"
+                className="btn-3d inline-flex items-center justify-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm font-semibold text-accent hover:bg-accent/20 whitespace-nowrap"
+                title="Acceso protegido al Centro de Estrategia"
+              >
+                <Lock size={14} aria-hidden="true" />
+                Centro de Estrategia
+              </a>
+            </div>
           </div>
         </RevealOnScroll>
 
