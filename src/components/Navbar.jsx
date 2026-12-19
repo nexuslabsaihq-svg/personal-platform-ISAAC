@@ -1302,13 +1302,13 @@ export default function Navbar() {
 
           {/* Centro de Estrategia link */}
           <motion.a
-            href="/centro-estrategia"
+            href="/#centro"
             className="btn-3d hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/30 text-accent text-xs font-semibold hover:bg-accent/20 hover:border-accent/60 transition-all duration-200 group"
             whileHover={!reducedMotion ? { scale: 1.05, y: -2 } : {}}
             whileTap={!reducedMotion ? { scale: 0.95 } : {}}
           >
             Centro de Estrategia
-            <ExternalLink
+            <Globe
               size={10}
               className="group-hover:rotate-12 transition-transform"
             />
@@ -1487,7 +1487,7 @@ export default function Navbar() {
                     <ExternalLink size={14} aria-hidden="true" />
                   </motion.a>
                   <motion.a
-                    href="/centro-estrategia"
+                    href="/#centro"
                     onClick={handleNavClick}
                     className="btn-3d flex items-center justify-between px-4 py-2.5 rounded-full bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20"
                     initial={{ opacity: 0, y: 8 }}
@@ -1495,10 +1495,10 @@ export default function Navbar() {
                     transition={{ delay: 0.3 }}
                   >
                     <span className="flex items-center gap-2">
-                      <Lock size={14} aria-hidden="true" />
+                      <Globe size={14} aria-hidden="true" />
                       Centro de Estrategia
                     </span>
-                    <Lock size={14} aria-hidden="true" />
+                    <Globe size={14} aria-hidden="true" />
                   </motion.a>
                   <motion.a
                     href="/finance-nexus"

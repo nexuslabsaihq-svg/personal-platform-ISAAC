@@ -441,6 +441,72 @@ export default function Portfolio() {
           </div>
         </RevealOnScroll>
 
+        {/* Centro de Estrategia — vista invitado */}
+        <section id="centro" className="mb-6 scroll-mt-28">
+          <RevealOnScroll>
+            <div className="relative overflow-hidden rounded-3xl border border-violet-custom/25 bg-gradient-to-br from-violet-custom/10 via-surface to-accent/10 p-5 sm:p-6">
+              <div className="flex flex-col lg:flex-row lg:items-center gap-5">
+                <div className="flex-1 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-custom/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-violet-custom">
+                      <Sparkles size={12} /> Modo invitado
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-text-muted">
+                      Centro de Estrategia
+                    </span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-sora font-bold text-text-main">
+                    Centro de Estrategia
+                  </h3>
+                  <p className="text-xs leading-relaxed text-text-muted">
+                    Seguimiento de mi CV, trazabilidad laboral y cuadernos de trabajo. Aquí ves solo el resumen para visitantes; el detalle completo requiere credenciales.
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <a href="/centro-estrategia" className="btn-3d inline-flex items-center gap-1.5 rounded-full bg-violet-custom px-4 py-2 text-xs font-semibold text-white">
+                      <Lock size={14} aria-hidden="true" /> Acceso completo
+                    </a>
+                    <a href="/" className="btn-3d inline-flex items-center gap-1.5 rounded-full border border-border-dark bg-surface px-4 py-2 text-xs font-semibold text-text-main">
+                      Volver al portafolio <ArrowRight size={14} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:w-[24rem] gap-2">
+                  {[
+                    { value: '7', label: 'Módulos' },
+                    { value: '42', label: 'Registros' },
+                    { value: '5', label: 'Estados' },
+                    { value: '4', label: 'Categorías' },
+                  ].map((s) => (
+                    <div key={s.label} className="rounded-2xl border border-border-dark bg-surface/70 p-3">
+                      <p className="text-xl font-sora font-bold text-text-main">{s.value}</p>
+                      <p className="text-[10px] uppercase tracking-[0.12em] text-text-muted">{s.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { label: 'Laboral', value: '20' },
+                  { label: 'Honorarios', value: '6' },
+                  { label: 'Académico', value: '11' },
+                  { label: 'Proyectos', value: '5' },
+                ].map((c) => (
+                  <div key={c.label} className="flex items-center justify-between rounded-xl bg-surface/60 px-3 py-2 text-xs">
+                    <span className="font-medium text-text-main">{c.label}</span>
+                    <span className="font-mono text-text-muted">{c.value}</span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-3 text-[10px] leading-relaxed text-text-muted">
+                Vista invitado: 42 registros, 5 estados y 4 categorías. Sin datos personales, montos ni verificaciones.
+              </p>
+            </div>
+          </RevealOnScroll>
+        </section>
+
         {/* Dante highlight */}
         <RevealOnScroll>
           <a
