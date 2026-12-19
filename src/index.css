@@ -126,7 +126,6 @@ header > div > div {
 
 @media (min-width: 1280px) and (max-width: 1719px) {
   header > div > div:last-child a[href="/finance-nexus"],
-  header > div > div:last-child a[href="/centro-estrategia"],
   header > div > div:last-child a[href="/dante"] {
     display: none !important;
   }
@@ -134,7 +133,6 @@ header > div > div {
 
 @media (min-width: 768px) and (max-width: 1100px) {
   header a[href="/finance-nexus"],
-  header a[href="/centro-estrategia"],
   header a[href="/dante"],
   header a[href="#certifications"],
   header a[href="/cv"] {

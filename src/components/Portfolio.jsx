@@ -441,6 +441,41 @@ export default function Portfolio() {
           </div>
         </RevealOnScroll>
 
+        {/* Dante highlight */}
+        <RevealOnScroll>
+          <a
+            href="/dante"
+            className="group mb-6 flex flex-col sm:flex-row items-center gap-3 rounded-2xl border border-violet-custom/25 bg-violet-custom/5 p-3 transition-all hover:border-violet-custom/50 hover:bg-violet-custom/10"
+          >
+            <img
+              src="/images/dante-casa-dante-01.jpg"
+              alt="La Casa de Dante"
+              className="h-20 w-28 shrink-0 rounded-xl object-cover"
+              loading="lazy"
+            />
+            <img
+              src="/images/dante-ai-core-01.jpg"
+              alt="Dante AI Core"
+              className="h-20 w-28 shrink-0 rounded-xl object-cover"
+              loading="lazy"
+            />
+            <div className="flex-1 text-center sm:text-left space-y-1">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-violet-custom">
+                // Proyecto insignia
+              </p>
+              <p className="text-sm font-semibold text-text-main">
+                La Casa de Dante y Dante AI Core
+              </p>
+              <p className="text-xs leading-relaxed text-text-muted">
+                Una tradición clásica revuelta por inteligencia artificial multi-agente: arquitectura, poesía y auditoría previa en un solo sistema.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-custom px-4 py-2 text-xs font-semibold text-white btn-3d">
+              Ver apartado Dante <ArrowRight size={14} />
+            </span>
+          </a>
+        </RevealOnScroll>
+
         {/* Tab Content */}
         <AnimatePresence mode="wait">
           <motion.div
