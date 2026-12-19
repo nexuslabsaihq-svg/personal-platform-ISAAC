@@ -1303,7 +1303,7 @@ export default function Navbar() {
           {/* Centro de Estrategia link */}
           <motion.a
             href="/centro-estrategia"
-            className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-accent/10 border border-accent/30 text-accent text-xs font-semibold hover:bg-accent/20 hover:border-accent/60 transition-all duration-200 group"
+            className="btn-3d hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/30 text-accent text-xs font-semibold hover:bg-accent/20 hover:border-accent/60 transition-all duration-200 group"
             whileHover={!reducedMotion ? { scale: 1.05, y: -2 } : {}}
             whileTap={!reducedMotion ? { scale: 0.95 } : {}}
           >
