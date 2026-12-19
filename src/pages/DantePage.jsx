@@ -465,7 +465,7 @@ export default function DantePage() {
               href="https://github.com/isaacipp1709-cloud/Dante-AI-Core"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#0B0E14] transition-opacity hover:opacity-90"
+              className="btn-3d inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#0B0E14] transition-opacity hover:opacity-90"
             >
               <Github size={15} /> Dante AI Core
             </a>
@@ -473,10 +473,16 @@ export default function DantePage() {
               href="https://github.com/isaacipp1709-cloud/la-casa-de-dante"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-white/50"
+              className="btn-3d inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-white/50"
             >
               <Github size={15} /> La Casa de Dante
             </a>
+            <Link
+              to="/finance-nexus"
+              className="btn-3d inline-flex items-center gap-2 rounded-full bg-violet-custom px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              <ExternalLink size={15} /> Acceso a Finance Nexus
+            </Link>
             <Link
               to="/"
               className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-slate-300 transition-colors hover:text-white"

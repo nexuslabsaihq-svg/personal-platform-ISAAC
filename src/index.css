@@ -163,3 +163,56 @@ header > div > div {
     --text-muted: #E4D8C6;
   }
 }
+
+/* ─── Sistema de botones: píldora 3D ───────────────────────────────── */
+button,
+a.btn-3d {
+  border-radius: 9999px;
+}
+
+button {
+  position: relative;
+  transition: transform 0.14s ease, box-shadow 0.14s ease,
+    background-color 0.14s ease, border-color 0.14s ease;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22), 0 12px 24px rgba(0, 0, 0, 0.16);
+}
+
+button:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+a.btn-3d {
+  position: relative;
+  transition: transform 0.14s ease, box-shadow 0.14s ease,
+    background-color 0.14s ease, border-color 0.14s ease;
+}
+
+a.btn-3d:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22), 0 12px 24px rgba(0, 0, 0, 0.16);
+}
+
+a.btn-3d:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* A los botones con radious Tailwind se les impone la píldora */
+button.rounded,
+button.rounded-lg,
+button.rounded-xl,
+button.rounded-2xl,
+button.rounded-3xl,
+button[class*="rounded"] {
+  border-radius: 9999px !important;
+}
+
+button,
+a.btn-3d {
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+}

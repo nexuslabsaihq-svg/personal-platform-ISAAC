@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Menu,
+  Lock,
   X,
   FileText,
   ExternalLink,
@@ -1418,163 +1419,163 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{
-              duration: reducedMotion ? 0 : 0.25,
-              ease: 'easeInOut',
-            }}
-            className="xl:hidden overflow-hidden bg-app/95 backdrop-blur-md border-t border-border-dark relative z-40"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.2, ease: 'easeInOut' }}
+            className="xl:hidden fixed left-0 right-0 top-[68px] z-40 overflow-y-auto bg-app border-t border-border-dark pb-10"
+            style={{ height: 'calc(100vh - 68px)' }}
           >
             <nav
-              className="max-w-6xl mx-auto px-4 py-4 space-y-1"
+              className="max-w-6xl mx-auto px-4 py-5 space-y-4"
               aria-label="Menú móvil"
             >
-              {NAV_ITEMS.map((item, idx) => (
-                <motion.a
-                  key={item.id}
-                  href={item.href}
-                  onClick={handleNavClick}
-                  className={`block px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
-                    activeSection === item.id
-                      ? 'bg-surface text-text-main border border-border-dark shadow-sm'
-                      : 'text-text-muted hover:text-text-main hover:bg-surface/50'
-                  }`}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -16 }}
-                  transition={{
-                    delay: idx * 0.05,
-                    duration: 0.25,
-                  }}
-                  whileHover={!reducedMotion ? { x: 4 } : {}}
-                >
-                  <span className="flex items-center gap-2">
-                    {NAV_LABELS[lang]?.[item.id] || item.label}
-                    {activeSection === item.id && (
-                      <motion.span
-                        className="w-1.5 h-1.5 rounded-full bg-accent"
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{
-                          type: 'spring',
-                          bounce: 0.4,
-                        }}
-                      />
-                    )}
-                  </span>
-                </motion.a>
-              ))}
-
-              {/* Mobile divider */}
-              <motion.div
-                className="h-px bg-border-dark my-2"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ delay: NAV_ITEMS.length * 0.05 + 0.1 }}
-              />
-
-              {/* Mobile Language Selector */}
-              <div
-                className="grid grid-cols-4 gap-2 py-2"
-                data-no-translate="true"
-              >
-                {LANGUAGES.map((item) => {
-                  const active = item.code === lang;
-                  return (
-                    <button
-                      key={item.code}
-                      type="button"
-                      onClick={() => handleSelectLanguage(item.code)}
-                      className={`px-2 py-2 rounded-lg text-xs font-semibold border transition-colors ${
-                        active
-                          ? 'bg-accent/15 border-accent/50 text-accent'
-                          : 'bg-surface border-border-dark text-text-muted hover:text-text-main'
-                      }`}
-                    >
-                      {NAV_LABELS[lang]?.[item.id] || item.label}
-                    </button>
-                  );
-                })}
+              <div>
+                <p className="px-2 text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted">
+                  Navegación
+                </p>
+                <div className="mt-2 space-y-1">
+                  {NAV_ITEMS.map((item, idx) => {
+                    const active = activeSection === item.id;
+                    return (
+                      <motion.a
+                        key={item.id}
+                        href={item.href}
+                        onClick={handleNavClick}
+                        className={`btn-3d flex items-center justify-between px-4 py-3 rounded-full text-sm font-medium transition-all duration-200 ${
+                          active
+                            ? 'bg-surface text-text-main border border-border-dark shadow-sm'
+                            : 'bg-surface/40 text-text-muted border border-border-dark/60 hover:text-text-main hover:bg-surface hover:border-border-dark'
+                        }`}
+                        initial={{ opacity: 0, x: -16 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -16 }}
+                        transition={{ delay: idx * 0.03, duration: 0.22 }}
+                        whileHover={!reducedMotion ? { x: 4 } : {}}
+                      >
+                        <span>{NAV_LABELS[lang]?.[item.id] || item.label}</span>
+                        {active && (
+                          <motion.span
+                            className="w-1.5 h-1.5 rounded-full bg-accent"
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            transition={{ type: 'spring', bounce: 0.4 }}
+                          />
+                        )}
+                      </motion.a>
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* Mobile action buttons */}
-              <div className="pt-2 space-y-2">
-                <motion.a
-                  href="#certifications"
-                  onClick={handleNavClick}
-                  className="inline-flex w-full items-center justify-between px-4 py-2.5 rounded-lg bg-gold/10 border border-gold/30 text-gold text-sm font-semibold hover:bg-gold/20 transition-all duration-200"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: NAV_ITEMS.length * 0.05 + 0.15,
-                  }}
-                  whileHover={!reducedMotion ? { scale: 1.02 } : {}}
-                >
-                  8 Certificaciones
-                  <motion.span
-                    className="w-2 h-2 rounded-full bg-gold"
-                    animate={!reducedMotion ? { scale: [1, 1.2, 1] } : {}}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  />
-                </motion.a>
+              <div className="h-px bg-border-dark" aria-hidden="true" />
 
-                <motion.a
-                  href="/cv"
-                  className="inline-flex w-full items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-border-dark text-text-main text-sm font-semibold hover:border-accent/40 transition-all duration-200"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: NAV_ITEMS.length * 0.05 + 0.2,
-                  }}
-                  whileHover={!reducedMotion ? { scale: 1.02 } : {}}
-                >
-                  <FileText size={14} />
-                  Ver CV Interactivo
-                </motion.a>
+              <div>
+                <p className="px-2 text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted">
+                  Accesos directos
+                </p>
+                <div className="mt-2 grid gap-1.5">
+                  <motion.a
+                    href="/dante"
+                    onClick={handleNavClick}
+                    className="btn-3d flex items-center justify-between px-4 py-3 rounded-full bg-violet-custom/10 border border-violet-custom/30 text-violet-custom text-sm font-semibold hover:bg-violet-custom/20"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.25 }}
+                  >
+                    Dante AI Core / La Casa de Dante
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </motion.a>
+                  <motion.a
+                    href="/centro-estrategia"
+                    onClick={handleNavClick}
+                    className="btn-3d flex items-center justify-between px-4 py-3 rounded-full bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    <span className="flex items-center gap-2">
+                      <Lock size={14} aria-hidden="true" />
+                      Centro de Estrategia
+                    </span>
+                    <Lock size={14} aria-hidden="true" />
+                  </motion.a>
+                  <motion.a
+                    href="/finance-nexus"
+                    onClick={handleNavClick}
+                    className="btn-3d flex items-center justify-between px-4 py-3 rounded-full bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.35 }}
+                  >
+                    Finance Nexus
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </motion.a>
+                </div>
+              </div>
 
-                <motion.a
-                  href="/finance-nexus"
-                  className="inline-flex w-full items-center gap-2 px-4 py-2.5 rounded-lg bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20 transition-all duration-200"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: NAV_ITEMS.length * 0.05 + 0.25,
-                  }}
-                  whileHover={!reducedMotion ? { scale: 1.02 } : {}}
-                >
-                  Finance Nexus
-                  <ExternalLink size={12} />
-                </motion.a>
+              <div className="h-px bg-border-dark" aria-hidden="true" />
 
-                <motion.a
-                  href="/centro-estrategia"
-                  className="inline-flex w-full items-center gap-2 px-4 py-2.5 rounded-lg bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20 transition-all duration-200"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: NAV_ITEMS.length * 0.05 + 0.25,
-                  }}
-                  whileHover={!reducedMotion ? { scale: 1.02 } : {}}
-                >
-                  Centro de Estrategia
-                  <ExternalLink size={12} />
-                </motion.a>
+              <div>
+                <p className="px-2 text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted">
+                  Documentos
+                </p>
+                <div className="mt-2 grid gap-1.5">
+                  <motion.a
+                    href="#certifications"
+                    onClick={handleNavClick}
+                    className="btn-3d flex items-center justify-between px-4 py-3 rounded-full bg-gold/10 border border-gold/30 text-gold text-sm font-semibold hover:bg-gold/20"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 }}
+                  >
+                    8 Certificaciones
+                    <motion.span
+                      className="w-2 h-2 rounded-full bg-gold"
+                      animate={!reducedMotion ? { scale: [1, 1.2, 1] } : {}}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    />
+                  </motion.a>
+                  <motion.a
+                    href="/cv"
+                    onClick={handleNavClick}
+                    className="btn-3d flex items-center gap-2 px-4 py-3 rounded-full bg-surface border border-border-dark text-text-main text-sm font-semibold hover:border-accent/40"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.45 }}
+                  >
+                    <FileText size={14} aria-hidden="true" />
+                    Ver CV Interactivo
+                  </motion.a>
+                </div>
+              </div>
 
-                <motion.a
-                  href="/dante"
-                  className="inline-flex w-full items-center gap-2 px-4 py-2.5 rounded-lg bg-purple-500/10 border border-purple-500/30 text-violet-custom text-sm font-semibold hover:bg-purple-500/20 transition-all duration-200"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    delay: NAV_ITEMS.length * 0.05 + 0.3,
-                  }}
-                  whileHover={!reducedMotion ? { scale: 1.02 } : {}}
-                >
-                  Dante AI Core / La Casa de Dante
-                  <ExternalLink size={12} />
-                </motion.a>
+              <div className="h-px bg-border-dark" aria-hidden="true" />
+
+              <div>
+                <p className="px-2 text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted">
+                  Idioma
+                </p>
+                <div className="mt-2 grid grid-cols-4 gap-2">
+                  {LANGUAGES.map((item) => {
+                    const activeLang = item.code === lang;
+                    return (
+                      <button
+                        key={item.code}
+                        type="button"
+                        onClick={() => handleSelectLanguage(item.code)}
+                        aria-label={`Idioma: ${item.name}`}
+                        className={`btn-3d px-2 py-2.5 rounded-full text-xs font-semibold border transition-colors ${
+                          activeLang
+                            ? 'bg-accent/15 border-accent/50 text-accent'
+                            : 'bg-surface border-border-dark text-text-muted hover:text-text-main'
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </nav>
           </motion.div>

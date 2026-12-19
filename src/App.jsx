@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import DanteTeaser from './components/DanteTeaser';
 import About from './components/About';
 import Experience from './components/Experience';
 import Portfolio from './components/Portfolio';
@@ -39,6 +40,7 @@ function MainSite() {
       <Navbar />
       <main>
         <Hero />
+        <DanteTeaser />
         <SectionDivider fromColor="#0B0E14" toColor="#151A24" variant="wave" />
         <About />
         <SectionDivider fromColor="#151A24" toColor="#0B0E14" variant="curve" flip />
