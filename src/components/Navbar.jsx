@@ -1427,7 +1427,7 @@ export default function Navbar() {
             style={{ height: 'calc(100vh - 68px)' }}
           >
             <nav
-              className="max-w-6xl mx-auto px-4 py-5 space-y-4"
+              className="max-w-6xl mx-auto px-4 py-4 space-y-3"
               aria-label="Menú móvil"
             >
               <div>
@@ -1442,7 +1442,7 @@ export default function Navbar() {
                         key={item.id}
                         href={item.href}
                         onClick={handleNavClick}
-                        className={`btn-3d flex items-center justify-between px-4 py-3 rounded-full text-sm font-medium transition-all duration-200 ${
+                        className={`btn-3d flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
                           active
                             ? 'bg-surface text-text-main border border-border-dark shadow-sm'
                             : 'bg-surface/40 text-text-muted border border-border-dark/60 hover:text-text-main hover:bg-surface hover:border-border-dark'
@@ -1478,7 +1478,7 @@ export default function Navbar() {
                   <motion.a
                     href="/dante"
                     onClick={handleNavClick}
-                    className="btn-3d flex items-center justify-between px-4 py-3 rounded-full bg-violet-custom/10 border border-violet-custom/30 text-violet-custom text-sm font-semibold hover:bg-violet-custom/20"
+                    className="btn-3d flex items-center justify-between px-4 py-2.5 rounded-full bg-violet-custom/10 border border-violet-custom/30 text-violet-custom text-sm font-semibold hover:bg-violet-custom/20"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.25 }}
@@ -1489,7 +1489,7 @@ export default function Navbar() {
                   <motion.a
                     href="/centro-estrategia"
                     onClick={handleNavClick}
-                    className="btn-3d flex items-center justify-between px-4 py-3 rounded-full bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20"
+                    className="btn-3d flex items-center justify-between px-4 py-2.5 rounded-full bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
@@ -1503,7 +1503,7 @@ export default function Navbar() {
                   <motion.a
                     href="/finance-nexus"
                     onClick={handleNavClick}
-                    className="btn-3d flex items-center justify-between px-4 py-3 rounded-full bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20"
+                    className="btn-3d flex items-center justify-between px-4 py-2.5 rounded-full bg-accent/10 border border-accent/30 text-accent text-sm font-semibold hover:bg-accent/20"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.35 }}
@@ -1524,7 +1524,7 @@ export default function Navbar() {
                   <motion.a
                     href="#certifications"
                     onClick={handleNavClick}
-                    className="btn-3d flex items-center justify-between px-4 py-3 rounded-full bg-gold/10 border border-gold/30 text-gold text-sm font-semibold hover:bg-gold/20"
+                    className="btn-3d flex items-center justify-between px-4 py-2.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-sm font-semibold hover:bg-gold/20"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 }}
@@ -1539,7 +1539,7 @@ export default function Navbar() {
                   <motion.a
                     href="/cv"
                     onClick={handleNavClick}
-                    className="btn-3d flex items-center gap-2 px-4 py-3 rounded-full bg-surface border border-border-dark text-text-main text-sm font-semibold hover:border-accent/40"
+                    className="btn-3d flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface border border-border-dark text-text-main text-sm font-semibold hover:border-accent/40"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.45 }}
@@ -1552,31 +1552,6 @@ export default function Navbar() {
 
               <div className="h-px bg-border-dark" aria-hidden="true" />
 
-              <div>
-                <p className="px-2 text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted">
-                  Idioma
-                </p>
-                <div className="mt-2 grid grid-cols-4 gap-2">
-                  {LANGUAGES.map((item) => {
-                    const activeLang = item.code === lang;
-                    return (
-                      <button
-                        key={item.code}
-                        type="button"
-                        onClick={() => handleSelectLanguage(item.code)}
-                        aria-label={`Idioma: ${item.name}`}
-                        className={`btn-3d px-2 py-2.5 rounded-full text-xs font-semibold border transition-colors ${
-                          activeLang
-                            ? 'bg-accent/15 border-accent/50 text-accent'
-                            : 'bg-surface border-border-dark text-text-muted hover:text-text-main'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
             </nav>
           </motion.div>
         )}
