@@ -51,28 +51,28 @@ function FloatingStat({ value, suffix = '', prefix = '', decimals = 0, label, su
       initial={{ opacity: 0, scale: 0.85 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, delay: 0.4 }}
-      className={`p-3 sm:p-3.5 rounded-xl bg-surface/80 backdrop-blur-sm border border-border-dark hover:border-gold/50 hover:shadow-gold hover:bg-surface transition-all duration-300 group ${className}`}
-      whileHover={{ scale: 1.05, y: -4 }}
+      className={`p-3 sm:p-3.5 rounded-2xl liquid-glass hover:border-gold/60 transition-all duration-300 group ${className}`}
+      whileHover={{ scale: 1.03, y: -2 }}
     >
       <div className="flex items-center gap-2.5">
         {Icon && (
           <motion.div
-            className="w-8 h-8 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0"
-            whileHover={{ scale: 1.12, rotate: 8 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 10 }}
+            className="w-8 h-8 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center text-gold shrink-0"
+            whileHover={{ scale: 1.08, rotate: 6 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 14 }}
           >
             <Icon size={16} />
           </motion.div>
         )}
-        <div>
-          <div className="font-sora font-bold text-base sm:text-lg text-gold leading-none group-hover:text-white transition-colors">
+        <div className="min-w-0">
+          <div className="font-sora font-bold text-base sm:text-lg text-gold leading-none group-hover:text-accent transition-colors">
             {prefix}{formatted}{suffix}
           </div>
-          <div className="text-[11px] font-medium text-text-main leading-tight mt-0.5">
+          <div className="text-xs font-semibold text-text-main leading-tight mt-0.5">
             {label}
           </div>
           {sublabel && (
-            <div className="text-[9px] font-mono text-text-muted leading-none mt-0.5">
+            <div className="text-xs font-mono text-text-muted leading-tight mt-0.5">
               {sublabel}
             </div>
           )}
@@ -250,7 +250,7 @@ export default function Hero() {
 
           {/* Social links */}
           <RevealOnScroll delay={0.5}>
-            <motion.div className="flex items-center gap-4">
+            <motion.div className="flex flex-wrap items-center gap-2">
               {[
                 { href: 'https://www.linkedin.com/in/isaac-patricio-diaz-14041b3b3', icon: Linkedin, label: 'LinkedIn' },
                 { href: 'https://github.com/nexuslabsaihq-svg', icon: Github, label: 'GitHub' },
@@ -260,25 +260,25 @@ export default function Hero() {
                   key={label}
                   href={href}
                   target={href.startsWith('mailto') ? undefined : '_blank'}
-                  rel={href.startsWith('mailto') ? undefined : 'noreferrer'}
-                  className="text-text-muted hover:text-accent transition-colors"
-                  whileHover={{ scale: 1.2, rotate: 12 }}
-                  whileTap={{ scale: 0.9 }}
+                  rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl liquid-glass text-text-main hover:text-accent transition-colors"
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
                   aria-label={`${label} de Isaac Pastén`}
                 >
                   <Icon size={18} />
                 </motion.a>
               ))}
-              <span className="h-px flex-1 max-w-16 bg-border-dark" />
-              <span className="text-xs font-mono text-text-muted">Macul, Santiago</span>
+              <span className="h-px flex-1 max-w-12 bg-border-dark hidden sm:inline-block" />
+              <span className="text-xs font-mono text-text-muted">Providencia · La Reina · Macul, Santiago</span>
             </motion.div>
           </RevealOnScroll>
 
           {/* Terminal snippet */}
           <RevealOnScroll delay={0.6}>
             <motion.div
-              className="rounded-xl bg-surface/80 backdrop-blur-sm border border-border-dark p-4 max-w-sm hover:border-accent/40 transition-all duration-300"
-              whileHover={{ y: -4, borderColor: 'rgba(107, 155, 255, 0.4)' }}
+              className="rounded-2xl liquid-glass p-4 max-w-sm hover:border-accent/50 transition-all duration-300"
+              whileHover={{ y: -3 }}
             >
               <div className="flex items-center gap-1.5 mb-3">
                 <svg className="w-3 h-3 text-text-muted" fill="currentColor" viewBox="0 0 24 24">
@@ -286,7 +286,7 @@ export default function Hero() {
                 </svg>
                 <span className="text-xs font-mono text-text-muted">stack.sh</span>
                 <div className="ml-auto flex gap-1">
-                  {['bg-red-500/60', 'bg-yellow-500/60', 'bg-emerald-500/60'].map((c, i) => (
+                  {['bg-red-500/70', 'bg-yellow-500/70', 'bg-green-600/70'].map((c, i) => (
                     <div key={i} className={`w-2 h-2 rounded-full ${c}`} />
                   ))}
                 </div>
@@ -298,7 +298,7 @@ export default function Hero() {
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: reducedMotion ? 0 : line.delay, duration: 0.3 }}
-                    className="text-xs font-mono text-emerald-400"
+                    className="text-xs font-mono font-medium text-green-custom"
                   >
                     {line.text}
                   </motion.div>
@@ -308,9 +308,8 @@ export default function Hero() {
           </RevealOnScroll>
         </div>
 
-        {/* ── COLUMNA DERECHA — Foto + 3D decorativo ── */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
-          {/* 3D Scene — fondo decorativo, detrás de la foto */}
+        {/* ── COLUMNA DERECHA — Foto limpia + Liquid Glass stats debajo ── */}
+        <div className="lg:col-span-5 order-first lg:order-none flex flex-col items-center justify-center relative gap-5">
           <motion.div
             className="absolute inset-0 w-full h-full pointer-events-none"
             style={{
@@ -320,83 +319,66 @@ export default function Hero() {
             }}
             aria-hidden="true"
           >
-            <div className="w-full h-full opacity-60">
+            <div className="w-full h-full opacity-50">
               <Suspense fallback={null}>
                 <HeroScene isActive={isInView} />
               </Suspense>
             </div>
           </motion.div>
 
-          {/* Foto de perfil — elemento principal */}
+          {/* Foto de perfil — sin tarjetas tapando el rostro */}
           <motion.div
             style={!reducedMotion ? { x: cardX, y: cardY } : {}}
-            className="relative z-10"
+            className="relative z-10 flex flex-col items-center"
           >
-            {/* Aura luminosa */}
             <motion.div
-              className="absolute inset-0 rounded-2xl bg-accent/20 blur-2xl scale-110"
-              animate={!reducedMotion ? { scale: [1.1, 1.15, 1.1] } : {}}
+              className="absolute inset-0 rounded-2xl bg-accent/15 blur-2xl scale-105"
+              animate={!reducedMotion ? { scale: [1.05, 1.1, 1.05] } : {}}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
               aria-hidden="true"
             />
 
-            {/* Marco de la foto */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
-              className="relative rounded-2xl overflow-hidden border-2 border-accent/40 shadow-accent-lg"
-              style={{ width: 260, height: 320 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="relative rounded-2xl overflow-hidden border-2 border-accent/40 shadow-accent-lg w-[220px] h-[270px] sm:w-[260px] sm:h-[320px]"
               whileHover={!reducedMotion ? { scale: 1.02 } : {}}
             >
               <img
                 src="/images/profile.jpg"
                 alt="Isaac Patricio Pastén Díaz — Egresado de Ingeniería en Administración de Empresas"
-                className="w-full h-full object-cover object-center"
+                width={260}
+                height={320}
+                fetchPriority="high"
+                className="w-full h-full object-cover object-top"
                 loading="eager"
-              />
-              {/* Overlay sutil de color */}
-              <div className="absolute inset-0 bg-gradient-to-t from-base/60 via-transparent to-transparent" />
-            </motion.div>
-
-            {/* Floating stats — paralax ligero */}
-            <motion.div
-              style={!reducedMotion ? { x: cardX, y: cardY } : {}}
-              className="absolute -bottom-4 -right-4 sm:-right-8"
-            >
-              <FloatingStat
-                value={18}
-                label="Credenciales acreditadas"
-                sublabel="8 INACAP · 10 externas"
-                icon={Award}
-              />
-            </motion.div>
-
-            <motion.div
-              style={!reducedMotion ? { x: cardX, y: cardY } : {}}
-              className="absolute -top-4 -left-4 sm:-left-8"
-            >
-              <FloatingStat
-                value={8}
-                label="Certificaciones INACAP"
-                sublabel="Todas verificadas"
-                icon={Award}
-              />
-            </motion.div>
-
-            <motion.div
-              style={!reducedMotion ? { x: cardX, y: cardY } : {}}
-              className="absolute top-1/2 -right-4 sm:-right-10 -translate-y-1/2"
-            >
-              <FloatingStat
-                value={40}
-                suffix="/ 46"
-                label="Asignaturas aprobadas"
-                sublabel="Registro al 11-12-2026"
-                icon={Star}
               />
             </motion.div>
           </motion.div>
+
+          {/* Tarjetas Liquid Glass debajo de la foto (100% legibles en Desktop y QR Movil) */}
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-2.5 w-full max-w-md lg:max-w-lg">
+            <FloatingStat
+              value={8}
+              label="Certificaciones INACAP"
+              sublabel="Verificadas"
+              icon={Award}
+            />
+            <FloatingStat
+              value={40}
+              suffix="/ 46"
+              label="Asignaturas"
+              sublabel="Al 11-12-2026"
+              icon={Star}
+            />
+            <FloatingStat
+              value={18}
+              label="Credenciales"
+              sublabel="8 INACAP · 10 ext."
+              icon={Award}
+            />
+          </div>
         </div>
       </div>
 

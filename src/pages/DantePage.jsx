@@ -27,7 +27,7 @@ const PILLARS = [
   {
     icon: Cpu,
     title: 'Tecnología que potencia',
-    text: 'Agentes, automatización y orquestación para que el trabajo operativo y analínico circule más rápido y con menos repetición.',
+    text: 'Agentes, automatización y orquestación para que el trabajo operativo y analítico circule más rápido y con menos repetición.',
   },
   {
     icon: Sparkles,
@@ -261,7 +261,7 @@ export default function DantePage() {
                 <a
                   href="https://github.com/isaacipp1709-cloud/Dante-AI-Core"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="mt-4 inline-flex items-center gap-1.5 self-start text-xs font-semibold text-purple-300 hover:text-purple-200"
                 >
                   <Github size={14} /> Ver repositorio
@@ -289,7 +289,7 @@ export default function DantePage() {
                 <a
                   href="https://github.com/isaacipp1709-cloud/la-casa-de-dante"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="mt-4 inline-flex items-center gap-1.5 self-start text-xs font-semibold text-amber-200 hover:text-amber-100"
                 >
                   <Github size={14} /> Ver repositorio
@@ -329,7 +329,7 @@ export default function DantePage() {
               <div>
                 <p className="text-xs font-semibold text-white">Gobierno y ética</p>
                 <p className="mt-1 text-[11.5px] leading-relaxed text-slate-400">
-                  Una capa explícita custodia el verdad técnico, la lealtad al propietario y la honestidad sobre lo que el sistema no puede hacer.
+                  Una capa explícita custodia la verdad técnica, la lealtad al propietario y la honestidad sobre lo que el sistema no puede hacer.
                 </p>
               </div>
             </div>
@@ -424,7 +424,7 @@ export default function DantePage() {
               <p className="text-[11.5px] leading-relaxed text-amber-100/90">
                 <strong className="font-semibold">Seguridad y propiedad:</strong> los prompts de terceros
                 pueden contener configuraciones sensibles o material ajeno. No los reubiques en producción,
-                no pegues secretos y citá la fuente cuando uses una idea. El código propio se trabaja en ramas
+                no pegues secretos y cita la fuente cuando uses una idea. El código propio se trabaja en ramas
                 y se revisa antes de integrarse.
               </p>
             </div>
@@ -464,7 +464,7 @@ export default function DantePage() {
             <a
               href="https://github.com/isaacipp1709-cloud/Dante-AI-Core"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="btn-3d inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#0B0E14] transition-opacity hover:opacity-90"
             >
               <Github size={15} /> Dante AI Core
@@ -472,7 +472,7 @@ export default function DantePage() {
             <a
               href="https://github.com/isaacipp1709-cloud/la-casa-de-dante"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="btn-3d inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-white/50"
             >
               <Github size={15} /> La Casa de Dante

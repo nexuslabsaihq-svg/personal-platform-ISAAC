@@ -246,20 +246,16 @@ export default function Contact() {
     }
 
     setLoading(true);
+    const mailtoUrl = `mailto:isaacipp1709@gmail.com?subject=${encodeURIComponent(
+      formData.subject.slice(0, 120) || 'Contacto desde Portafolio'
+    )}&body=${encodeURIComponent(
+      `Nombre: ${formData.name.slice(0, 100)}\nCorreo: ${formData.email.slice(0, 120)}\n\nMensaje:\n${formData.message.slice(0, 2000)}`
+    )}`;
 
-    // Simula envío (en producción, integrar con backend)
-    setTimeout(() => {
-      const mailtoUrl = `mailto:isaacipp1709@gmail.com?subject=${encodeURIComponent(
-        formData.subject || 'Contacto desde Portafolio'
-      )}&body=${encodeURIComponent(
-        `Nombre: ${formData.name}\nCorreo: ${formData.email}\n\nMensaje:\n${formData.message}`
-      )}`;
-
-      window.open(mailtoUrl, '_blank');
-      setSubmitted(true);
-      setLoading(false);
-      setErrors({});
-    }, 600);
+    window.location.href = mailtoUrl;
+    setSubmitted(true);
+    setLoading(false);
+    setErrors({});
   };
 
   const handleReset = () => {
@@ -337,7 +333,7 @@ export default function Contact() {
               >
                 <p className="text-xs text-text-muted leading-relaxed">
                   <strong className="text-accent">Respuesta rápida:</strong> Intento responder todos los mensajes en menos de 24 horas.
-                  Si es urgente, prefiero LinkedIn o correo..
+                  Si es urgente, prefiero LinkedIn o correo.
                 </p>
               </motion.div>
             </RevealOnScroll>

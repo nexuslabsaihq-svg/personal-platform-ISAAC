@@ -20,26 +20,79 @@ function decrypt(pass) {
   return Buffer.concat([decipher.update(CT), decipher.final()]).toString('utf8');
 }
 
+const FAILED_ATTEMPTS = new Map();
+const MAX_FAILED = 5;
+const WINDOW_MS = 15 * 60 * 1000;
+
+function getClientIp(req) {
+  const xff = req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) return xff.split(',')[0].trim();
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const entry = FAILED_ATTEMPTS.get(ip);
+  if (!entry) return false;
+  if (now - entry.firstTs > WINDOW_MS) {
+    FAILED_ATTEMPTS.delete(ip);
+    return false;
+  }
+  return entry.count >= MAX_FAILED;
+}
+
+function recordFailure(ip) {
+  const now = Date.now();
+  const entry = FAILED_ATTEMPTS.get(ip);
+  if (!entry || now - entry.firstTs > WINDOW_MS) {
+    FAILED_ATTEMPTS.set(ip, { count: 1, firstTs: now });
+  } else {
+    entry.count += 1;
+  }
+}
+
 export default function handler(req, res) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.setHeader('Allow', 'GET, HEAD');
+    return res.status(405).send('Method Not Allowed');
+  }
+
+  const ip = getClientIp(req);
+  if (isRateLimited(ip)) {
+    res.setHeader('Retry-After', '900');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    return res.status(429).send('Too many authentication attempts. Try again later.');
+  }
+
   const auth = req.headers.authorization || '';
+  if (auth.length > 512) {
+    return res.status(400).send('Authorization header too large');
+  }
+
   const [scheme, encoded] = auth.split(' ');
   if (scheme === 'Basic' && encoded) {
     const decoded = Buffer.from(encoded, 'base64').toString('utf8');
     const sep = decoded.indexOf(':');
-    const user = decoded.slice(0, sep);
-    const pass = decoded.slice(sep + 1);
-    const hash = createHash('sha256').update(pass).digest('hex');
-    if (safeEqual(user, USER) && safeEqual(hash, PASS_HASH)) {
-      try {
-        const html = decrypt(pass);
-        res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        res.setHeader('Cache-Control', 'no-store');
-        res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: https:; font-src https://fonts.googleapis.com https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'none'");
-        return res.status(200).send(html);
-      } catch (e) {
-        return res.status(500).send('No se pudo desbloquear el contenido.');
+    if (sep > 0) {
+      const user = decoded.slice(0, sep);
+      const pass = decoded.slice(sep + 1);
+      const hash = createHash('sha256').update(pass).digest('hex');
+      if (safeEqual(user, USER) && safeEqual(hash, PASS_HASH)) {
+        FAILED_ATTEMPTS.delete(ip);
+        try {
+          const html = decrypt(pass);
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.setHeader('Cache-Control', 'no-store, private');
+          res.setHeader('X-Content-Type-Options', 'nosniff');
+          res.setHeader('Referrer-Policy', 'no-referrer');
+          res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: https:; font-src https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests");
+          return res.status(200).send(html);
+        } catch (e) {
+          return res.status(500).send('No se pudo desbloquear el contenido.');
+        }
       }
     }
+    recordFailure(ip);
   }
   res.setHeader('WWW-Authenticate', 'Basic realm="Centro de Estrategia", charset="UTF-8"');
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
