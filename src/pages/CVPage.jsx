@@ -8,7 +8,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 const CV_META = {
   name: 'Isaac Patricio Pastén Díaz',
   title: 'Egresado de Ingeniería en Administración de Empresas (Defensa Aprobada) · TNS en Administración',
-  location: 'La Reina, Santiago, Chile · +56 9 4564 2085',
+  location: 'Providencia · La Reina · Macul, Santiago, Chile',
   availability: 'Práctica Profesional (360h) · Disponible',
   github: 'https://github.com/nexuslabsaihq-svg',
   linkedin: 'https://www.linkedin.com/in/isaac-patricio-diaz-14041b3b3',
@@ -288,9 +288,9 @@ export default function CVPage() {
               </div>
 
               <div className="flex flex-wrap gap-3 mt-4">
-                <a href={CV_META.github} target="_blank" rel="noreferrer"
+                <a href={CV_META.github} target="_blank" rel="noopener noreferrer"
                   className="text-xs text-[#6B9BFF] hover:underline">GitHub</a>
-                <a href={CV_META.linkedin} target="_blank" rel="noreferrer"
+                <a href={CV_META.linkedin} target="_blank" rel="noopener noreferrer"
                   className="text-xs text-[#6B9BFF] hover:underline">LinkedIn</a>
                 <a href="/#contact"
                   className="text-xs text-[#6B9BFF] hover:underline">Contacto directo →</a>
@@ -314,7 +314,7 @@ export default function CVPage() {
                   key={cv.url}
                   href={cv.url}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className={`flex items-center justify-between gap-3 p-4 rounded-2xl border transition-all ${
                     cv.primary
                       ? 'bg-[#6B9BFF]/15 border-[#6B9BFF]/40 hover:border-[#6B9BFF] text-[var(--text-main)]'
@@ -344,7 +344,7 @@ export default function CVPage() {
                 <a
                   href={selectedArea.url}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E5C158]/15 border border-[#E5C158]/40 text-xs font-semibold text-[#E5C158] hover:bg-[#E5C158]/25 transition-colors"
                 >
                   <Download size={13} />
@@ -399,7 +399,7 @@ export default function CVPage() {
                     <h3 className="font-sora font-semibold text-[var(--text-main)]">{exp.role}</h3>
                     <div className="flex flex-wrap items-center gap-3 mt-1">
                       {exp.companyUrl ? (
-                        <a href={exp.companyUrl} target="_blank" rel="noreferrer"
+                        <a href={exp.companyUrl} target="_blank" rel="noopener noreferrer"
                           className="text-sm text-[#6B9BFF] hover:underline">{exp.company}</a>
                       ) : (
                         <span className="text-sm text-[var(--text-muted)]">{exp.company}</span>

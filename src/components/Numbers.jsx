@@ -182,6 +182,17 @@ function StatCard({ stat, index, total, reducedMotion }) {
         }}
         onHoverStart={() => !reducedMotion && setIsFlipped(true)}
         onHoverEnd={() => !reducedMotion && setIsFlipped(false)}
+        onClick={() => !reducedMotion && setIsFlipped((prev) => !prev)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (!reducedMotion) setIsFlipped((prev) => !prev);
+          }
+        }}
+        role="button"
+        tabIndex={0}
+        aria-pressed={isFlipped}
+        aria-label={`${stat.label}: ${stat.detail}`}
         style={{ transformStyle: 'preserve-3d', perspective: 1000 }}
         className="h-full group cursor-pointer"
       >

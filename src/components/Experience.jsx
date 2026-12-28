@@ -77,7 +77,7 @@ const CONTRATOS_BREVES = [
 
 export default function Experience() {
   return (
-    <section id="experiencia" className="relative py-24 px-6 bg-bg-dark overflow-hidden">
+    <section id="experience" className="relative py-24 px-6 bg-bg-dark overflow-hidden scroll-mt-20">
       <div className="max-w-5xl mx-auto">
         <RevealOnScroll className="text-center mb-16">
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-accent mb-3">

@@ -136,39 +136,39 @@ function ExpertiseRadarSVG() {
           </g>
         ))}
 
-        <text x={cx} y="24" textAnchor="middle" fill="#e2e8f0" fontSize="11" fontWeight="600">
+        <text x={cx} y="24" textAnchor="middle" fill="var(--text-main)" fontSize="12" fontWeight="600">
           Gestión Admin. &amp; Facturación
         </text>
-        <text x={cx} y="39" textAnchor="middle" fill="#38bdf8" fontSize="10" fontFamily="monospace">
+        <text x={cx} y="40" textAnchor="middle" fill="var(--accent)" fontSize="12" fontFamily="monospace" fontWeight="700">
           88%
         </text>
 
-        <text x="320" y={cy - 4} textAnchor="start" fill="#e2e8f0" fontSize="11" fontWeight="600">
+        <text x="320" y={cy - 4} textAnchor="start" fill="var(--text-main)" fontSize="12" fontWeight="600">
           Operación
         </text>
-        <text x="320" y={cy + 10} textAnchor="start" fill="#e2e8f0" fontSize="11" fontWeight="600">
+        <text x="320" y={cy + 11} textAnchor="start" fill="var(--text-main)" fontSize="12" fontWeight="600">
           &amp; Caja POS
         </text>
-        <text x="320" y={cy + 24} textAnchor="start" fill="#f59e0b" fontSize="10" fontFamily="monospace">
+        <text x="320" y={cy + 27} textAnchor="start" fill="var(--gold)" fontSize="12" fontFamily="monospace" fontWeight="700">
           92%
         </text>
 
-        <text x={cx} y="276" textAnchor="middle" fill="#e2e8f0" fontSize="11" fontWeight="600">
+        <text x={cx} y="276" textAnchor="middle" fill="var(--text-main)" fontSize="12" fontWeight="600">
           Análisis de Datos (Excel/Power BI)
         </text>
-        <text x={cx} y="291" textAnchor="middle" fill="#38bdf8" fontSize="10" fontFamily="monospace">
+        <text x={cx} y="292" textAnchor="middle" fill="var(--accent)" fontSize="12" fontFamily="monospace" fontWeight="700">
           75%
         </text>
 
-        <text x="100" y={cy - 2} textAnchor="end" fill="#e2e8f0" fontSize="11" fontWeight="600">
+        <text x="100" y={cy - 2} textAnchor="end" fill="var(--text-main)" fontSize="12" fontWeight="600">
           IA Aplicada
         </text>
-        <text x="100" y={cy + 13} textAnchor="end" fill="#a78bfa" fontSize="10" fontFamily="monospace">
+        <text x="100" y={cy + 14} textAnchor="end" fill="var(--violet-custom)" fontSize="12" fontFamily="monospace" fontWeight="700">
           90%
         </text>
       </svg>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+      <div id="skills" className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 scroll-mt-24">
         {EXPERTISES.map((item) => (
           <div
             key={item.id}

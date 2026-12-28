@@ -110,11 +110,11 @@ const OUTSIDE_WORK = [
     links: [
       {
         name: 'Dante-AI-Core',
-        url: `${GH_PROFILE}/Dante-AI-Core`,
+        url: 'https://github.com/isaacipp1709-cloud/Dante-AI-Core',
       },
       {
         name: 'la-casa-de-dante',
-        url: `${GH_PROFILE}/la-casa-de-dante`,
+        url: 'https://github.com/isaacipp1709-cloud/la-casa-de-dante',
       },
       {
         name: 'Finance-Nexus',
@@ -195,7 +195,7 @@ export default function HobbiesLanguages() {
                       <button
                         type="button"
                         onClick={() => setSelectedLang(lang.id)}
-                        className="w-full text-left p-5 focus:outline-none"
+                        className="w-full text-left p-5 focus-visible:outline-2 focus-visible:outline-accent"
                       >
                         <div className="flex items-center justify-between gap-3 mb-2">
                           <div className="flex items-center gap-3">

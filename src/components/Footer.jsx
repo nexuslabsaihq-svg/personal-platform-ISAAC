@@ -179,7 +179,7 @@ export default function Footer() {
           animate={isInView ? { opacity: 1 } : { opacity: 0 }}
           transition={{ delay: 0.5 }}
         >
-          <p>© 2026 Isaac Patricio  Pastén Díaz. Todos los derechos reservados.</p>
+          <p>© 2026 Isaac Patricio Pastén Díaz. Todos los derechos reservados.</p>
 
           <motion.div
             className="flex items-center gap-1.5"
@@ -199,7 +199,7 @@ export default function Footer() {
           <a
             href="https://vercel.com"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="text-accent hover:text-white transition-colors flex items-center gap-1.5 group"
           >
             <span className="group-hover:font-semibold transition-all">Deployado en Vercel</span>

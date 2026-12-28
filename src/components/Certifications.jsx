@@ -246,7 +246,7 @@ export default function Certifications() {
                         <a
                           href={cert.issuerUrl}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
                           className="inline-flex items-center gap-1.5 text-gold hover:underline font-medium"
                         >
@@ -301,10 +301,10 @@ export default function Certifications() {
                   type="button"
                   title={c.title}
                   onClick={() => setActiveIndex(idx)}
-                  className={`min-w-[26px] h-6 px-1.5 rounded-md text-[11px] font-mono transition-all cursor-pointer border ${
+                  className={`min-w-[44px] min-h-[44px] px-2 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
                     isActive
-                      ? 'bg-gold text-[#F5EDDE] font-bold border-gold'
-                      : 'bg-white/5 text-text-muted border-border-dark/60 hover:text-text-main hover:border-gold/40'
+                      ? 'bg-accent text-white font-bold border-accent'
+                      : 'bg-surface/70 text-text-main border-border-dark hover:border-accent/60'
                   }`}
                 >
                   {idx + 1}
@@ -322,7 +322,7 @@ export default function Certifications() {
           </div>
           <div className="rounded-xl border border-border-dark bg-surface/60 p-3">
             <p className="font-semibold text-text-main mb-1">15 documentadas en esta sección</p>
-            <p>Las credenciales restantes (3 de Claude Academy, 2026) se verifican en tu perfil de Anthropic.</p>
+            <p>Las credenciales restantes (3 de Claude Academy, 2026) son verificables en el perfil oficial de Anthropic.</p>
           </div>
           <div className="rounded-xl border border-gold/30 bg-gold/5 p-3">
             <p className="font-semibold text-text-main mb-1">Power BI · En curso</p>

@@ -162,55 +162,44 @@ header > div > div {
   }
 }
 
-/* ─── Sistema de botones: píldora 3D ───────────────────────────────── */
-button,
-a.btn-3d {
+/* ─── Sistema de botones 3D (acotado a .btn-3d, sin deformar nav ni acordeones) ─── */
+.btn-3d {
+  position: relative;
   border-radius: 9999px;
-}
-
-button {
-  position: relative;
-  transition: transform 0.14s ease, box-shadow 0.14s ease,
-    background-color 0.14s ease, border-color 0.14s ease;
-}
-
-button:not(:disabled):hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22), 0 12px 24px rgba(0, 0, 0, 0.16);
-}
-
-button:not(:disabled):active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.12);
-}
-
-a.btn-3d {
-  position: relative;
-  transition: transform 0.14s ease, box-shadow 0.14s ease,
-    background-color 0.14s ease, border-color 0.14s ease;
-}
-
-a.btn-3d:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22), 0 12px 24px rgba(0, 0, 0, 0.16);
-}
-
-a.btn-3d:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.12);
-}
-
-/* A los botones con radious Tailwind se les impone la píldora */
-button.rounded,
-button.rounded-lg,
-button.rounded-xl,
-button.rounded-2xl,
-button.rounded-3xl,
-button[class*="rounded"] {
-  border-radius: 9999px !important;
-}
-
-button,
-a.btn-3d {
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+  transition: transform 0.14s ease, box-shadow 0.14s ease,
+    background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.btn-3d:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22), 0 12px 24px rgba(0, 0, 0, 0.16);
+}
+
+.btn-3d:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* ─── Apple Liquid Glass accesible (WCAG AA >= 4.5:1) ───────────────── */
+.liquid-glass {
+  background: rgba(245, 237, 222, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+html.dark .liquid-glass {
+  background: rgba(17, 24, 39, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    background: var(--bg-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

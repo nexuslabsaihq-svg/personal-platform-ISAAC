@@ -133,7 +133,7 @@ export default function FinanceNexusPage() {
           <a
             href="https://finance-nexus.vercel.app"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6B9BFF]/10 border border-[#6B9BFF]/30 text-[#6B9BFF] text-sm font-semibold hover:bg-[#6B9BFF]/20 transition-all"
           >
             <ExternalLink size={13} />
@@ -165,7 +165,7 @@ export default function FinanceNexusPage() {
                 <a
                   href="https://finance-nexus.vercel.app"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6B9BFF] hover:bg-[#5A8AEE] text-white font-semibold text-sm transition-all shadow-[0_0_20px_rgba(107,155,255,0.3)]"
                 >
                   <ExternalLink size={14} />
@@ -174,7 +174,7 @@ export default function FinanceNexusPage() {
                 <a
                   href="https://github.com/nexuslabsaihq-svg"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] text-[var(--text-muted)] hover:text-[var(--text-main)] font-semibold text-sm transition-all"
                 >
                   <Github size={14} />
@@ -333,7 +333,7 @@ export default function FinanceNexusPage() {
               <a
                 href="https://finance-nexus.vercel.app"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#6B9BFF] hover:bg-[#5A8AEE] text-white font-semibold text-sm transition-all shadow-[0_0_20px_rgba(107,155,255,0.3)]"
               >
                 <ExternalLink size={14} />

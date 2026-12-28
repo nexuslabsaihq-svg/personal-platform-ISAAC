@@ -149,7 +149,7 @@ Se configuraron variables personalizadas en `tailwind.config.js` y `src/index.cs
 ### 8. Contacto Directo (`src/components/Contact.jsx`)
 * **Datos a la izquierda:**
   * Correo electrónico oficial: `isaacipp1709@gmail.com` (con botón interactivo para copiar al portapapeles con un clic).
-  * Teléfono / WhatsApp directo: `+56 9 4564 2085`.
+  * Teléfono / WhatsApp directo: `[TELÉFONO REMOVIDO POR PRIVACIDAD]`.
   * Ubicación: `Macul, Santiago, Chile`.
   * Estado de disponibilidad: `Abierto a nuevas oportunidades`.
 * **Formulario a la derecha:**
@@ -168,7 +168,7 @@ Se configuraron variables personalizadas en `tailwind.config.js` y `src/index.cs
 
 1. El usuario subió su foto real mediante GitHub como `public/profile.jpg.JPG`.
 2. Se sincronizó el repositorio local mediante `git pull origin main`.
-3. Se copió y resguardó el archivo en [`public/images/profile.jpg`](file:///C:/Users/Alumnosnunoa/.gemini/antigravity/scratch/personal-platform-ISAAC/public/images/profile.jpg) (382.7 kB) para cumplir con la ruta estricta `/images/profile.jpg` solicitada en el Hero.
+3. Se copió y resguardó el archivo en [`public/images/profile.jpg`](file:///[RUTA_LOCAL_REMOVIDA]) (382.7 kB) para cumplir con la ruta estricta `/images/profile.jpg` solicitada en el Hero.
 4. Se agregó un manejador de fallback automático (`onError`) en el componente `Hero.jsx` para garantizar que la imagen siempre se visualice bajo cualquier entorno o servidor de desarrollo.
 
 ---
